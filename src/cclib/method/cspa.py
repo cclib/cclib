@@ -31,7 +31,7 @@ class CSPA(Method):
         
     def __str__(self):
         """Return a string representation of the object."""
-        return "Density matrix of" % (self.parser)
+        return "CSPA of" % (self.parser)
 
     def __repr__(self):
         """Return a representation of the object."""
@@ -84,6 +84,75 @@ class CSPA(Method):
         if self.progress:
             self.progress.update(nstep,"Done")
 
+#build list of groups of orbitals in each atom for atomresults
+        if hasattr(self.parser,"aonames"):
+            names=self.parser.aonames
+        elif hasattr(self.parser,"foonames"):
+            names=self.parser.fonames
+
+        atoms=[]
+        indices=[]
+
+        name=names[0].split('_')[0]
+        atoms.append(name)
+        indices.append([0])
+
+        for i in range(1,len(names)):
+            name=names[i].split('_')[0]
+            if name==atoms[-1]:
+                indices[-1].append(i)
+            else:
+                atoms.append(name)
+                indices.append([i])
+
+        self.logger.info("Creating atomresults: array[3]")
+        self.atomresults=self.partition(indices)
+
+#create array for mulliken charges
+        self.logger.info("Creating atomcharges: array[1]")
+        size=len(self.atomresults[0][0])
+        self.atomcharges=Numeric.zeros([size],"f")
+        
+        for spin in range(len(self.atomresults)):
+
+            for i in range(self.parser.homos[spin]+1):
+
+                temp=Numeric.reshape(self.atomresults[spin][i],(size,))
+                self.atomcharges=Numeric.add(self.atomcharges,temp)
+        
+        if not unrestricted:
+            self.atomcharges=Numeric.multiply(self.atomcharges,2)
+
+
+        return True
+
+    def partition(self,indices):
+
+        if not hasattr(self,"aoresults"):
+            self.calculate()
+
+        natoms=len(indices)
+        nmocoeffs=len(self.aoresults[0])
+        
+#build results Numeric array[3]
+        if len(self.aoresults)==2:
+            results=Numeric.zeros([2,nmocoeffs,natoms],"f")
+        else:
+            results=Numeric.zeros([1,nmocoeffs,natoms],"f")
+        
+#for each spin, splice Numeric array at ao index, and add to correct result row
+        for spin in range(len(results)):
+
+            for i in range(natoms): #number of groups
+
+                for j in range(len(indices[i])): #for each group
+                
+                    temp=self.aoresults[spin,:,indices[i][j]]
+                    results[spin,:,i]=Numeric.add(results[spin,:,i],temp)
+
+        return results
+
+
 if __name__=="__main__":
-    import doctest,g03parser
-    doctest.testmod(g03parser,verbose=False)
+    import doctest,cspa
+    doctest.testmod(cspa,verbose=False)
