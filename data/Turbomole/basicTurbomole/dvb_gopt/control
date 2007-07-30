@@ -1,8 +1,6 @@
 $operating system unix
 $title
-$intsdebug cao
-$scforbitalorder on
-$symmetry cs
+$symmetry c1
 $redundant    file=coord
 $coord    file=coord
 $user-defined bonds    file=coord
@@ -21,6 +19,8 @@ $rundimensions
    dim(trafo[SAO<-->AO/CAO])=60
    rhfshells=1
 $scfmo   file=mos
+$closed shells
+ a       1-35                                   ( 2 )
 $scfiterlimit       30
 $thize     0.10000000E-04
 $thime        5
@@ -50,7 +50,7 @@ $coordinateupdate
    interpolate  on
    statistics    5
 $forceupdate
-   ahlrichs numgeo=7  mingeo=3 maxgeo=4 modus=<g|dq> dynamic fail=0.3
+   ahlrichs numgeo=8  mingeo=3 maxgeo=4 modus=<g|dq> dynamic fail=0.3
    threig=0.005  reseig=0.005  thrbig=3.0  scale=1.00  damping=0.0
 $forceinit off
    diag=default
@@ -59,19 +59,16 @@ $grad    file=gradient
 $forceapprox    file=forceapprox
 $lock off
 $dft
-   functional b3-lyp_Gaussian
+   functional b-p
    gridsize   m3
 $scfconv   6
 $scfdamp   start=0.700  step=0.050  min=0.050
 $last step     dscf
-$last SCF energy change = 0.76100378E-07
+$last SCF energy change = -.13852053E-06
 $dipole from dscf
-  x     0.00000001164076    y     0.00000000313861    z     0.00000000000000    a.u.
-   | dipole | =    0.0000000306  debye
-$closed shells
- a'      1-30                                   ( 2 )
- a"      1-5                                    ( 2 )
-$maximum norm of cartesian gradient = 0.62618405E-04
-$maximum norm of internal gradient = 0.42586760E-04
-$orbital_max_rnorm 0.34681136595959E-06
+  x    -0.00000000098042    y    -0.00002375939221    z    -0.00000000453110    a.u.
+   | dipole | =    0.0000603908  debye
+$maximum norm of cartesian gradient = 0.73909788E-04
+$maximum norm of internal gradient = 0.11733791E-03
+$orbital_max_rnorm 0.29411194062008E-04
 $end
