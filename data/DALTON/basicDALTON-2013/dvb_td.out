@@ -4,7 +4,7 @@
      *************** Dalton - An Electronic Structure Program ***************
      ************************************************************************
 
-    This is output from DALTON (Release Dalton2013 patch 0)
+    This is output from DALTON 2013.4
    ----------------------------------------------------------------------------
     NOTE:
      
@@ -49,7 +49,7 @@
     and
     
        Dalton, a Molecular Electronic Structure Program,
-       Release DALTON2013.1 (2013), see http://daltonprogram.org
+       Release DALTON2013.4 (2014), see http://daltonprogram.org
    ----------------------------------------------------------------------------
 
     Authors in alphabetical order (major contribution(s) in parenthesis):
@@ -128,35 +128,38 @@
   Hans Agren,               KTH Stockholm,                Sweden      (SIRIUS module, RESPONS, MC-SCRF solvation model)
  --------------------------------------------------------------------------------
 
-     Date and time (Linux)  : Fri Feb 27 03:06:47 2015
-     Host name              : wn699                                   
+     Date and time (Linux)  : Mon Apr 27 14:31:55 2015
+     Host name              : copper                                  
 
- * Work memory size             :   207360000 =  1.545 gigabytes.
+ * Work memory size             :    64000000 =  488.28 megabytes.
 
  * Directories for basis set searches:
-   1) /home/langner
-   2) /usr/local/dalton/intel-13.1/2013/dalton/basis
+   1) /home/eric/development/cclib_berquist/data/DALTON/basicDALTON-2013
+   2) /home/eric/opt/apps/dalton/2013/build_omp/basis
 
 
 Compilation information
 -----------------------
 
- Who compiled             | root
- Host                     | supernova.services.kdm.wcss.pl
- System                   | Linux-2.6.18-348.3.1.el5
+ Who compiled             | eric
+ Host                     | copper
+ System                   | Linux-3.13.0-34-generic
  CMake generator          | Unix Makefiles
  Processor                | x86_64
  64-bit integers          | OFF
- MPI                      | ON
- Fortran compiler         | /usr/local/openmpi/intel-13.1/1.6.5/bin/mpif90
- C compiler               | /usr/local/openmpi/intel-13.1/1.6.5/bin/mpicc
- C++ compiler             | /usr/local/openmpi/intel-13.1/1.6.5/bin/mpicxx
- C++ compiler version     | unknown
+ MPI                      | OFF
+ Fortran compiler         | /home/eric/opt/apps/intel/2013_sp1_update1/compose
+                          | r_xe_2013_sp1.1.106/bin/intel64/ifort
+ Fortran compiler version | ifort (IFORT) 14.0.1 20131008
+ C compiler               | /home/eric/opt/apps/intel/2013_sp1_update1/compose
+                          | r_xe_2013_sp1.1.106/bin/intel64/icc
+ C compiler version       | icc (ICC) 14.0.1 20131008
+ C++ compiler             | /home/eric/opt/apps/intel/2013_sp1_update1/compose
+                          | r_xe_2013_sp1.1.106/bin/intel64/icpc
+ C++ compiler version     | icpc (ICC) 14.0.1 20131008
  Static linking           | OFF
- Last Git revision        | 653a3c9fdcde6b463c7e208ddf10abd66f7c54f6
- Configuration time       | 2014-01-15 11:00:36.908921
-
- * Sequential calculation using 1 CPU
+ Last Git revision        | 7abef2ada27562fe5e02849d6caeaa67c961732f
+ Configuration time       | 2014-11-15 15:24:50.248793
 
 
    Content of the .dal input file
@@ -195,8 +198,6 @@ H             4.9316453546    0.0711049543    0.00
 H            -4.9316453546   -0.0711049543    0.00
                                                   
 **DALTON                                          
-.RUN WAVE FUNCTIONS                               
-.RUN PROPERTIES                                   
 .RUN RESPONSE                                     
 **WAVE FUNCTIONS                                  
 .DFT                                              
@@ -206,7 +207,7 @@ B3LYP
 .SINGLE RESIDUE                                   
 .DIPLEN                                           
 .ROOTS                                            
-2                                                 
+ 5 5 5 5                                          
 **END OF                                          
 
 
@@ -222,7 +223,6 @@ B3LYP
     "Old" integral transformation used (limited to max 255 basis functions)
     Wave function sections will be executed (SIRIUS module)
     Dynamic molecular response properties section will be executed (RESPONSE module)
-    Static molecular property section will be executed (ABACUS module)
  --------------------------------------------------------------------------------
 
 
@@ -246,7 +246,7 @@ B3LYP
   Number of symmetry independent centers:    6
   Number of basis sets to read;    2
   Basis set file used for this atomic type with Z =   6 :
-     "/usr/local/dalton/intel-13.1/2013/dalton/basis/STO-3G"
+     "/home/eric/opt/apps/dalton/2013/build_omp/basis/STO-3G"
 
   Atomic type no.    2
   --------------------
@@ -254,7 +254,7 @@ B3LYP
   Number of symmetry independent centers:    4
   Number of basis sets to read;    2
   Basis set file used for this atomic type with Z =   1 :
-     "/usr/local/dalton/intel-13.1/2013/dalton/basis/STO-3G"
+     "/home/eric/opt/apps/dalton/2013/build_omp/basis/STO-3G"
 
   Atomic type no.    3
   --------------------
@@ -262,7 +262,7 @@ B3LYP
   Number of symmetry independent centers:    2
   Number of basis sets to read;    2
   Basis set file used for this atomic type with Z =   6 :
-     "/usr/local/dalton/intel-13.1/2013/dalton/basis/STO-3G"
+     "/home/eric/opt/apps/dalton/2013/build_omp/basis/STO-3G"
 
   Atomic type no.    4
   --------------------
@@ -270,7 +270,7 @@ B3LYP
   Number of symmetry independent centers:    2
   Number of basis sets to read;    2
   Basis set file used for this atomic type with Z =   1 :
-     "/usr/local/dalton/intel-13.1/2013/dalton/basis/STO-3G"
+     "/home/eric/opt/apps/dalton/2013/build_omp/basis/STO-3G"
 
   Atomic type no.    5
   --------------------
@@ -278,7 +278,7 @@ B3LYP
   Number of symmetry independent centers:    2
   Number of basis sets to read;    2
   Basis set file used for this atomic type with Z =   6 :
-     "/usr/local/dalton/intel-13.1/2013/dalton/basis/STO-3G"
+     "/home/eric/opt/apps/dalton/2013/build_omp/basis/STO-3G"
 
   Atomic type no.    6
   --------------------
@@ -286,7 +286,7 @@ B3LYP
   Number of symmetry independent centers:    4
   Number of basis sets to read;    2
   Basis set file used for this atomic type with Z =   1 :
-     "/usr/local/dalton/intel-13.1/2013/dalton/basis/STO-3G"
+     "/home/eric/opt/apps/dalton/2013/build_omp/basis/STO-3G"
 
 
                       SYMADD: Requested addition of symmetry
@@ -294,8 +294,8 @@ B3LYP
 
  Symmetry test threshold:  5.00E-06
 
- - molecule centered at center of mass and rotated so
-   principal axes of inertia are along coordinate axes.
+@   The molecule is centered at center of mass and rotated
+@   so principal axes of inertia are along coordinate axes.
 
  Symmetry class found: C(2h)          
 
@@ -318,8 +318,10 @@ B3LYP
                          SYMGRP: Point group information
                          -------------------------------
 
-Full point group is: C(2h)          
-Represented as:      C2h
+@    Full point group is: C(2h)          
+@    Represented as:      C2h
+
+@  * The irrep name for each symmetry:    1: Ag     2: Au     3: Bu     4: Bg 
 
    * The point group was generated by:
 
@@ -497,7 +499,7 @@ Represented as:      C2h
  Rotational constants
  --------------------
 
- The molecule is planar.
+@    The molecule is planar.
 
                A                   B                   C
 
@@ -600,24 +602,41 @@ Represented as:      C2h
 
 
 
-    *************************************************************************
-    ****************** Output from HERMIT input processing ******************
-    *************************************************************************
+ ***************************************************************************************
+ ****************** Output from **INTEGRALS input processing (HERMIT) ******************
+ ***************************************************************************************
 
+
+ - Using defaults, no **INTEGRALS input found
+
+ Default print level:        1
+
+ * Nuclear model: Point charge
+
+ Calculation of one- and two-electron Hamiltonian integrals.
+
+ Center of mass  (bohr):      0.000000000000      0.000000000000      0.000000000000
+ Operator center (bohr):      0.000000000000      0.000000000000      0.000000000000
+ Gauge origin    (bohr):      0.000000000000      0.000000000000      0.000000000000
+ Dipole origin   (bohr):      0.000000000000      0.000000000000      0.000000000000
 
 
      ************************************************************************
      ************************** Output from HERINT **************************
      ************************************************************************
 
+ >>>  Time used in ONEDRV     is   0.61 seconds
+ >>>  Time used in HUCKEL     is   0.48 seconds
+ >>>  Time used in QUADRUP    is   0.20 seconds
+ >>>  Time used in KINENE     is   0.12 seconds
 
  Threshold for neglecting two-electron integrals:  1.00D-12
  Number of two-electron integrals written:      491917 ( 29.4% )
  Megabytes written:                              5.634
 
- >>>  Time used in TWOINT     is   1.11 seconds
- >>>> Total CPU  time used in HERMIT:   1.16 seconds
- >>>> Total wall time used in HERMIT:   1.19 seconds
+ >>>  Time used in TWOINT     is   9.08 seconds
+ >>>> Total CPU  time used in HERMIT:  10.63 seconds
+ >>>> Total wall time used in HERMIT:   1.35 seconds
 
 
                         .----------------------------------.
@@ -662,8 +681,8 @@ Represented as:      C2h
  **********************************************************************
 
  
-     Date and time (Linux)  : Fri Feb 27 03:06:48 2015
-     Host name              : wn699                                   
+     Date and time (Linux)  : Mon Apr 27 14:31:57 2015
+     Host name              : copper                                  
 
  Title lines from ".mol" input file:
      divinylbenzene                                                          
@@ -681,14 +700,14 @@ Represented as:      C2h
 
      Wave function specification
      ============================
-@    For the wave function of type :      >>> KS-DFT <<<
+@    Wave function type        >>> KS-DFT <<<
 @    Number of closed shell electrons          70
 @    Number of electrons in active shells       0
 @    Total charge of the molecule               0
 
 @    Spin multiplicity and 2 M_S                1         0
-     Total number of symmetries                 4
-@    Reference state symmetry                   1
+@    Total number of symmetries                 4 (point group: C2h)
+@    Reference state symmetry                   1 (irrep name : Ag )
  
      This is a DFT calculation of type: B3LYP
  Weighted mixed functional:
@@ -701,6 +720,7 @@ Represented as:      C2h
      Orbital specifications
      ======================
      Abelian symmetry species          All |    1    2    3    4
+                                           |  Ag   Au   Bu   Bg 
                                        --- |  ---  ---  ---  ---
      Total number of orbitals           60 |   25    5   25    5
      Number of basis functions          60 |   25    5   25    5
@@ -727,7 +747,7 @@ Represented as:      C2h
 
  >>>>> DIIS optimization of Hartree-Fock <<<<<
 
- C1-DIIS algorithm; max error vectors =    5
+ C1-DIIS algorithm; max error vectors =    8
 
  Automatic occupation of symmetries with  70 electrons.
 
@@ -769,35 +789,35 @@ Represented as:      C2h
 @      MULPOP C   _1 -0.00; C   _2 -0.00; C   _1 -0.08; C   _2 -0.08; C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
 @             C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; C   _1 -0.15; C   _2 -0.15; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
  -----------------------------------------------------------------------------
-      K-S energy, electrons, error :    -46.526346978580  69.9999807981   -1.92D-05
+      K-S energy, electrons, error :    -46.526347037626  69.9999807981   -1.92D-05
 @  7  -382.050716431       1.58D-03  -4.31D-06    15   2  15   3
       Virial theorem: -V/T =      2.016516
 @      MULPOP C   _1 -0.00; C   _2 -0.00; C   _1 -0.08; C   _2 -0.08; C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
 @             C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; C   _1 -0.15; C   _2 -0.15; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
  -----------------------------------------------------------------------------
-      K-S energy, electrons, error :    -46.526334613848  69.9999807966   -1.92D-05
-@  8  -382.050716649       1.95D-04  -2.18D-07    15   2  15   3
+      K-S energy, electrons, error :    -46.526336626954  69.9999807966   -1.92D-05
+@  8  -382.050716649       1.82D-04  -2.18D-07    15   2  15   3
       Virial theorem: -V/T =      2.016516
 @      MULPOP C   _1 -0.00; C   _2 -0.00; C   _1 -0.08; C   _2 -0.08; C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
 @             C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; C   _1 -0.15; C   _2 -0.15; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
  -----------------------------------------------------------------------------
-      K-S energy, electrons, error :    -46.526338522682  69.9999807967   -1.92D-05
-@  9  -382.050716651       1.09D-04  -2.76D-09    15   2  15   3
+      K-S energy, electrons, error :    -46.526338679826  69.9999807967   -1.92D-05
+@  9  -382.050716652       1.05D-04  -2.18D-09    15   2  15   3
       Virial theorem: -V/T =      2.016516
 @      MULPOP C   _1 -0.00; C   _2 -0.00; C   _1 -0.08; C   _2 -0.08; C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
 @             C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; C   _1 -0.15; C   _2 -0.15; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
  -----------------------------------------------------------------------------
-      K-S energy, electrons, error :    -46.526339234321  69.9999807967   -1.92D-05
-@ 10  -382.050716652       1.36D-05  -9.27D-10    15   2  15   3
+      K-S energy, electrons, error :    -46.526338756379  69.9999807967   -1.92D-05
+@ 10  -382.050716652       1.38D-05  -8.56D-10    15   2  15   3
       Virial theorem: -V/T =      2.016516
 @      MULPOP C   _1 -0.00; C   _2 -0.00; C   _1 -0.08; C   _2 -0.08; C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
 @             C   _1 -0.08; C   _2 -0.08; H   _1  0.08; H   _2  0.08; C   _1 -0.15; C   _2 -0.15; H   _1  0.08; H   _2  0.08; H   _1  0.08; H   _2  0.08; 
  -----------------------------------------------------------------------------
-      K-S energy, electrons, error :    -46.526338468865  69.9999807967   -1.92D-05
-@ 11  -382.050716652       6.49D-06  -1.61D-11    15   2  15   3
+      K-S energy, electrons, error :    -46.526338763620  69.9999807967   -1.92D-05
+@ 11  -382.050716652       5.50D-07  -1.81D-11    15   2  15   3
 
 @ *** DIIS converged in  11 iterations !
-@     Converged SCF energy, gradient:   -382.050716652384    6.49D-06
+@     Converged SCF energy, gradient:   -382.050716652386    5.50D-07
     - total time used in SIRFCK :              0.00 seconds
 
 
@@ -810,30 +830,30 @@ Represented as:      C2h
 
  Sym       Kohn-Sham orbital energies
 
-  1    -10.01616637   -10.00394378   -10.00288657   -10.00209628    -9.98818007
-        -0.80583194    -0.71422423    -0.58487271    -0.55551119    -0.50630141
-        -0.45396895    -0.39229801    -0.34337029    -0.28932184    -0.28384163
-         0.33612213     0.38491432     0.41398342     0.44301762     0.48199504
+1 Ag    -10.01616531   -10.00394276   -10.00288623   -10.00209598    -9.98818092
+         -0.80583148    -0.71422411    -0.58487247    -0.55551088    -0.50630122
+         -0.45396879    -0.39229805    -0.34337028    -0.28932149    -0.28384131
+          0.33612238     0.38491444     0.41398347     0.44301796     0.48199509
 
-  2     -0.32087891    -0.20872864     0.04114087     0.09375525     0.18584952
-
-
-  3    -10.01621479   -10.00394467   -10.00288460   -10.00223915    -9.98818015
-        -0.75030157    -0.69628301    -0.66366814    -0.52778541    -0.43556558
-        -0.40737305    -0.39404904    -0.37078927    -0.34727605    -0.30741827
-         0.34427325     0.38318051     0.41486877     0.42943999     0.45736720
-
-  4     -0.25985605    -0.19155719    -0.14937802     0.11436347     0.27596104
+2 Au     -0.32087848    -0.20872854     0.04114110     0.09375556     0.18584991
 
 
-    E(LUMO) :     0.04114087 au (symmetry 2)
-  - E(HOMO) :    -0.14937802 au (symmetry 4)
+3 Bu    -10.01621373   -10.00394366   -10.00288426   -10.00223886    -9.98818099
+         -0.75030119    -0.69628273    -0.66366796    -0.52778529    -0.43556540
+         -0.40737288    -0.39404885    -0.37078905    -0.34727582    -0.30741809
+          0.34427344     0.38318090     0.41486883     0.42944016     0.45736720
+
+4 Bg     -0.25985567    -0.19155689    -0.14937781     0.11436359     0.27596150
+
+
+    E(LUMO) :     0.04114110 au (symmetry 2)
+  - E(HOMO) :    -0.14937781 au (symmetry 4)
   ------------------------------------------
-    gap     :     0.19051889 au
+    gap     :     0.19051891 au
 
  >>> Writing SIRIFC interface file <<<
 
- >>>> CPU and wall time for SCF :      11.821      11.881
+ >>>> CPU and wall time for SCF :      47.147       8.919
 
 
                        .-----------------------------------.
@@ -842,30 +862,30 @@ Represented as:      C2h
 
 
 @    Spin multiplicity:           1
-@    Spatial symmetry:            1
+@    Spatial symmetry:            1 ( irrep  Ag  in C2h )
 @    Total charge of molecule:    0
 
-@    Final DFT energy:           -382.050716652384                 
+@    Final DFT energy:           -382.050716652386                 
 @    Nuclear repulsion:           445.936979976608
-@    Electronic energy:          -827.987696628992
+@    Electronic energy:          -827.987696628994
 
-@    Final gradient norm:           0.000006485790
+@    Final gradient norm:           0.000000550478
 
  
-     Date and time (Linux)  : Fri Feb 27 03:07:00 2015
-     Host name              : wn699                                   
+     Date and time (Linux)  : Mon Apr 27 14:32:05 2015
+     Host name              : copper                                  
 
  (Only coefficients >0.0100 are printed.)
 
- Molecular orbitals for symmetry species  1
- ------------------------------------------
+ Molecular orbitals for symmetry species 1  (Ag )
+ ------------------------------------------------
 
     Orbital        11       12       13       14       15       16       17
    1 C   :1s     0.0323  -0.0217   0.0251   0.0034  -0.0070   0.0682  -0.0227
    2 C   :1s    -0.1064   0.0716  -0.0903  -0.0228   0.0338  -0.4014   0.1370
    3 C   :2px   -0.0943   0.0183   0.0836   0.0292   0.3104  -0.1769   0.0708
    4 C   :2py   -0.1061   0.0041  -0.0303  -0.2972  -0.0141  -0.2262  -0.1069
-   5 C   :1s     0.0134   0.0252   0.0053  -0.0027  -0.0120   0.0282   0.0644
+   5 C   :1s     0.0134   0.0251   0.0053  -0.0027  -0.0120   0.0282   0.0644
    6 C   :1s    -0.0516  -0.0840  -0.0269   0.0088   0.0356  -0.1736  -0.3933
    7 C   :2px   -0.1775   0.0345  -0.1668  -0.0274  -0.2253  -0.3041  -0.0454
    8 C   :2py   -0.0849   0.0748  -0.0805   0.3070   0.0313   0.0558  -0.1157
@@ -887,8 +907,8 @@ Represented as:      C2h
   24 H   :1s    -0.1792  -0.0250   0.2681   0.0523  -0.1159  -0.1078   0.3915
   25 H   :1s     0.0214   0.2626  -0.1431  -0.1355   0.0898   0.3586  -0.2525
 
- Molecular orbitals for symmetry species  2
- ------------------------------------------
+ Molecular orbitals for symmetry species 2  (Au )
+ ------------------------------------------------
 
     Orbital         1        2        3        4
    1 C   :2pz    0.3376  -0.0180  -0.4426   0.0319
@@ -897,8 +917,8 @@ Represented as:      C2h
    4 C   :2pz    0.1740   0.4138  -0.2562  -0.0038
    5 C   :2pz    0.0924   0.4180   0.4496  -0.0108
 
- Molecular orbitals for symmetry species  3
- ------------------------------------------
+ Molecular orbitals for symmetry species 3  (Bu )
+ ------------------------------------------------
 
     Orbital        11       12       13       14       15       16       17
    1 C   :1s     0.0695   0.0227  -0.0026   0.0032   0.0103   0.0337  -0.0583
@@ -912,7 +932,7 @@ Represented as:      C2h
    9 C   :1s    -0.0440   0.0118   0.0197  -0.0071  -0.0137  -0.0159   0.0051
   10 C   :1s     0.1529  -0.0368  -0.0622   0.0204   0.0473   0.0966  -0.0230
   11 C   :2px   -0.0439  -0.2552  -0.0976  -0.1336   0.1382  -0.2700  -0.1376
-  12 C   :2py    0.2061   0.0341   0.2774  -0.1566  -0.0429   0.0944   0.3944
+  12 C   :2py    0.2061   0.0342   0.2774  -0.1566  -0.0429   0.0944   0.3944
   13 H   :1s     0.2267   0.0366  -0.2523   0.0075  -0.0467   0.3219   0.1157
   14 H   :1s     0.2306   0.1326   0.2182  -0.0469  -0.0539  -0.2709  -0.4057
   15 C   :1s    -0.0153  -0.0026  -0.0019  -0.0011   0.0027   0.0077   0.0934
@@ -921,14 +941,14 @@ Represented as:      C2h
   18 C   :2py    0.1306  -0.1852   0.0562   0.2462   0.0830  -0.0831   0.2913
   19 H   :1s     0.0281   0.0124   0.0167  -0.1456   0.2591   0.4339   0.1587
   20 C   :1s     0.0122   0.0011   0.0045  -0.0205   0.0035   0.0025  -0.0509
-  21 C   :1s    -0.0507   0.0075  -0.0185   0.0566  -0.0144  -0.0192   0.2976
+  21 C   :1s    -0.0508   0.0075  -0.0185   0.0566  -0.0144  -0.0192   0.2976
   22 C   :2px    0.0242  -0.2481   0.0737   0.0270  -0.2347  -0.3422   0.1447
   23 C   :2py   -0.1515   0.0516  -0.0215  -0.2720  -0.0588  -0.0505   0.0983
   24 H   :1s    -0.0422   0.2155  -0.0540  -0.0514   0.2310  -0.3231   0.0107
   25 H   :1s    -0.1051  -0.0871   0.0152  -0.1579  -0.2124   0.2837  -0.3521
 
- Molecular orbitals for symmetry species  4
- ------------------------------------------
+ Molecular orbitals for symmetry species 4  (Bg )
+ ------------------------------------------------
 
     Orbital         1        2        3        4        5
    1 C   :2pz    0.3490  -0.0058   0.3876   0.0234  -0.5435
@@ -939,12 +959,12 @@ Represented as:      C2h
 
 
 
- >>>> Total CPU  time used in SIRIUS :     11.88 seconds
- >>>> Total wall time used in SIRIUS :     11.94 seconds
+ >>>> Total CPU  time used in SIRIUS :     48.48 seconds
+ >>>> Total wall time used in SIRIUS :      9.11 seconds
 
  
-     Date and time (Linux)  : Fri Feb 27 03:07:00 2015
-     Host name              : wn699                                   
+     Date and time (Linux)  : Mon Apr 27 14:32:06 2015
+     Host name              : copper                                  
 
 
                      .---------------------------------------.
@@ -966,3 +986,849 @@ Represented as:      C2h
  <<<<<<<<<< OUTPUT FROM RESPONSE INPUT PROCESSING >>>>>>>>>>
 
 
+
+
+  Linear Response single residue calculation
+ -------------------------------------------
+
+
+    3 input options by user.
+
+ Print level                                    : IPRPP  =   2
+ Maximum number of iterations for eigenval.eqs. : MAXITP =  60
+ Threshold for convergence of eigenvalue eqs.   : THCPP  = 1.000D-03
+ Maximum iterations in optimal orbital algorithm: MAXITO =   5
+
+      5 Excitation energies are calculated for symmetry no.    1
+
+      5 Excitation energies are calculated for symmetry no.    2
+
+      1 property residues are calculated with labels:
+
+               ZDIPLEN 
+
+      5 Excitation energies are calculated for symmetry no.    3
+
+      2 property residues are calculated with labels:
+
+               XDIPLEN 
+               YDIPLEN 
+
+      5 Excitation energies are calculated for symmetry no.    4
+
+ Integral transformation: Total CPU and WALL times (sec)       2.383       0.342
+
+
+   SCF energy         :     -382.050716652385688
+ -- inactive part     :     -827.987696628993717
+ -- nuclear repulsion :      445.936979976608029
+
+
+                    *****************************************
+                    *** DFT response calculation (TD-DFT) ***
+                    *****************************************
+
+
+
+ >>>>>>>>>> Linear response calculation
+ >>>>>>>>>> Symmetry of excitation/property operator(s)    1  ( Ag )
+
+ Number of excitations of this symmetry            5
+ Number of response properties of this symmetry    0
+ Number of C6/C8 properties of this symmetry       0
+
+
+ Perturbation symmetry.     KSYMOP:       1
+ Perturbation spin symmetry.TRPLET:       F
+ Orbital variables.         KZWOPT:     312
+ Configuration variables.   KZCONF:       0
+ Total number of variables. KZVAR :     312
+ Electrons in DFTMOMO:   69.99998079667097
+
+
+
+ <<< EXCITATION ENERGIES AND TRANSITION MOMENT CALCULATION (MCTDHF) >>>
+
+ Operator symmetry = 1  ( Ag ); triplet =   F
+
+
+ *** THE REQUESTED    5 SOLUTION VECTORS CONVERGED
+
+ Convergence of RSP solution vectors, threshold = 1.00D-03
+ ---------------------------------------------------------------
+ (dimension of paired reduced space:   44)
+ RSP solution vector no.    1; norm of residual   1.09D-04
+ RSP solution vector no.    2; norm of residual   6.62D-05
+ RSP solution vector no.    3; norm of residual   1.49D-04
+ RSP solution vector no.    4; norm of residual   1.53D-04
+ RSP solution vector no.    5; norm of residual   5.35D-04
+
+ *** RSPCTL MICROITERATIONS CONVERGED
+
+
+ **************************************************************************************
+ *** @ Excit. operator sym 1 & ref. state sym 1 => excited state symmetry 1  ( Ag ) ***
+ **************************************************************************************
+
+
+
+ @ Excited state no:    1 in symmetry 1  ( Ag )
+ ----------------------------------------------
+
+@ Excitation energy :  0.22840770     au
+@                      6.2152896     eV;   50129.694     cm-1;   599.68431     kJ / mol
+
+@ Total energy :      -381.82231     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     27   28  0.564533  0.007792  0.790146  0.644560  0.309960  0.244913
+     58   59 -0.422308  0.013798  0.784974  0.651925  0.190188  0.149293
+
+@ Overlap diagnostic LAMBDA =    0.7882
+
+
+ @ Excited state no:    2 in symmetry 1  ( Ag )
+ ----------------------------------------------
+
+@ Excitation energy :  0.27224657     au
+@                      7.4082059     eV;   59751.214     cm-1;   714.78325     kJ / mol
+
+@ Total energy :      -381.77847     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     27   28  0.155585  0.023805  0.790146  0.644560  0.017366  0.013722
+     27   29  0.568954  0.003196  0.391113  0.170129  0.320083  0.125189
+     57   59 -0.325667  0.001135  0.403785  0.192369  0.106800  0.043124
+     58   59  0.206827  0.023104  0.784974  0.651925  0.033754  0.026496
+
+@ Overlap diagnostic LAMBDA =    0.4414
+
+
+ @ Excited state no:    3 in symmetry 1  ( Ag )
+ ----------------------------------------------
+
+@ Excitation energy :  0.27376038     au
+@                      7.4493989     eV;   60083.458     cm-1;   718.75776     kJ / mol
+
+@ Total energy :      -381.77696     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     27   28 -0.369348 -0.057905  0.790146  0.644560  0.096997  0.076642
+     27   29  0.127550 -0.000073  0.391113  0.170129  0.016288  0.006370
+     56   59 -0.110356  0.016689  0.814013  0.728874  0.016141  0.013139
+     57   59 -0.290279 -0.001273  0.403785  0.192369  0.083524  0.033726
+     58   59 -0.494907 -0.055372  0.784974  0.651925  0.193191  0.151650
+
+@ Overlap diagnostic LAMBDA =    0.6952
+
+
+ @ Excited state no:    4 in symmetry 1  ( Ag )
+ ----------------------------------------------
+
+@ Excitation energy :  0.28435766     au
+@                      7.7377654     eV;   62409.291     cm-1;   746.58091     kJ / mol
+
+@ Total energy :      -381.76636     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     26   29 -0.089878  0.018836  0.758454  0.694311  0.011819  0.008964
+     27   29 -0.393875 -0.010678  0.391113  0.170129  0.146840  0.057431
+     57   59 -0.550146 -0.011535  0.403785  0.192369  0.290102  0.117139
+     58   59  0.134972  0.016706  0.784974  0.651925  0.013987  0.010979
+
+@ Overlap diagnostic LAMBDA =    0.4341
+
+
+ @ Excited state no:    5 in symmetry 1  ( Ag )
+ ----------------------------------------------
+
+@ Excitation energy :  0.33641955     au
+@                      9.1544416     eV;   73835.556     cm-1;   883.26939     kJ / mol
+
+@ Total energy :      -381.71430     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     26   28 -0.671967 -0.013517  0.828442  0.685716  0.433556  0.359176
+     27   30  0.125403 -0.006329  0.804718  0.712661  0.017353  0.013965
+     58   60  0.172305 -0.013842  0.828429  0.691020  0.034651  0.028706
+
+@ Overlap diagnostic LAMBDA =    0.8259
+
+
+ Time used in polarization propagator calculation is     49.52 CPU seconds for symmetry 1
+
+
+ >>>>>>>>>> Linear response calculation
+ >>>>>>>>>> Symmetry of excitation/property operator(s)    2  ( Au )
+
+ Number of excitations of this symmetry            5
+ Number of response properties of this symmetry    0
+ Number of C6/C8 properties of this symmetry       0
+
+
+ Perturbation symmetry.     KSYMOP:       2
+ Perturbation spin symmetry.TRPLET:       F
+ Orbital variables.         KZWOPT:     125
+ Configuration variables.   KZCONF:       0
+ Total number of variables. KZVAR :     125
+ Electrons in DFTMOMO:   69.99998079667097
+
+
+
+ <<< EXCITATION ENERGIES AND TRANSITION MOMENT CALCULATION (MCTDHF) >>>
+
+ Operator symmetry = 2  ( Au ); triplet =   F
+
+
+ *** THE REQUESTED    5 SOLUTION VECTORS CONVERGED
+
+ Convergence of RSP solution vectors, threshold = 1.00D-03
+ ---------------------------------------------------------------
+ (dimension of paired reduced space:   38)
+ RSP solution vector no.    1; norm of residual   3.45D-04
+ RSP solution vector no.    2; norm of residual   2.07D-04
+ RSP solution vector no.    3; norm of residual   1.74D-04
+ RSP solution vector no.    4; norm of residual   2.01D-04
+ RSP solution vector no.    5; norm of residual   6.94D-04
+
+ *** RSPCTL MICROITERATIONS CONVERGED
+
+@ Transition operator type:    ZDIPLEN 
+@ STATE NO:    1 *TRANSITION MOMENT: -7.62764937E-04 *ENERGY(eV):   7.6417128    
+@ STATE NO:    2 *TRANSITION MOMENT:  4.27759311E-02 *ENERGY(eV):   7.8149882    
+@ STATE NO:    3 *TRANSITION MOMENT:  1.63634731E-02 *ENERGY(eV):   8.9059501    
+@ STATE NO:    4 *TRANSITION MOMENT:  2.79264932E-04 *ENERGY(eV):   9.0211433    
+@ STATE NO:    5 *TRANSITION MOMENT:  2.97089743E-03 *ENERGY(eV):   9.3128309    
+
+
+ **************************************************************************************
+ *** @ Excit. operator sym 2 & ref. state sym 1 => excited state symmetry 2  ( Au ) ***
+ **************************************************************************************
+
+
+
+ @ Excited state no:    1 in symmetry 2  ( Au )
+ ----------------------------------------------
+
+@ Excitation energy :  0.28082779     au
+@                      7.6417128     eV;   61634.574     cm-1;   737.31324     kJ / mol
+
+@ Total energy :      -381.76989     au
+
+@ Operator type:    ZDIPLEN 
+@ Oscillator strength (LENGTH)   :  1.08925675E-07  (Transition moment : -7.62764937E-04 )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   28 -0.157941  0.000608  0.546017  0.227913  0.025138  0.013726
+     15   28 -0.683718 -0.001708  0.492599  0.193173  0.465137  0.229126
+
+@ Overlap diagnostic LAMBDA =    0.4951
+
+
+ @ Excited state no:    2 in symmetry 2  ( Au )
+ ----------------------------------------------
+
+@ Excitation energy :  0.28719554     au
+@                      7.8149882     eV;   63032.135     cm-1;   754.03178     kJ / mol
+
+@ Total energy :      -381.76352     au
+
+@ Operator type:    ZDIPLEN 
+@ Oscillator strength (LENGTH)   :  3.50336494E-04  (Transition moment :  4.27759311E-02 )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   28  0.684178  0.004411  0.546017  0.227913  0.462083  0.252305
+     15   28 -0.156194 -0.002027  0.492599  0.193173  0.023767  0.011708
+
+@ Overlap diagnostic LAMBDA =    0.5427
+
+
+ @ Excited state no:    3 in symmetry 2  ( Au )
+ ----------------------------------------------
+
+@ Excitation energy :  0.32728766     au
+@                      8.9059501     eV;   71831.337     cm-1;   859.29361     kJ / mol
+
+@ Total energy :      -381.72343     au
+
+@ Operator type:    ZDIPLEN 
+@ Oscillator strength (LENGTH)   :  5.84237380E-05  (Transition moment :  1.63634731E-02 )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   29  0.227067  0.002087  0.420365  0.187227  0.050616  0.021277
+     15   29  0.663822  0.003908  0.442182  0.192044  0.435488  0.192565
+
+@ Overlap diagnostic LAMBDA =    0.4387
+
+
+ @ Excited state no:    4 in symmetry 2  ( Au )
+ ----------------------------------------------
+
+@ Excitation energy :  0.33152093     au
+@                      9.0211433     eV;   72760.432     cm-1;   870.40805     kJ / mol
+
+@ Total energy :      -381.71920     au
+
+@ Operator type:    ZDIPLEN 
+@ Oscillator strength (LENGTH)   :  1.72366354E-08  (Transition moment :  2.79264932E-04 )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   29  0.662224  0.001782  0.420365  0.187227  0.436184  0.183356
+     15   29 -0.217953  0.000148  0.442182  0.192044  0.047568  0.021034
+
+@ Overlap diagnostic LAMBDA =    0.4203
+
+
+ @ Excited state no:    5 in symmetry 2  ( Au )
+ ----------------------------------------------
+
+@ Excitation energy :  0.34224025     au
+@                      9.3128309     eV;   75113.052     cm-1;   898.55163     kJ / mol
+
+@ Total energy :      -381.70848     au
+
+@ Operator type:    ZDIPLEN 
+@ Oscillator strength (LENGTH)   :  2.01379444E-06  (Transition moment :  2.97089743E-03 )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     13   28 -0.670525 -0.003415  0.488389  0.190857  0.445036  0.217351
+     45   59  0.189279  0.003010  0.494991  0.195912  0.034696  0.017174
+
+@ Overlap diagnostic LAMBDA =    0.4887
+
+
+ Time used in polarization propagator calculation is     39.11 CPU seconds for symmetry 2
+
+
+ >>>>>>>>>> Linear response calculation
+ >>>>>>>>>> Symmetry of excitation/property operator(s)    3  ( Bu )
+
+ Number of excitations of this symmetry            5
+ Number of response properties of this symmetry    0
+ Number of C6/C8 properties of this symmetry       0
+
+
+ Perturbation symmetry.     KSYMOP:       3
+ Perturbation spin symmetry.TRPLET:       F
+ Orbital variables.         KZWOPT:     313
+ Configuration variables.   KZCONF:       0
+ Total number of variables. KZVAR :     313
+ Electrons in DFTMOMO:   69.99998079667097
+
+
+
+ <<< EXCITATION ENERGIES AND TRANSITION MOMENT CALCULATION (MCTDHF) >>>
+
+ Operator symmetry = 3  ( Bu ); triplet =   F
+
+
+ *** THE REQUESTED    5 SOLUTION VECTORS CONVERGED
+
+ Convergence of RSP solution vectors, threshold = 1.00D-03
+ ---------------------------------------------------------------
+ (dimension of paired reduced space:   48)
+ RSP solution vector no.    1; norm of residual   7.27D-05
+ RSP solution vector no.    2; norm of residual   4.45D-05
+ RSP solution vector no.    3; norm of residual   2.88D-04
+ RSP solution vector no.    4; norm of residual   1.90D-04
+ RSP solution vector no.    5; norm of residual   3.76D-04
+
+ *** RSPCTL MICROITERATIONS CONVERGED
+
+@ Transition operator type:    XDIPLEN 
+@ STATE NO:    1 *TRANSITION MOMENT:  0.26144181     *ENERGY(eV):   5.3359892    
+@ STATE NO:    2 *TRANSITION MOMENT: -0.77759533     *ENERGY(eV):   5.3721474    
+@ STATE NO:    3 *TRANSITION MOMENT: -0.75482492     *ENERGY(eV):   6.7711331    
+@ STATE NO:    4 *TRANSITION MOMENT: -2.89353255E-02 *ENERGY(eV):   7.5479570    
+@ STATE NO:    5 *TRANSITION MOMENT:  0.61094185     *ENERGY(eV):   8.0477212    
+
+@ Transition operator type:    YDIPLEN 
+@ STATE NO:    1 *TRANSITION MOMENT:   1.0784599     *ENERGY(eV):   5.3359892    
+@ STATE NO:    2 *TRANSITION MOMENT:  -2.1410806     *ENERGY(eV):   5.3721474    
+@ STATE NO:    3 *TRANSITION MOMENT:  0.72393748     *ENERGY(eV):   6.7711331    
+@ STATE NO:    4 *TRANSITION MOMENT:  0.14867375     *ENERGY(eV):   7.5479570    
+@ STATE NO:    5 *TRANSITION MOMENT:   1.6481400     *ENERGY(eV):   8.0477212    
+
+
+ **************************************************************************************
+ *** @ Excit. operator sym 3 & ref. state sym 1 => excited state symmetry 3  ( Bu ) ***
+ **************************************************************************************
+
+
+
+ @ Excited state no:    1 in symmetry 3  ( Bu )
+ ----------------------------------------------
+
+@ Excitation energy :  0.19609400     au
+@                      5.3359892     eV;   43037.658     cm-1;   514.84472     kJ / mol
+
+@ Total energy :      -381.85462     au
+
+@ Operator type:    XDIPLEN 
+@ Oscillator strength (LENGTH)   :  8.93558787E-03  (Transition moment :  0.26144181     )
+
+@ Operator type:    YDIPLEN 
+@ Oscillator strength (LENGTH)   :  0.15204812      (Transition moment :   1.0784599     )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     57   28  0.482959 -0.002487  0.510407  0.314081  0.235658  0.120282
+     58   28 -0.301772 -0.036251  0.923217  0.946907  0.070502  0.065088
+     58   29 -0.415012  0.012811  0.531993  0.308755  0.183032  0.097372
+
+@ Overlap diagnostic LAMBDA =    0.5793
+
+
+ @ Excited state no:    2 in symmetry 3  ( Bu )
+ ----------------------------------------------
+
+@ Excitation energy :  0.19742279     au
+@                      5.3721474     eV;   43329.294     cm-1;   518.33345     kJ / mol
+
+@ Total energy :      -381.85329     au
+
+@ Operator type:    XDIPLEN 
+@ Oscillator strength (LENGTH)   :  7.95817193E-02  (Transition moment : -0.77759533     )
+
+@ Operator type:    YDIPLEN 
+@ Oscillator strength (LENGTH)   :  0.60335383      (Transition moment :  -2.1410806     )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     57   28  0.252471  0.001286  0.510407  0.314081  0.063094  0.032204
+     58   28  0.636410  0.079180  0.923217  0.946907  0.310506  0.286665
+     58   29 -0.169345  0.006266  0.531993  0.308755  0.030839  0.016406
+
+@ Overlap diagnostic LAMBDA =    0.8273
+
+
+ @ Excited state no:    3 in symmetry 3  ( Bu )
+ ----------------------------------------------
+
+@ Excitation energy :  0.24883457     au
+@                      6.7711331     eV;   54612.875     cm-1;   653.31507     kJ / mol
+
+@ Total energy :      -381.80188     au
+
+@ Operator type:    XDIPLEN 
+@ Oscillator strength (LENGTH)   :  9.45174328E-02  (Transition moment : -0.75482492     )
+
+@ Operator type:    YDIPLEN 
+@ Oscillator strength (LENGTH)   :  8.69403885E-02  (Transition moment :  0.72393748     )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     56   29 -0.146874  0.029381  0.375525  0.130681  0.031066  0.011666
+     57   28  0.428963  0.055186  0.510407  0.314081  0.139709  0.071309
+     57   30  0.117515 -0.028791  0.361655  0.126912  0.021406  0.007741
+     58   29  0.530452  0.052943  0.531993  0.308755  0.228015  0.121302
+
+@ Overlap diagnostic LAMBDA =    0.5120
+
+
+ @ Excited state no:    4 in symmetry 3  ( Bu )
+ ----------------------------------------------
+
+@ Excitation energy :  0.27738232     au
+@                      7.5479570     eV;   60878.383     cm-1;   728.26718     kJ / mol
+
+@ Total energy :      -381.77333     au
+
+@ Operator type:    XDIPLEN 
+@ Oscillator strength (LENGTH)   :  1.54826133E-04  (Transition moment : -2.89353255E-02 )
+
+@ Operator type:    YDIPLEN 
+@ Oscillator strength (LENGTH)   :  4.08748435E-03  (Transition moment :  0.14867375     )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     27   59  0.103434 -0.008226  0.948466  0.944335  0.012468  0.011825
+     56   28  0.629292  0.011333  0.883156  0.788668  0.381874  0.337254
+     58   30  0.284587 -0.014825  0.886718  0.787662  0.089648  0.079492
+
+@ Overlap diagnostic LAMBDA =    0.8846
+
+
+ @ Excited state no:    5 in symmetry 3  ( Bu )
+ ----------------------------------------------
+
+@ Excitation energy :  0.29574832     au
+@                      8.0477212     eV;   64909.253     cm-1;   776.48709     kJ / mol
+
+@ Total energy :      -381.75497     au
+
+@ Operator type:    XDIPLEN 
+@ Oscillator strength (LENGTH)   :  7.35920300E-02  (Transition moment :  0.61094185     )
+
+@ Operator type:    YDIPLEN 
+@ Oscillator strength (LENGTH)   :  0.53557365      (Transition moment :   1.6481400     )
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     26   59  0.091763 -0.017480  0.609922  0.290911  0.011934  0.007279
+     27   59 -0.192408 -0.003999  0.948466  0.944335  0.035498  0.033669
+     57   29  0.649174  0.072870  0.954643  0.954693  0.332126  0.317062
+     58   30 -0.142127 -0.000024  0.886718  0.787662  0.020193  0.017906
+
+@ Overlap diagnostic LAMBDA =    0.9221
+
+
+ Time used in polarization propagator calculation is     53.86 CPU seconds for symmetry 3
+
+
+ >>>>>>>>>> Linear response calculation
+ >>>>>>>>>> Symmetry of excitation/property operator(s)    4  ( Bg )
+
+ Number of excitations of this symmetry            5
+ Number of response properties of this symmetry    0
+ Number of C6/C8 properties of this symmetry       0
+
+
+ Perturbation symmetry.     KSYMOP:       4
+ Perturbation spin symmetry.TRPLET:       F
+ Orbital variables.         KZWOPT:     125
+ Configuration variables.   KZCONF:       0
+ Total number of variables. KZVAR :     125
+ Electrons in DFTMOMO:   69.99998079667097
+
+
+
+ <<< EXCITATION ENERGIES AND TRANSITION MOMENT CALCULATION (MCTDHF) >>>
+
+ Operator symmetry = 4  ( Bg ); triplet =   F
+
+
+ *** THE REQUESTED    5 SOLUTION VECTORS CONVERGED
+
+ Convergence of RSP solution vectors, threshold = 1.00D-03
+ ---------------------------------------------------------------
+ (dimension of paired reduced space:   46)
+ RSP solution vector no.    1; norm of residual   1.33D-04
+ RSP solution vector no.    2; norm of residual   3.02D-04
+ RSP solution vector no.    3; norm of residual   3.07D-04
+ RSP solution vector no.    4; norm of residual   3.47D-04
+ RSP solution vector no.    5; norm of residual   2.64D-04
+
+ *** RSPCTL MICROITERATIONS CONVERGED
+
+
+ **************************************************************************************
+ *** @ Excit. operator sym 4 & ref. state sym 1 => excited state symmetry 4  ( Bg ) ***
+ **************************************************************************************
+
+
+
+ @ Excited state no:    1 in symmetry 4  ( Bg )
+ ----------------------------------------------
+
+@ Excitation energy :  0.30656802     au
+@                      8.3421402     eV;   67283.903     cm-1;   804.89422     kJ / mol
+
+@ Total energy :      -381.74415     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     15   59  0.113639  0.002024  0.409018  0.100785  0.012458  0.005095
+     45   28  0.689280  0.003778  0.505620  0.211490  0.469913  0.237597
+
+@ Overlap diagnostic LAMBDA =    0.5029
+
+
+ @ Excited state no:    2 in symmetry 4  ( Bg )
+ ----------------------------------------------
+
+@ Excitation energy :  0.33988167     au
+@                      9.2486508     eV;   74595.404     cm-1;   892.35919     kJ / mol
+
+@ Total energy :      -381.71083     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   59 -0.204152 -0.001793  0.456517  0.150045  0.040949  0.018694
+     15   59 -0.120714  0.000300  0.409018  0.100785  0.014644  0.005990
+     44   28  0.651138  0.002508  0.563887  0.246550  0.420720  0.237239
+
+@ Overlap diagnostic LAMBDA =    0.5469
+
+
+ @ Excited state no:    3 in symmetry 4  ( Bg )
+ ----------------------------------------------
+
+@ Excitation energy :  0.35998701     au
+@                      9.7957450     eV;   79008.017     cm-1;   945.14576     kJ / mol
+
+@ Total energy :      -381.69073     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   59  0.194985  0.001091  0.456517  0.150045  0.037595  0.017163
+     15   59 -0.590000 -0.001555  0.409018  0.100785  0.346268  0.141630
+     43   28  0.132166  0.000865  0.395238  0.108285  0.017240  0.006814
+     45   28  0.119396 -0.001583  0.505620  0.211490  0.014636  0.007400
+     45   29 -0.244778 -0.000833  0.202127  0.041227  0.059509  0.012028
+
+@ Overlap diagnostic LAMBDA =    0.3941
+
+
+ @ Excited state no:    4 in symmetry 4  ( Bg )
+ ----------------------------------------------
+
+@ Excitation energy :  0.36349070     au
+@                      9.8910852     eV;   79776.987     cm-1;   954.34469     kJ / mol
+
+@ Total energy :      -381.68723     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   59  0.537033  0.001600  0.456517  0.150045  0.286688  0.130878
+     43   28 -0.290996 -0.001567  0.395238  0.108285  0.083770  0.033109
+     44   28  0.214446 -0.000078  0.563887  0.246550  0.046021  0.025951
+     45   29  0.244454  0.000797  0.202127  0.041227  0.059369  0.012000
+
+@ Overlap diagnostic LAMBDA =    0.4265
+
+
+ @ Excited state no:    5 in symmetry 4  ( Bg )
+ ----------------------------------------------
+
+@ Excitation energy :  0.36553804     au
+@                      9.9467961     eV;   80226.326     cm-1;   959.71998     kJ / mol
+
+@ Total energy :      -381.68518     au
+
+
+                            PBHT MO Overlap Diagnostic
+                            --------------------------
+
+  Reference: MJG Peach, P Benfield, T Helgaker, and DJ Tozer.
+             J Chem Phys 128, 044118 (2008)
+
+
+  The dominant contributions:
+
+      I    A    K_IA      K_AI   <|I|*|A|> <I^2*A^2>    Weight   Contrib
+
+     14   59 -0.140712 -0.000057  0.456517  0.150045  0.019784  0.009032
+     15   59 -0.250181 -0.000029  0.409018  0.100785  0.062576  0.025595
+     43   28  0.182078  0.000068  0.395238  0.108285  0.033127  0.013093
+     45   29  0.606958  0.000291  0.202127  0.041227  0.368044  0.074392
+
+@ Overlap diagnostic LAMBDA =    0.2601
+
+
+ Time used in polarization propagator calculation is     47.74 CPU seconds for symmetry 4
+
+ >>>> Total CPU  time used in RESPONSE:  3 minutes 13 seconds
+ >>>> Total wall time used in RESPONSE:  48.33 seconds
+
+
+                   .-------------------------------------------.
+                   | End of Dynamic Property Section (RESPONS) |
+                   `-------------------------------------------'
+
+ >>>> Total CPU  time used in DALTON:  4 minutes 13 seconds
+ >>>> Total wall time used in DALTON:  59.17 seconds
+
+ 
+     Date and time (Linux)  : Mon Apr 27 14:32:54 2015
+     Host name              : copper                                  
