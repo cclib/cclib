@@ -34,8 +34,8 @@ Copyright (C) 2009-2019 Intel Corporation. All rights reserved.
  
                        Version 2.1
  
-                     smp-n220.crc.pitt.edu                             
-                     Sun Jan 19 18:03:35 EST 2025                      
+                     smp-n223.crc.pitt.edu                             
+                     Mon Jan 20 14:25:27 EST 2025                      
                      integer*8 version is running
  
 ********************************************************************************
@@ -62,13 +62,14 @@ A1=60.0
 A2=120.0                                                                        
 D=180.0                                                                         
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
                                                                                 
 ********************************************************************************
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
     -------------------------------------------------------------------
                     CFOUR Control Parameters 
     -------------------------------------------------------------------
@@ -422,12 +423,11 @@ PRINT=1)
   GENBAS file not present.   Using default GENBAS. 
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/set_genbas
---executable set_genbas finished with status     0 in        0.01 seconds (walltime).
+--executable set_genbas finished with status     0 in        0.14 seconds (walltime).
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.07/       0.10 seconds.
---executable xjoda finished with status     0 in        0.11 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.09/       0.27 seconds.
+--executable xjoda finished with status     0 in        0.30 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -1258,12 +1258,12 @@ FINISH
   @TWOEL-I,    1745065 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3519722.
   @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.28/       2.28 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        2.29/       2.29 seconds.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        2.29/       2.30 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.31 seconds (walltime).
+--executable xvmol finished with status     0 in        2.37 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -1281,7 +1281,7 @@ Running with 1 threads/proc
           13   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.00/       0.01 seconds.
 --executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
@@ -5946,8 +5946,8 @@ Eigenvalue     15.058168     15.058168     15.834839     15.834839     16.827835
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.25/       0.25 seconds.
---executable xvscf finished with status     0 in        0.26 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.27/       0.27 seconds.
+--executable xvscf finished with status     0 in        0.29 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -6420,7 +6420,7 @@ Eigenvalue     15.058168     15.058168     15.834839     15.834839     16.827835
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -6448,7 +6448,7 @@ Eigenvalue     15.058168     15.058168     15.834839     15.834839     16.827835
  H #4 4    -2.6636807888           -4.6136304608            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.99 seconds.
+ Evaluation of 2e integral derivatives required    6.79 seconds.
 
                             Molecular gradient
                             ------------------
@@ -6485,11 +6485,10 @@ Eigenvalue     15.058168     15.058168     15.834839     15.834839     16.827835
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        7.02/       7.02 seconds.
---executable xvdint finished with status     0 in        7.04 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.82/       6.83 seconds.
+--executable xvdint finished with status     0 in        6.95 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  1.
   igrd and ihes are                      0                     0
   gradient from JOBARC 
@@ -6639,7 +6638,9 @@ D    =      180.000000000000000
 R2   =        1.010923486964882                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -6748,10 +6749,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        8081.6450372182          8081.6450372182          4040.8225186091
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
  @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+--executable xjoda finished with status     0 in        0.04 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -7581,13 +7581,13 @@ FINISH
   @TWOEL-I,     575088 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1744914 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3519338.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.29/       2.29 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        2.30/       2.30 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.27/       2.27 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        2.28/       2.29 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.32 seconds (walltime).
+--executable xvmol finished with status     0 in        2.31 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -7605,8 +7605,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.03 seconds.
+--executable xvmol2ja finished with status     0 in        0.07 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -12370,8 +12370,8 @@ Eigenvalue     14.517146     14.517997     15.373715     15.376434     16.141596
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.28/       0.29 seconds.
---executable xvscf finished with status     0 in        0.30 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.28/       0.31 seconds.
+--executable xvscf finished with status     0 in        0.39 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -12844,7 +12844,7 @@ Eigenvalue     14.517146     14.517997     15.373715     15.376434     16.141596
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -12872,7 +12872,7 @@ Eigenvalue     14.517146     14.517997     15.373715     15.376434     16.141596
  H #4 4    -0.1420223152           -1.3434324134            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.94 seconds.
+ Evaluation of 2e integral derivatives required    6.60 seconds.
 
                             Molecular gradient
                             ------------------
@@ -12909,11 +12909,10 @@ Eigenvalue     14.517146     14.517997     15.373715     15.376434     16.141596
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.96/       6.97 seconds.
---executable xvdint finished with status     0 in        6.98 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.64/       6.65 seconds.
+--executable xvdint finished with status     0 in        6.68 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  2.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -13072,7 +13071,9 @@ D    =      180.000000000000000
 R2   =        1.117596809833737                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -13181,10 +13182,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        7003.9543349723          7003.9543349723          3501.9771674861
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.03 seconds.
+--executable xjoda finished with status     0 in        0.07 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -14014,13 +14014,13 @@ FINISH
   @TWOEL-I,     574607 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1743273 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3515422.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.36/       2.36 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        2.37/       2.38 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.44/       2.44 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        2.45/       2.46 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.39 seconds (walltime).
+--executable xvmol finished with status     0 in        2.49 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -14038,8 +14038,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.06 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -18699,8 +18699,8 @@ Eigenvalue     14.372267     14.373560     15.075429     15.076187     15.650754
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.25/       0.25 seconds.
---executable xvscf finished with status     0 in        0.26 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.27/       0.29 seconds.
+--executable xvscf finished with status     0 in        0.34 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -19173,7 +19173,7 @@ Eigenvalue     14.372267     14.373560     15.075429     15.076187     15.650754
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -19201,7 +19201,7 @@ Eigenvalue     14.372267     14.373560     15.075429     15.076187     15.650754
  H #4 4    -0.0577083562           -0.9678769422            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.85 seconds.
+ Evaluation of 2e integral derivatives required    6.64 seconds.
 
                             Molecular gradient
                             ------------------
@@ -19238,11 +19238,10 @@ Eigenvalue     14.372267     14.373560     15.075429     15.076187     15.650754
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.87/       6.88 seconds.
---executable xvdint finished with status     0 in        6.89 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.68/       6.68 seconds.
+--executable xvdint finished with status     0 in        6.70 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  3.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -19401,7 +19400,9 @@ D    =      180.000000000000000
 R2   =        1.204247544062752                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -19510,10 +19511,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        6238.6301849455          6238.6301849455          3119.3150924728
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.03 seconds.
+--executable xjoda finished with status     0 in        0.07 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -20337,19 +20337,19 @@ FINISH
   119    5  C #2     3D2+   4  89   1.0  90  -1.0  91   1.0  92  -1.0
   120    6  H #4     2PZ    4 123   1.0 124  -1.0 125  -1.0 126   1.0
   NUCLEAR REPULSION ENERGY :  211.2174881840 A.U.
-  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.01 SECONDS.
+  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.02 SECONDS.
   @TWOEL-I,     161668 INTEGRALS OF SYMMETRY TYPE  I I I I
   @TWOEL-I,    1033801 INTEGRALS OF SYMMETRY TYPE  I J I J
   @TWOEL-I,     573408 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741677 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510554.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.91/       1.91 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        1.92/       1.92 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.92/       1.92 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        1.94/       1.94 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        1.94 seconds (walltime).
+--executable xvmol finished with status     0 in        1.99 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -20367,8 +20367,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.06 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -24934,8 +24934,8 @@ Eigenvalue     14.259266     14.278441     14.836800     14.854148     15.295506
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.22/       0.23 seconds.
---executable xvscf finished with status     0 in        0.24 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.24/       0.25 seconds.
+--executable xvscf finished with status     0 in        0.28 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -25408,7 +25408,7 @@ Eigenvalue     14.259266     14.278441     14.836800     14.854148     15.295506
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -25436,7 +25436,7 @@ Eigenvalue     14.259266     14.278441     14.836800     14.854148     15.295506
  H #4 4     0.1906723320           -0.7777603383            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.62 seconds.
+ Evaluation of 2e integral derivatives required    6.61 seconds.
 
                             Molecular gradient
                             ------------------
@@ -25473,11 +25473,10 @@ Eigenvalue     14.259266     14.278441     14.836800     14.854148     15.295506
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.64/       6.65 seconds.
---executable xvdint finished with status     0 in        6.66 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.65/       6.65 seconds.
+--executable xvdint finished with status     0 in        6.69 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  4.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -25636,7 +25635,9 @@ D    =      180.000000000000000
 R2   =        1.250248783017423                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -25745,10 +25746,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5839.9098410448          5839.9098410448          2919.9549205224
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.03 seconds.
+--executable xjoda finished with status     0 in        0.04 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -26578,13 +26578,13 @@ FINISH
   @TWOEL-I,     573398 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741667 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510506.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.73/       1.73 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        1.75/       1.75 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.74/       1.74 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        1.75/       1.76 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        1.78 seconds (walltime).
+--executable xvmol finished with status     0 in        1.77 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -26602,8 +26602,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.04 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -31149,7 +31149,7 @@ Eigenvalue     14.204811     14.230234     14.712185     14.736024     15.112853
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.21/       0.21 seconds.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.20/       0.21 seconds.
 --executable xvscf finished with status     0 in        0.23 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
@@ -31623,7 +31623,7 @@ Eigenvalue     14.204811     14.230234     14.712185     14.736024     15.112853
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -31651,7 +31651,7 @@ Eigenvalue     14.204811     14.230234     14.712185     14.736024     15.112853
  H #4 4     0.3023367989           -0.6785219843            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.66 seconds.
+ Evaluation of 2e integral derivatives required    6.47 seconds.
 
                             Molecular gradient
                             ------------------
@@ -31688,11 +31688,10 @@ Eigenvalue     14.204811     14.230234     14.712185     14.736024     15.112853
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.69/       6.69 seconds.
---executable xvdint finished with status     0 in        6.71 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.50/       6.51 seconds.
+--executable xvdint finished with status     0 in        6.55 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  5.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -31851,7 +31850,9 @@ D    =      180.000000000000000
 R2   =        1.262547252709983                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -31960,10 +31961,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5726.8610997652          5726.8610997652          2863.4305498826
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.04 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.05 seconds.
+--executable xjoda finished with status     0 in        0.11 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -32787,19 +32787,19 @@ FINISH
   119    5  C #2     3D2+   4  89   1.0  90  -1.0  91   1.0  92  -1.0
   120    6  H #4     2PZ    4 123   1.0 124  -1.0 125  -1.0 126   1.0
   NUCLEAR REPULSION ENERGY :  202.3369888160 A.U.
-  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.01 SECONDS.
+  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.02 SECONDS.
   @TWOEL-I,     161654 INTEGRALS OF SYMMETRY TYPE  I I I I
   @TWOEL-I,    1033739 INTEGRALS OF SYMMETRY TYPE  I J I J
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741627 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510402.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.31/       2.31 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        2.32/       2.33 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.33/       2.33 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        2.35/       2.36 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.36 seconds (walltime).
+--executable xvmol finished with status     0 in        2.41 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -32818,7 +32818,7 @@ Running with 1 threads/proc
           12   12
            0   13
  @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+--executable xvmol2ja finished with status     0 in        0.04 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -37345,7 +37345,7 @@ Eigenvalue     14.189560     14.216535     14.676466     14.701906     15.060933
   VSCF finished.
 
  @CHECKOUT-I, Total execution time (CPU/WALL):        0.19/       0.19 seconds.
---executable xvscf finished with status     0 in        0.20 seconds (walltime).
+--executable xvscf finished with status     0 in        0.27 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -37818,7 +37818,7 @@ Eigenvalue     14.189560     14.216535     14.676466     14.701906     15.060933
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -37846,7 +37846,7 @@ Eigenvalue     14.189560     14.216535     14.676466     14.701906     15.060933
  H #4 4     0.3346928789           -0.6559929391            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.41 seconds.
+ Evaluation of 2e integral derivatives required    6.17 seconds.
 
                             Molecular gradient
                             ------------------
@@ -37883,11 +37883,10 @@ Eigenvalue     14.189560     14.216535     14.676466     14.701906     15.060933
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.43/       6.44 seconds.
---executable xvdint finished with status     0 in        6.45 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.20/       6.23 seconds.
+--executable xvdint finished with status     0 in        6.31 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  6.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -38046,7 +38045,9 @@ D    =      180.000000000000000
 R2   =        1.263375550115892                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -38155,10 +38156,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5707.0802966049          5707.0802966049          2853.5401483024
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.06 seconds.
+--executable xjoda finished with status     0 in        0.13 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -38982,19 +38982,19 @@ FINISH
   119    5  C #2     3D2+   4  89   1.0  90  -1.0  91   1.0  92  -1.0
   120    6  H #4     2PZ    4 123   1.0 124  -1.0 125  -1.0 126   1.0
   NUCLEAR REPULSION ENERGY :  201.9947818995 A.U.
-  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.01 SECONDS.
+  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.02 SECONDS.
   @TWOEL-I,     161654 INTEGRALS OF SYMMETRY TYPE  I I I I
   @TWOEL-I,    1033735 INTEGRALS OF SYMMETRY TYPE  I J I J
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741621 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510392.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.73/       1.73 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        1.74/       1.74 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.75/       1.75 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        1.76/       1.78 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        1.76 seconds (walltime).
+--executable xvmol finished with status     0 in        1.87 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -39012,8 +39012,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.07 seconds.
+--executable xvmol2ja finished with status     0 in        0.23 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -43465,8 +43465,8 @@ Eigenvalue     14.187161     14.214499     14.670075     14.695882     15.051265
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.17/       0.18 seconds.
---executable xvscf finished with status     0 in        0.19 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.18/       0.20 seconds.
+--executable xvscf finished with status     0 in        0.51 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -43939,7 +43939,7 @@ Eigenvalue     14.187161     14.214499     14.670075     14.695882     15.051265
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -43967,7 +43967,7 @@ Eigenvalue     14.187161     14.214499     14.670075     14.695882     15.051265
  H #4 4     0.3428801997           -0.6553998600            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.39 seconds.
+ Evaluation of 2e integral derivatives required    6.19 seconds.
 
                             Molecular gradient
                             ------------------
@@ -44004,11 +44004,10 @@ Eigenvalue     14.187161     14.214499     14.670075     14.695882     15.051265
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.42/       6.43 seconds.
---executable xvdint finished with status     0 in        6.44 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.23/       6.25 seconds.
+--executable xvdint finished with status     0 in        6.39 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  7.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -44167,7 +44166,9 @@ D    =      180.000000000000000
 R2   =        1.262089456930092                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -44276,9 +44277,8 @@ PRINT=1)
    Rotational constants (in MHz): 
        5695.9908041429          5695.9908041429          2847.9954020714
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.03 seconds.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.04 seconds.
 --executable xjoda finished with status     0 in        0.06 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
@@ -45109,13 +45109,13 @@ FINISH
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741623 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510396.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.15/       2.15 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        2.16/       2.17 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.17/       2.17 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        2.18/       2.18 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.18 seconds (walltime).
+--executable xvmol finished with status     0 in        2.20 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -45133,8 +45133,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.06 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -49586,8 +49586,8 @@ Eigenvalue     14.186184     14.213857     14.666332     14.692471     15.045064
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.18/       0.18 seconds.
---executable xvscf finished with status     0 in        0.19 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.18/       0.20 seconds.
+--executable xvscf finished with status     0 in        0.32 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -50060,7 +50060,7 @@ Eigenvalue     14.186184     14.213857     14.666332     14.692471     15.045064
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -50088,7 +50088,7 @@ Eigenvalue     14.186184     14.213857     14.666332     14.692471     15.045064
  H #4 4     0.3508236104           -0.6592790807            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.65 seconds.
+ Evaluation of 2e integral derivatives required    6.44 seconds.
 
                             Molecular gradient
                             ------------------
@@ -50125,11 +50125,10 @@ Eigenvalue     14.186184     14.213857     14.666332     14.692471     15.045064
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.68/       6.68 seconds.
---executable xvdint finished with status     0 in        6.70 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.48/       6.50 seconds.
+--executable xvdint finished with status     0 in        6.57 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  8.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -50288,7 +50287,9 @@ D    =      180.000000000000000
 R2   =        1.256876879900774                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -50397,10 +50398,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5683.5921245042          5683.5921245041          2841.7960622521
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.05 seconds.
+--executable xjoda finished with status     0 in        0.09 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -51224,19 +51224,19 @@ FINISH
   119    5  C #2     3D2+   4  89   1.0  90  -1.0  91   1.0  92  -1.0
   120    6  H #4     2PZ    4 123   1.0 124  -1.0 125  -1.0 126   1.0
   NUCLEAR REPULSION ENERGY :  201.6305534861 A.U.
-  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.01 SECONDS.
+  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.02 SECONDS.
   @TWOEL-I,     161654 INTEGRALS OF SYMMETRY TYPE  I I I I
   @TWOEL-I,    1033741 INTEGRALS OF SYMMETRY TYPE  I J I J
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741629 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510406.
   @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.74/       1.74 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        1.75/       1.75 seconds.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        1.75/       1.77 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        1.77 seconds (walltime).
+--executable xvmol finished with status     0 in        1.85 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -51254,8 +51254,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.04 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -55707,8 +55707,8 @@ Eigenvalue     14.185946     14.214263     14.661860     14.688631     15.036501
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.18/       0.18 seconds.
---executable xvscf finished with status     0 in        0.19 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.18/       0.19 seconds.
+--executable xvscf finished with status     0 in        0.32 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -56181,7 +56181,7 @@ Eigenvalue     14.185946     14.214263     14.661860     14.688631     15.036501
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -56209,7 +56209,7 @@ Eigenvalue     14.185946     14.214263     14.661860     14.688631     15.036501
  H #4 4     0.3669108508           -0.6727678880            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.57 seconds.
+ Evaluation of 2e integral derivatives required    6.19 seconds.
 
                             Molecular gradient
                             ------------------
@@ -56246,11 +56246,10 @@ Eigenvalue     14.185946     14.214263     14.661860     14.688631     15.036501
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.59/       6.60 seconds.
---executable xvdint finished with status     0 in        6.61 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.22/       6.25 seconds.
+--executable xvdint finished with status     0 in        6.32 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle #  9.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -56409,7 +56408,9 @@ D    =      180.000000000000000
 R2   =        1.252052785563800                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -56518,10 +56519,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5685.1975964898          5685.1975964898          2842.5987982449
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.02 seconds.
---executable xjoda finished with status     0 in        0.04 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.07 seconds.
+--executable xjoda finished with status     0 in        0.14 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -57345,19 +57345,19 @@ FINISH
   119    5  C #2     3D2+   4  89   1.0  90  -1.0  91   1.0  92  -1.0
   120    6  H #4     2PZ    4 123   1.0 124  -1.0 125  -1.0 126   1.0
   NUCLEAR REPULSION ENERGY :  201.6865399798 A.U.
-  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.01 SECONDS.
+  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.02 SECONDS.
   @TWOEL-I,     161654 INTEGRALS OF SYMMETRY TYPE  I I I I
   @TWOEL-I,    1033741 INTEGRALS OF SYMMETRY TYPE  I J I J
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741629 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510406.
   @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.74/       1.74 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        1.75/       1.75 seconds.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        1.75/       1.77 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        1.77 seconds (walltime).
+--executable xvmol finished with status     0 in        1.85 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -57375,8 +57375,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.03 seconds.
+--executable xvmol2ja finished with status     0 in        0.07 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -62016,8 +62016,8 @@ Eigenvalue     14.187240     14.215876     14.662052     14.689131     15.035245
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.22/       0.22 seconds.
---executable xvscf finished with status     0 in        0.24 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.23/       0.25 seconds.
+--executable xvscf finished with status     0 in        0.37 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -62490,7 +62490,7 @@ Eigenvalue     14.187240     14.215876     14.662052     14.689131     15.035245
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -62518,7 +62518,7 @@ Eigenvalue     14.187240     14.215876     14.662052     14.689131     15.035245
  H #4 4    -0.3755485115            0.6845997889            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.68 seconds.
+ Evaluation of 2e integral derivatives required    6.46 seconds.
 
                             Molecular gradient
                             ------------------
@@ -62555,11 +62555,10 @@ Eigenvalue     14.187240     14.215876     14.662052     14.689131     15.035245
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.70/       6.71 seconds.
---executable xvdint finished with status     0 in        6.72 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.49/       6.52 seconds.
+--executable xvdint finished with status     0 in        6.59 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle # 10.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -62718,7 +62717,9 @@ D    =      180.000000000000000
 R2   =        1.250216694996450                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -62827,10 +62828,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5691.5794883099          5691.5794883099          2845.7897441550
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.07 seconds.
+--executable xjoda finished with status     0 in        0.14 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -63654,19 +63654,19 @@ FINISH
   119    5  C #2     3D2+   4  89   1.0  90  -1.0  91   1.0  92  -1.0
   120    6  H #4     2PZ    4 123   1.0 124  -1.0 125  -1.0 126   1.0
   NUCLEAR REPULSION ENERGY :  201.8065378075 A.U.
-  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.01 SECONDS.
+  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.02 SECONDS.
   @TWOEL-I,     161654 INTEGRALS OF SYMMETRY TYPE  I I I I
   @TWOEL-I,    1033741 INTEGRALS OF SYMMETRY TYPE  I J I J
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741629 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510406.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.35/       2.35 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        2.36/       2.36 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.32/       2.32 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        2.33/       2.35 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.38 seconds (walltime).
+--executable xvmol finished with status     0 in        2.44 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -63684,8 +63684,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.06 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -68325,8 +68325,8 @@ Eigenvalue     14.188377     14.217022     14.664013     14.691097     15.037683
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.26/       0.26 seconds.
---executable xvscf finished with status     0 in        0.27 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.23/       0.25 seconds.
+--executable xvscf finished with status     0 in        0.34 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -68799,7 +68799,7 @@ Eigenvalue     14.188377     14.217022     14.664013     14.691097     15.037683
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -68827,7 +68827,7 @@ Eigenvalue     14.188377     14.217022     14.664013     14.691097     15.037683
  H #4 4     0.3761560350           -0.6888408619            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.72 seconds.
+ Evaluation of 2e integral derivatives required    6.36 seconds.
 
                             Molecular gradient
                             ------------------
@@ -68864,11 +68864,10 @@ Eigenvalue     14.188377     14.217022     14.664013     14.691097     15.037683
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.74/       6.75 seconds.
---executable xvdint finished with status     0 in        6.77 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.39/       6.53 seconds.
+--executable xvdint finished with status     0 in        6.59 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle # 11.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -69027,7 +69026,9 @@ D    =      180.000000000000000
 R2   =        1.250201942992123                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -69136,10 +69137,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5693.8478328368          5693.8478328368          2846.9239164184
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.02 seconds.
---executable xjoda finished with status     0 in        0.04 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.05 seconds.
+--executable xjoda finished with status     0 in        0.09 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -69963,19 +69963,19 @@ FINISH
   119    5  C #2     3D2+   4  89   1.0  90  -1.0  91   1.0  92  -1.0
   120    6  H #4     2PZ    4 123   1.0 124  -1.0 125  -1.0 126   1.0
   NUCLEAR REPULSION ENERGY :  201.8453331973 A.U.
-  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.01 SECONDS.
+  @MOLECU-I, ONE ELECTRON INTEGRALS (CPU/WALL):        0.01/       0.02 SECONDS.
   @TWOEL-I,     161654 INTEGRALS OF SYMMETRY TYPE  I I I I
   @TWOEL-I,    1033741 INTEGRALS OF SYMMETRY TYPE  I J I J
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741629 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510406.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.74/       1.74 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        1.75/       1.75 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        1.73/       1.73 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        1.74/       1.75 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        1.77 seconds (walltime).
+--executable xvmol finished with status     0 in        1.81 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -69993,8 +69993,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.04 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -74436,8 +74436,8 @@ Eigenvalue     14.188628     14.217230     14.664749     14.691790     15.038819
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.17/       0.17 seconds.
---executable xvscf finished with status     0 in        0.19 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.17/       0.18 seconds.
+--executable xvscf finished with status     0 in        0.20 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -74910,7 +74910,7 @@ Eigenvalue     14.188628     14.217230     14.664749     14.691790     15.038819
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -74938,7 +74938,7 @@ Eigenvalue     14.188628     14.217230     14.664749     14.691790     15.038819
  H #4 4     0.3751202101           -0.6887526162            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.68 seconds.
+ Evaluation of 2e integral derivatives required    6.50 seconds.
 
                             Molecular gradient
                             ------------------
@@ -74975,11 +74975,10 @@ Eigenvalue     14.188628     14.217230     14.664749     14.691790     15.038819
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.70/       6.71 seconds.
---executable xvdint finished with status     0 in        6.73 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.53/       6.54 seconds.
+--executable xvdint finished with status     0 in        6.57 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle # 12.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -75138,7 +75137,9 @@ D    =      180.000000000000000
 R2   =        1.250254294261543                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -75247,7 +75248,6 @@ PRINT=1)
    Rotational constants (in MHz): 
        5694.0253661770          5694.0253661770          2847.0126830885
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
  @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
 --executable xjoda finished with status     0 in        0.03 seconds (walltime).
@@ -76086,7 +76086,7 @@ FINISH
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.40 seconds (walltime).
+--executable xvmol finished with status     0 in        2.41 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -80746,7 +80746,7 @@ Eigenvalue     14.188635     14.217230     14.664810     14.691843     15.038930
   VSCF finished.
 
  @CHECKOUT-I, Total execution time (CPU/WALL):        0.23/       0.23 seconds.
---executable xvscf finished with status     0 in        0.24 seconds (walltime).
+--executable xvscf finished with status     0 in        0.25 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -81219,7 +81219,7 @@ Eigenvalue     14.188635     14.217230     14.664810     14.691843     15.038930
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -81247,7 +81247,7 @@ Eigenvalue     14.188635     14.217230     14.664810     14.691843     15.038930
  H #4 4    -0.3749335928            0.6886111443            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.56 seconds.
+ Evaluation of 2e integral derivatives required    6.47 seconds.
 
                             Molecular gradient
                             ------------------
@@ -81284,11 +81284,10 @@ Eigenvalue     14.188635     14.217230     14.664810     14.691843     15.038930
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.59/       6.59 seconds.
---executable xvdint finished with status     0 in        6.61 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.51/       6.51 seconds.
+--executable xvdint finished with status     0 in        6.53 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle # 13.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -81447,7 +81446,9 @@ D    =      180.000000000000000
 R2   =        1.250258089804828                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -81556,10 +81557,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5694.0245652796          5694.0245652796          2847.0122826398
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.02 seconds.
---executable xjoda finished with status     0 in        0.03 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xjoda finished with status     0 in        0.06 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -82389,13 +82389,13 @@ FINISH
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741629 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510406.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.33/       2.33 SECONDS.
- @CHECKOUT-I, Total execution time (CPU/WALL):        2.34/       2.34 seconds.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.32/       2.32 SECONDS.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        2.33/       2.33 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.36 seconds (walltime).
+--executable xvmol finished with status     0 in        2.35 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -82413,7 +82413,7 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
 --executable xvmol2ja finished with status     0 in        0.03 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
@@ -87054,8 +87054,8 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038932
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.25/       0.25 seconds.
---executable xvscf finished with status     0 in        0.27 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.24/       0.24 seconds.
+--executable xvscf finished with status     0 in        0.26 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -87528,7 +87528,7 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038932
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -87556,7 +87556,7 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038932
  H #4 4     0.3749264868           -0.6886016454            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.69 seconds.
+ Evaluation of 2e integral derivatives required    6.21 seconds.
 
                             Molecular gradient
                             ------------------
@@ -87593,11 +87593,10 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038932
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.71/       6.73 seconds.
---executable xvdint finished with status     0 in        6.76 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.24/       6.24 seconds.
+--executable xvdint finished with status     0 in        6.27 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle # 14.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -87756,7 +87755,9 @@ D    =      180.000000000000000
 R2   =        1.250258164344248                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
@@ -87865,10 +87866,9 @@ PRINT=1)
    Rotational constants (in MHz): 
        5694.0243226332          5694.0243226332          2847.0121613166
   ECPDATA file not present.   Using default ECPDATA. 
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
   There are  120 basis functions.
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
---executable xjoda finished with status     0 in        0.05 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.04 seconds.
+--executable xjoda finished with status     0 in        0.09 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol
  SERIAL VERSION OF MOLECULE STARTED
@@ -88698,13 +88698,13 @@ FINISH
   @TWOEL-I,     573382 INTEGRALS OF SYMMETRY TYPE  I I J J
   @TWOEL-I,    1741629 INTEGRALS OF SYMMETRY TYPE  I J K L
   @TWOEL-I, TOTAL NUMBER OF 2-E INTEGRALS    3510406.
-  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.21/       2.21 SECONDS.
+  @MOLECU-I, TWO ELECTRON INTEGRALS (CPU/WALL):        2.20/       2.20 SECONDS.
  @CHECKOUT-I, Total execution time (CPU/WALL):        2.22/       2.22 seconds.
 
 OMP_NUM_THREADS not specified; defaulting to 1
 Running with 1 threads/proc
 
---executable xvmol finished with status     0 in        2.24 seconds (walltime).
+--executable xvmol finished with status     0 in        2.25 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvmol2ja
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -88722,8 +88722,8 @@ Running with 1 threads/proc
           10   11
           12   12
            0   13
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.01 seconds.
---executable xvmol2ja finished with status     0 in        0.02 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.01/       0.02 seconds.
+--executable xvmol2ja finished with status     0 in        0.04 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvscf
   There are  120 functions in the AO basis.
@@ -93363,8 +93363,8 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038931
 
   VSCF finished.
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.24/       0.24 seconds.
---executable xvscf finished with status     0 in        0.26 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.23/       0.24 seconds.
+--executable xvscf finished with status     0 in        0.27 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvdint
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -93837,7 +93837,7 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038931
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- Evaluation of 1e integral derivatives required    0.03 seconds.
+ Evaluation of 1e integral derivatives required    0.04 seconds.
  Evaluation of 2el integral derivatives
 
                       Two-electron integral gradient
@@ -93865,7 +93865,7 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038931
  H #4 4    -0.3749264539            0.6886014714            0.0000000000
 
 
- Evaluation of 2e integral derivatives required    6.39 seconds.
+ Evaluation of 2e integral derivatives required    6.22 seconds.
 
                             Molecular gradient
                             ------------------
@@ -93902,11 +93902,10 @@ Eigenvalue     14.188634     14.217229     14.664810     14.691843     15.038931
   Conversion factor used: 1 a.u. =   2.54174691 Debye 
 
 
- @CHECKOUT-I, Total execution time (CPU/WALL):        6.42/       6.42 seconds.
---executable xvdint finished with status     0 in        6.44 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        6.25/       6.26 seconds.
+--executable xvdint finished with status     0 in        6.30 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xjoda
-  @GTFLGS-W, Option RHF for keyword CALCLEVEL   not known.  Default used.
    JODA beginning optimization cycle # 15.
    Retrieving information from last optimization cycle.
   igrd and ihes are                      0                    -1
@@ -94104,13 +94103,15 @@ D    =      180.000000000000000
 R2   =        1.250258164387372                                                 
 A2   =      119.999999999999986                                                 
                                                                                 
-*ACES2(CALC=RHF,BASIS=dzp                                                       
+*ACES2(CALC=SCF                                                                 
+BASIS=dzp                                                                       
+REF=RHF                                                                         
 GEO_CONV=8                                                                      
 SCF_CONV=8                                                                      
 PRINT=1)                                                                        
                                                                                 
 ********************************************************************************
---executable xjoda finished with status     0 in        0.02 seconds (walltime).
+--executable xjoda finished with status     0 in        0.05 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xvprop
  @GETMEM-I,  Allocated     762 MB of main memory.
@@ -94161,8 +94162,8 @@ PRINT=1)
     Potential               -4.2943141    -2.4793234    -0.0000000
     Potential                4.2943141    -2.4793234    -0.0000000
     --------------------------------------------------------------
- @CHECKOUT-I, Total execution time (CPU/WALL):        0.84/       0.84 seconds.
---executable xvprop finished with status     0 in        0.99 seconds (walltime).
+ @CHECKOUT-I, Total execution time (CPU/WALL):        0.86/       0.87 seconds.
+--executable xvprop finished with status     0 in        0.91 seconds (walltime).
  --invoking executable--
 /ihome/kjordan/shu8/software/source/cfour/cfour-public/bin/xprops
   occupation vector                      6
@@ -94458,6 +94459,6 @@ PRINT=1)
         12                               1.16571045
  -------------------------------------------------------
  @CHECKOUT-I, Total execution time (CPU/WALL):        0.02/       0.02 seconds.
---executable xprops finished with status     0 in        0.11 seconds (walltime).
+--executable xprops finished with status     0 in        0.04 seconds (walltime).
   The final electronic energy is      -229.448052298931998 a.u. 
-  This computation required                          138.00 seconds (walltime).
+  This computation required                          138.50 seconds (walltime).
