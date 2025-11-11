@@ -1,5 +1,5 @@
 +system 
- name dvb_sp
+ name dvb
  geometry dvb_sp.xyz
  method dft
  +dft
@@ -11,10 +11,10 @@
 -system
 
 +task scf
- act dvb_sp
+ act dvb
 -task
 
 +task multi
- act dvb_sp
+ act dvb
  highestorder 2
 -task
