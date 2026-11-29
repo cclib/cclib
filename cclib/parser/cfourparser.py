@@ -862,53 +862,55 @@ class CFOUR(logfileparser.Logfile):
         )
         line = next(inputfile)
         line = self._parse_converged_eigenvector(inputfile, line)
-        _ = self.skip_lines(inputfile, ["b", "Eigenvector is saved", "b", "@RNORM"])
-        if symmetry_block == 1:
-            _ = self.skip_line(inputfile, "Overlap with ground bra state:")
-        _ = self.skip_lines(inputfile, ["lenc2ab", "danish", "@TDENS", "d", "I J Value", "d"])
-        line = next(inputfile)
-        line = self._parse_largest_elements_of_transition_density(inputfile, line)
-        line = next(inputfile)
-        line = self._parse_davidson_iterations(inputfile, line)
-        assert "Converged eigenvalue:" in line
-        _excitation_energy = float(line.split()[2])
-        line = next(inputfile)
-        assert "Total" in line and "electronic energy" in line
-        _total_state_energy = float(line.split()[4])
-        _ = self.skip_lines(
-            inputfile, ["Converged eigenvector", "SCF eigenvalue ordering", "d", "IjAb", "d"]
-        )
-        line = next(inputfile)
-        line = self._parse_converged_eigenvector(inputfile, line)
-        _ = self.skip_lines(
-            inputfile,
-            [
-                "Converged eigenvector, normalized to one",
-                "SCF eigenvalue ordering",
-                "d",
-                "IjAb",
-                "d",
-            ],
-        )
-        line = next(inputfile)
-        line = self._parse_converged_eigenvector(inputfile, line)
-        _ = self.skip_lines(
-            inputfile,
-            [
-                "b",
-                "Eigenvector is saved",
-                "b",
-                "irrepx",
-                "normalization factor",
-                "@TDENS",
-                "d",
-                "I J Value",
-                "d",
-            ],
-        )
-        line = next(inputfile)
-        line = self._parse_largest_elements_of_transition_density(inputfile, line)
-        self._parse_transition_analysis(inputfile, line)
+        _ = self.skip_lines(inputfile, ["b", "Eigenvector is saved", "b"])
+        if self.estate_prop_on:
+            _ = self.skip_line(inputfile, "@RNORM")
+            if symmetry_block == 1:
+                _ = self.skip_line(inputfile, "Overlap with ground bra state:")
+            _ = self.skip_lines(inputfile, ["lenc2ab", "danish", "@TDENS", "d", "I J Value", "d"])
+            line = next(inputfile)
+            line = self._parse_largest_elements_of_transition_density(inputfile, line)
+            line = next(inputfile)
+            line = self._parse_davidson_iterations(inputfile, line)
+            assert "Converged eigenvalue:" in line
+            _excitation_energy = float(line.split()[2])
+            line = next(inputfile)
+            assert "Total" in line and "electronic energy" in line
+            _total_state_energy = float(line.split()[4])
+            _ = self.skip_lines(
+                inputfile, ["Converged eigenvector", "SCF eigenvalue ordering", "d", "IjAb", "d"]
+            )
+            line = next(inputfile)
+            line = self._parse_converged_eigenvector(inputfile, line)
+            _ = self.skip_lines(
+                inputfile,
+                [
+                    "Converged eigenvector, normalized to one",
+                    "SCF eigenvalue ordering",
+                    "d",
+                    "IjAb",
+                    "d",
+                ],
+            )
+            line = next(inputfile)
+            line = self._parse_converged_eigenvector(inputfile, line)
+            _ = self.skip_lines(
+                inputfile,
+                [
+                    "b",
+                    "Eigenvector is saved",
+                    "b",
+                    "irrepx",
+                    "normalization factor",
+                    "@TDENS",
+                    "d",
+                    "I J Value",
+                    "d",
+                ],
+            )
+            line = next(inputfile)
+            line = self._parse_largest_elements_of_transition_density(inputfile, line)
+            self._parse_transition_analysis(inputfile, line)
 
     def _parse_davidson_iterations(self, inputfile: "FileWrapper", line: str) -> str:
         _lines = []
