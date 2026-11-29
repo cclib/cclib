@@ -849,7 +849,7 @@ class CFOUR(logfileparser.Logfile):
             self.mpenergies[-1].append(float(tokens[3]))
 
 
-ControlParameterValue = str | int | float | None
+ControlParameterValue = str | int | float | list[int] | None
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
@@ -881,6 +881,7 @@ LINE_RE = re.compile(
     (?P<internal>\S+) \s+
     (?P<value>
         \d+D-\s*\d+                 # 10D-  4, 10D-100 (has internal spaces)
+      | -?\d+(?:,\s*-?\d+)+,? | -?\d+,  # 5,  5,  5,  5,  (per-irrep lists)
       | [^\s\[]+(?:\ [^\s\[]+)*     # tokens joined by single spaces; stops before '['
     )
     \s*
@@ -895,6 +896,8 @@ LINE_RE = re.compile(
 def _convert_control_parameter_value(raw: str) -> ControlParameterValue:
     if set(raw) == {"*"}:  # *** (unset) or ********* (Fortran overflow)
         return None
+    if "," in raw and re.fullmatch(r"[-\d,\s]+", raw):  # 5,  5,  5,  5,
+        return [int(x) for x in raw.split(",") if x.strip()]
     if m := re.fullmatch(r"10D-\s*(\d+)", raw):  # CFOUR's way of printing 10**-n
         return 10.0 ** -int(m[1])
     try:
