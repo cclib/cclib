@@ -986,12 +986,25 @@ class CFOUR(logfileparser.Logfile):
                 "d",
                 "One-density contributions",
                 "Sum of reference state and one-density contributions",
-                "energy",
-                "One-density contributions",
-                "Sum of reference state and one-density contributions",
-                "energy",
-                "current dipole 1",
-                "current dipole 2",
+            ],
+        )
+        # The value for "Sum of reference state and one-density contributions"
+        # might appear on the next line.  The same thing goes for the third
+        # component of "current dipole".
+        if _[-1].strip().endswith("to E ="):
+            _ = self.skip_line(inputfile, "energy")
+        _ = self.skip_lines(
+            inputfile,
+            ["One-density contributions", "Sum of reference state and one-density contributions"],
+        )
+        if _[-1].strip().endswith("to E ="):
+            _ = self.skip_line(inputfile, "energy")
+        _ = self.skip_line(inputfile, "current dipole 1")
+        if len(_[-1].split()) < 7:
+            _ = self.skip_line(inputfile, "current dipole 2")
+        _ = self.skip_lines(
+            inputfile,
+            [
                 "Spin case alpha excited state natural orbitals",
                 "d",
                 "Orbital Occ. Major Second Moment",
