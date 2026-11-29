@@ -689,88 +689,47 @@ class CFOUR(logfileparser.Logfile):
             self.curr_sym = tokens[3][:-1]
 
         # get excitation energies
-        if "Converged eigenvalue:" in line:
-            temp_etenergy = float(tokens[2])
-            mult = "Singlet"
-            if self.estate_prop_on:
-                num_dash_lines = 0
-                parse_etsecs = False
-                keep_parse = True
-                temp_etsecs = []
-                line = next(inputfile)
+        if (
+            self.executable == "xvee"
+            and line.strip() == "Tamm-Dancoff (CIS) Excitation Energies and Transition Moments"
+        ):
+            _ = self.skip_lines(
+                inputfile,
+                [
+                    "b",
+                    "Excitation Transition Dipole Oscillator",
+                    "Root Symmetry Energy x y z Strength",
+                    "u",
+                ],
+            )
+            line = next(inputfile)
+            while set(line.strip()) != {"_"}:
                 tokens = line.split()
-                while "Right Transition Moment" not in line:
-                    if "Converged eigenvalue:" in line:
-                        temp_etenergy = float(tokens[2])
-                        parse_etsecs = True
-                    if parse_etsecs and (
-                        "--------------------------------------------------------------------------------"
-                        in line
-                    ):
-                        keep_parse = False
-                    if parse_etsecs and keep_parse and num_dash_lines == 2:
-                        i = int(tokens[0])
-                        if i:
-                            i -= 1
-                        j = int(tokens[1])
-                        if j:
-                            j -= 1
-                        a = int(tokens[2])
-                        if a:
-                            a -= 1
-                        b = int(tokens[3])
-                        if b:
-                            b -= 1
-                        temp_etsecs.append(((i, j), (a, b), float(tokens[4])))
-                    if (
-                        parse_etsecs
-                        and keep_parse
-                        and num_dash_lines == 3
-                        and ("The state is a" in line)
-                    ):
-                        mult = tokens[4]
-                        if mult == "triplet":
-                            mult = "Triplet"
-                        else:
-                            mult = "Singlet"
-                    if parse_etsecs and (
-                        "--------------------------------------------------------------------------------"
-                        in line
-                    ):
-                        num_dash_lines += 1
-                        keep_parse = True
-                    line = next(inputfile)
-                    tokens = line.split()
-                self.append_attribute("etenergies", temp_etenergy)
-                self.append_attribute("etsecs", temp_etsecs)
-                self.append_attribute("etsyms", f"{mult}-{self.sym_numbering[self.curr_sym]}")
-            else:
-                self.append_attribute("etenergies", temp_etenergy)
-                self.skip_lines(inputfile, ["header", "header", "header", "d", "header", "d"])
+                _root = int(tokens[0])
+                _symmetry = int(tokens[1])
+                # Skip the EE here since it's low precision.
+                _transition_dipole = [float(x) for x in tokens[3:6]]
+                _oscillator_strength = utils.float(tokens[6])
+                _ = self.skip_lines(inputfile, ["u", "b", "u"])
+                _excitation_energy = float(next(inputfile).split()[3])
+                _total_state_energy = float(next(inputfile).split()[4])
+                _ = self.skip_lines(
+                    inputfile,
+                    [
+                        "d",
+                        "Dominant contributions",
+                        "SCF eigenvalue ordering ...",
+                        "d",
+                        "IjAb",
+                        "d",
+                    ],
+                )
                 line = next(inputfile)
-                tokens = line.split()
-                temp_etsecs = []
-                while (
-                    "--------------------------------------------------------------------------------"
-                    not in line
-                ):
-                    i = int(tokens[0])
-                    if i:
-                        i -= 1
-                    j = int(tokens[1])
-                    if j:
-                        j -= 1
-                    a = int(tokens[2])
-                    if a:
-                        a -= 1
-                    b = int(tokens[3])
-                    if b:
-                        b -= 1
-                    temp_etsecs.append(((i, j), (a, b), float(tokens[4])))
-                    line = next(inputfile)
-                    tokens = line.split()
-                self.append_attribute("etsecs", temp_etsecs)
-                self.append_attribute("etsyms", f"{mult}-{self.sym_numbering[self.curr_sym]}")
+                line = self._parse_converged_eigenvector(inputfile, line)
+                line = next(inputfile)
+            _ = self.skip_lines(inputfile, ["STATESYM record is", "@DOEOM excitation energies"])
+            for _ in range(len(self.control_parameters["ESTATE_SYM"].value)):
+                self._parse_excitation_symmetry_block(inputfile, line)
 
         # get etoscs
         if "Norm of oscillator strength :" in line:
@@ -847,6 +806,294 @@ class CFOUR(logfileparser.Logfile):
             self.mpenergies[-1].append(float(tokens[2]))
         if "Total MBPT(4)       energy:" in line:
             self.mpenergies[-1].append(float(tokens[3]))
+
+    def _parse_excitation_symmetry_block(self, inputfile: "FileWrapper", line: str) -> None:
+        _ = self.skip_line(inputfile, "@DOEOM right-hand eigenvectors")
+        line = next(inputfile)
+        # for number of symmetries
+        tokens = line.split()
+        symmetry_block, num_roots_in_block = int(tokens[3][:-1]), int(tokens[4])
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "@DOEOM matrix dimension",
+                "Creating initial guess for root",
+                "u",
+                "Subspace Eigenvalue",
+                "Iteration Dimension (a.u.) (eV) Overlap Residual",
+                "u",
+            ],
+        )
+        line = next(inputfile)
+        for iroot in range(num_roots_in_block):
+            self._parse_root(inputfile, line, symmetry_block)
+            if iroot < num_roots_in_block - 1:
+                # There are still roots to do in the symmetry block
+                _ = self.skip_lines(
+                    inputfile, ["Adding new vector to expansion space", "Guess for next eigenvalue"]
+                )
+            else:
+                # All roots in the symmetry block are done
+                _ = self.skip_lines(
+                    inputfile, ["Solution of nroots roots required niter iterations"]
+                )
+
+    def _parse_root(self, inputfile: "FileWrapper", line: str, symmetry_block: int) -> None:
+        line = self._parse_davidson_iterations(inputfile, line)
+        assert "Converged eigenvalue:" in line
+        _excitation_energy = float(line.split()[2])
+        line = next(inputfile)
+        assert "Total" in line and "electronic energy" in line
+        _total_state_energy = float(line.split()[4])
+        _ = self.skip_lines(
+            inputfile, ["Converged eigenvector", "SCF eigenvalue ordering", "d", "IjAb", "d"]
+        )
+        line = next(inputfile)
+        line = self._parse_converged_eigenvector(inputfile, line)
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "Converged eigenvector, normalized to one",
+                "SCF eigenvalue ordering",
+                "d",
+                "IjAb",
+                "d",
+            ],
+        )
+        line = next(inputfile)
+        line = self._parse_converged_eigenvector(inputfile, line)
+        _ = self.skip_lines(inputfile, ["b", "Eigenvector is saved", "b", "@RNORM"])
+        if symmetry_block == 1:
+            _ = self.skip_line(inputfile, "Overlap with ground bra state:")
+        _ = self.skip_lines(inputfile, ["lenc2ab", "danish", "@TDENS", "d", "I J Value", "d"])
+        line = next(inputfile)
+        line = self._parse_largest_elements_of_transition_density(inputfile, line)
+        line = next(inputfile)
+        line = self._parse_davidson_iterations(inputfile, line)
+        assert "Converged eigenvalue:" in line
+        _excitation_energy = float(line.split()[2])
+        line = next(inputfile)
+        assert "Total" in line and "electronic energy" in line
+        _total_state_energy = float(line.split()[4])
+        _ = self.skip_lines(
+            inputfile, ["Converged eigenvector", "SCF eigenvalue ordering", "d", "IjAb", "d"]
+        )
+        line = next(inputfile)
+        line = self._parse_converged_eigenvector(inputfile, line)
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "Converged eigenvector, normalized to one",
+                "SCF eigenvalue ordering",
+                "d",
+                "IjAb",
+                "d",
+            ],
+        )
+        line = next(inputfile)
+        line = self._parse_converged_eigenvector(inputfile, line)
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "b",
+                "Eigenvector is saved",
+                "b",
+                "irrepx",
+                "normalization factor",
+                "@TDENS",
+                "d",
+                "I J Value",
+                "d",
+            ],
+        )
+        line = next(inputfile)
+        line = self._parse_largest_elements_of_transition_density(inputfile, line)
+        self._parse_transition_analysis(inputfile, line)
+
+    def _parse_davidson_iterations(self, inputfile: "FileWrapper", line: str) -> str:
+        _lines = []
+        while "Converged eigenvalue:" not in line:
+            _lines.append(line)
+            line = next(inputfile)
+        return line
+
+    def _parse_converged_eigenvector(self, inputfile: "FileWrapper", line: str) -> str:
+        _lines = []
+        while set(line.strip()) != {"-"}:
+            _lines.append(line)
+            tokens = line.split()
+            _i, _j, _a, _b = [int(x) for x in tokens[:4]]
+            _eigenvalue = float(tokens[4])
+            _spin = tokens[5]
+            line = next(inputfile)
+        return line
+
+    def _parse_largest_elements_of_transition_density(
+        self, inputfile: "FileWrapper", line: str
+    ) -> str:
+        _lines = []
+        while set(line.strip()) != {"-"}:
+            _lines.append(line)
+            tokens = line.split()
+            _i, _j = [int(x) for x in tokens[:2]]
+            _value = float(tokens[2])
+            line = next(inputfile)
+        return line
+
+    def _parse_transition_analysis(self, inputfile: "FileWrapper", line: str) -> None:
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "d",
+                "X Y Z",
+                "d",
+                "Right Transition Moment",
+                "Left Transition Moment",
+                "Dipole Strength",
+                "Oscillator Strength",
+                "d",
+                "Transition Energy",
+            ],
+        )
+        line = next(inputfile)
+        _total_state_energy = float(line.split()[4])
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "Norm of oscillator strength",
+                "Contribution to electric polarizability",
+                "row1",
+                "row2",
+                "Cumulative electric polarizability",
+                "row1",
+                "row2",
+                "lenc2ab",
+                "ground state fraction",
+                "singles fraction",
+                "doubles fraction",
+                "measure",
+                "d",
+                "Analyzing symmetry of density matrix",
+                "d",
+                "Block Largest Asymmetry Norm of antihermitian",
+                "contribution",
+                "d",
+                "OO",
+                "VV",
+                "VO",
+                "d",
+                "One-density contributions",
+                "Sum of reference state and one-density contributions",
+                "energy",
+                "One-density contributions",
+                "Sum of reference state and one-density contributions",
+                "energy",
+                "current dipole 1",
+                "current dipole 2",
+                "Spin case alpha excited state natural orbitals",
+                "d",
+                "Orbital Occ. Major Second Moment",
+                "Num. Cont.",
+                "xx yy zz xy xz yz",
+                "d",
+            ],
+        )
+        line = next(inputfile)
+        line = self._parse_excited_state_orbital_table(inputfile, line)
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "Spin case alpha natural difference orbitals",
+                "d",
+                "Orbital Occ. Major Second Moment",
+                "Num. Cont.",
+                "xx yy zz xy xz yz",
+                "d",
+            ],
+        )
+        line = next(inputfile)
+        line = self._parse_excited_state_orbital_table(inputfile, line)
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "Approximation excitation level",
+                "@POPANAL",
+                "Population analysis by orbital",
+                "d",
+                "Z-matrix",
+                "Center Function Population",
+                "d",
+            ],
+        )
+        line = next(inputfile)
+        line = self._parse_population_analysis_by_orbital_table(inputfile, line)
+        _ = self.skip_lines(
+            inputfile,
+            ["Atomic population analysis", "d", "Z-matrix", "Center Function Population", "d"],
+        )
+        line = next(inputfile)
+        line = self._parse_atomic_population_analysis_table(inputfile, line)
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "d",
+                "Ground state properties",
+                "d",
+                "Dipole moment",
+                "Second moment of charge distribution",
+                "row1",
+                "row2",
+                "Spherical average",
+                "d",
+                "Excited state properties",
+                "d",
+                "Dipole moment",
+                "Second moment of charge distribution",
+                "row1",
+                "row2",
+                "Spherical average",
+                "Total one-electron energy",
+            ],
+        )
+
+    def _parse_excited_state_orbital_table(self, inputfile: "FileWrapper", line: str) -> str:
+        _lines = []
+        while set(line.strip()) != {"-"}:
+            _lines.append(line)
+            tokens = line.split()
+            assert len(tokens) == 10
+            _orbital = int(tokens[0])
+            _occ_num = float(tokens[1])
+            _major_contribution = int(tokens[2])
+            _major_contribution_fraction = float(tokens[3][1:-1])
+            _second_moment = [float(x) for x in tokens[4:10]]
+            line = next(inputfile)
+        return line
+
+    def _parse_population_analysis_by_orbital_table(
+        self, inputfile: "FileWrapper", line: str
+    ) -> str:
+        _lines = []
+        while set(line.strip()) != {"-"}:
+            _lines.append(line)
+            tokens = line.split()
+            assert len(tokens) == 3
+            _z_matrix_center = int(tokens[0])
+            _function = tokens[1]
+            _population = float(tokens[2])
+            line = next(inputfile)
+        return line
+
+    def _parse_atomic_population_analysis_table(self, inputfile: "FileWrapper", line: str) -> str:
+        _lines = []
+        while set(line.strip()) != {"-"}:
+            _lines.append(line)
+            tokens = line.split()
+            assert len(tokens) == 2
+            _z_matrix_center = int(tokens[0])
+            _population = float(tokens[1])
+            line = next(inputfile)
+        return line
 
 
 ControlParameterValue = str | int | float | list[int] | None
