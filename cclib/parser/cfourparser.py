@@ -398,17 +398,15 @@ class CFOUR(logfileparser.Logfile):
 
         # get coupled cluster energy
         if "A miracle has come to pass. The CC iterations have converged." in line:
-            cc_lines = []
-            while "@CHECKOUT-I," not in line:
-                if not line.strip() == "":
-                    cc_lines.append(line)
-                line = next(inputfile)
-            cc_tokens = cc_lines[-1].split()
-            if cc_tokens[-1] == "a.u.":
-                ccenergy_index = -2
+            calclevel = str(self.control_parameters["CALCLEVEL"].value)
+            if calclevel == "CCSD(T)":
+                while "E(CCSD(T))" not in line:
+                    line = next(inputfile)
+                self.append_attribute("ccenergies", float(line.split()[2]))
             else:
-                ccenergy_index = -1
-            self.append_attribute("ccenergies", cc_tokens[ccenergy_index])
+                _ = self.skip_lines(inputfile, ["reference energy", "correlation energy"])
+                line = next(inputfile)
+                self.append_attribute("ccenergies", float(line.split()[4]))
 
         # get coefficients and exponents of the gaussian basis set from blocks such as the following
         if "ATOM                 EXPONENT      COEFFICIENTS" in line:
