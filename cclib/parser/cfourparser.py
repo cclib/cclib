@@ -318,22 +318,12 @@ class CFOUR(logfileparser.Logfile):
         # sort etenergies, etoscs, etsecs, and etsyms
         if hasattr(self, "etenergies"):
             sort_inds = np.argsort(self.etenergies)
-            temp_etenergies = []
-            temp_etoscs = []
-            temp_etsecs = []
-            temp_etsyms = []
-            for i in sort_inds:
-                temp_etenergies.append(self.etenergies[i])
-                if hasattr(self, "etoscs"):
-                    if self.estate_prop_on:
-                        temp_etoscs.append(self.etoscs[i])
-                temp_etsecs.append(self.etsecs[i])
-                temp_etsyms.append(self.etsyms[i])
-            self.etenergies = temp_etenergies
+
+            self.etenergies = [self.etenergies[i] for i in sort_inds]
+            self.etsyms = [self.etsyms[i] for i in sort_inds]
+            self.etsecs = [self.etsecs[i] for i in sort_inds]
             if hasattr(self, "etoscs"):
-                self.etoscs = temp_etoscs
-            self.etsecs = temp_etsecs
-            self.etsyms = temp_etsyms
+                self.etoscs = [self.etoscs[i] for i in sort_inds]
 
     def extract(self, inputfile: "FileWrapper", line: str) -> None:
         tokens = line.split()
