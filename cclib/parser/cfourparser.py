@@ -505,31 +505,28 @@ class CFOUR(logfileparser.Logfile):
 
         # get scfenergies, scftargets, and scfvalues at each step in a geometry optimization
         if "Iteration         Total Energy            Largest Density Difference" in line:
-            no_scf_energy_yet = True
-            while no_scf_energy_yet:
-                last_line = line
+            _ = self.skip_line(inputfile, "d")
+            line = next(inputfile)
+            scfvalues = []
+            while line.strip():
+                if any(x in line for x in ("processed", "buffers", "applying damping factor")):
+                    pass
+                # This line only appears in calculations that use symmetry.
+                elif line.strip() == "current occupation vector":
+                    _ = self.skip_lines(inputfile, ["alpha occupations", "beta occupations"])
+                else:
+                    _scfenergy, largest_density_difference = [
+                        utils.float(x) for x in line.split()[1:]
+                    ]
+                    scfvalues.append([largest_density_difference])
                 line = next(inputfile)
-                tokens = line.split()
-                if "current occupation vector" in line:
-                    last_tokens = last_line.split()
-                    if last_tokens[0] == "0":
-                        self.append_attribute("scfvalues", [])
-                    self.scfvalues[-1].append(
-                        [
-                            float(last_tokens[2].split("D")[0])
-                            * float(np.power(10.0, int(last_tokens[2].split("D")[1])))
-                        ]
-                    )
-                if "E(SCF)=" in line:
-                    self.append_attribute("scftargets", [self.scf_target_value])
-                    self.scfvalues[-1].append(
-                        [
-                            float(tokens[2].split("D")[0])
-                            * float(np.power(10.0, int(tokens[2].split("D")[1])))
-                        ]
-                    )
-                    self.append_attribute("scfenergies", float(tokens[1]))
-                    no_scf_energy_yet = False
+            while "E(SCF)=" not in line:
+                line = next(inputfile)
+            scfenergy, largest_density_difference = [utils.float(x) for x in line.split()[1:]]
+            scfvalues.append([largest_density_difference])
+            self.append_attribute("scfenergies", scfenergy)
+            self.append_attribute("scftargets", [self.scf_target_value])
+            self.append_attribute("scfvalues", scfvalues)
 
         # get alpha mo energies of the last ran scf method
         if "ORBITAL EIGENVALUES (ALPHA)  (1H = 27.2113834 eV)" in line:
