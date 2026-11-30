@@ -710,7 +710,7 @@ class CFOUR(logfileparser.Logfile):
                     ],
                 )
                 line = next(inputfile)
-                line = self._parse_converged_eigenvector(inputfile, line)
+                line, _etsec_tda = self._parse_converged_eigenvector(inputfile, line)
                 line = next(inputfile)
             _ = self.skip_lines(inputfile, ["STATESYM record is", "@DOEOM excitation energies"])
             for _ in range(len(self.control_parameters["ESTATE_SYM"].value)):
@@ -824,9 +824,15 @@ class CFOUR(logfileparser.Logfile):
                 )
 
     def _parse_root(self, inputfile: "FileWrapper", line: str, symmetry_block: int) -> None:
+        # Right eigenvector
         line = self._parse_davidson_iterations(inputfile, line)
         assert "Converged eigenvalue:" in line
-        _excitation_energy = float(line.split()[2])
+        excitation_energy = float(line.split()[2])
+        # The eigenvalue should be the same between left and right, within the
+        # convergence criterion for the residual, but we must take the from
+        # the right section since the left isn't necessarily computed.
+        self.append_attribute("etenergies", excitation_energy)
+        self.append_attribute("etsyms", "Singlet")
         line = next(inputfile)
         assert "Total" in line and "electronic energy" in line
         _total_state_energy = float(line.split()[4])
@@ -834,7 +840,9 @@ class CFOUR(logfileparser.Logfile):
             inputfile, ["Converged eigenvector", "SCF eigenvalue ordering", "d", "IjAb", "d"]
         )
         line = next(inputfile)
-        line = self._parse_converged_eigenvector(inputfile, line)
+        line, etsec = self._parse_converged_eigenvector(inputfile, line)
+        # etsecs will be from the non-normalized right eigenvectors.
+        self.append_attribute("etsecs", etsec)
         _ = self.skip_lines(
             inputfile,
             [
@@ -846,7 +854,7 @@ class CFOUR(logfileparser.Logfile):
             ],
         )
         line = next(inputfile)
-        line = self._parse_converged_eigenvector(inputfile, line)
+        line, _etsec = self._parse_converged_eigenvector(inputfile, line)
         _ = self.skip_lines(inputfile, ["b", "Eigenvector is saved", "b"])
         if self.estate_prop_on:
             _ = self.skip_line(inputfile, "@RNORM")
@@ -856,6 +864,7 @@ class CFOUR(logfileparser.Logfile):
             line = next(inputfile)
             line = self._parse_largest_elements_of_transition_density(inputfile, line)
             line = next(inputfile)
+            # Left eigenvector
             line = self._parse_davidson_iterations(inputfile, line)
             assert "Converged eigenvalue:" in line
             _excitation_energy = float(line.split()[2])
@@ -866,7 +875,7 @@ class CFOUR(logfileparser.Logfile):
                 inputfile, ["Converged eigenvector", "SCF eigenvalue ordering", "d", "IjAb", "d"]
             )
             line = next(inputfile)
-            line = self._parse_converged_eigenvector(inputfile, line)
+            line, _etsec = self._parse_converged_eigenvector(inputfile, line)
             _ = self.skip_lines(
                 inputfile,
                 [
@@ -878,7 +887,7 @@ class CFOUR(logfileparser.Logfile):
                 ],
             )
             line = next(inputfile)
-            line = self._parse_converged_eigenvector(inputfile, line)
+            line, _etsec = self._parse_converged_eigenvector(inputfile, line)
             _ = self.skip_lines(
                 inputfile,
                 [
@@ -904,16 +913,24 @@ class CFOUR(logfileparser.Logfile):
             line = next(inputfile)
         return line
 
-    def _parse_converged_eigenvector(self, inputfile: "FileWrapper", line: str) -> str:
+    def _parse_converged_eigenvector(
+        self, inputfile: "FileWrapper", line: str
+    ) -> tuple[str, list[list[tuple[int, int] | float]]]:
         _lines = []
+        etsec = []
+        spin = {"A": 0, "B": 1}
         while set(line.strip()) != {"-"}:
             _lines.append(line)
             tokens = line.split()
-            _i, _j, _a, _b = [int(x) for x in tokens[:4]]
-            _eigenvalue = float(tokens[4])
-            _spin = tokens[5]
+            i, j, a, b = [int(x) for x in tokens[:4]]
+            amplitude = float(tokens[4])
+            printed_spin = tokens[5]
+            # etsecs is only for singly-excited configurations.
+            if j == b == 0:
+                entry = [(i, spin[printed_spin[0]]), (a, spin[printed_spin[1]]), amplitude]
+                etsec.append(entry)
             line = next(inputfile)
-        return line
+        return line, etsec
 
     def _parse_largest_elements_of_transition_density(
         self, inputfile: "FileWrapper", line: str
@@ -944,10 +961,12 @@ class CFOUR(logfileparser.Logfile):
         )
         line = next(inputfile)
         _total_state_energy = float(line.split()[4])
+        line = next(inputfile)
+        norm_of_oscillator_strength = float(line.split()[5])
+        self.append_attribute("etoscs", norm_of_oscillator_strength)
         _ = self.skip_lines(
             inputfile,
             [
-                "Norm of oscillator strength",
                 "Contribution to electric polarizability",
                 "row1",
                 "row2",
