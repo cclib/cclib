@@ -442,6 +442,14 @@ class PySCFTDTest(GenericTDTest):
     expected_f_max = 0.98
 
 
+class PySCFEOMTest(GenericTDTest):
+    # Testing against water because DVB is too slow...
+    symmetries = ["Singlet", "Singlet", "Singlet", "Singlet", "Singlet"]
+    expected_l_max = 0.7924033
+    expected_f_max = 0.98
+    method = "EOM-CCSD"
+
+
 class CFOUREOMCCSDTest(GenericTDTest):
     """Test for EOMEE-CCSD with CFOUR."""
 

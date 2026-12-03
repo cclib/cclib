@@ -27,6 +27,7 @@ class MissingAttributeError(Exception):
 _found_pyscf = find_package("pyscf")
 if _found_pyscf:
     import pyscf.cc.ccsd
+    import pyscf.cc.eom_rccsd
     import pyscf.data.elements
     import pyscf.data.nist
     import pyscf.gto
@@ -205,6 +206,10 @@ def makecclib(
             # Excited states.
             # TODO: What about multiple excited states?
             base_method = method._scf
+            et.append(method)
+
+        elif isinstance(method, pyscf.cc.eom_rccsd.EOM):
+            base_method = method._cc
             et.append(method)
 
         if isinstance(base_method, (pyscf.scf.hf.SCF, pyscf.scf.hf.KohnShamDFT)):
@@ -588,13 +593,22 @@ def cclibfrommethods(
         attributes["etenergies"] = list(
             itertools.chain(*(convertor(etmethod.e, "hartree", "wavenumber") for etmethod in et))
         )
-        attributes["etoscs"] = list(
-            itertools.chain(*(etmethod.oscillator_strength(gauge="length") for etmethod in et))
-        )  # or do we want velocity?
+        # or do we want velocity?
+        # osc_kwargs = {"gauge": "length"} if not isinstance(etmethod, pyscf.cc.eom_rccsd.eom) else {}
+        # attributes["etoscs"] = list(
+        #     itertools.chain(*(etmethod.oscillator_strength(**osc_kwargs) for etmethod in et))
+        # ) 
         # et.analyse() prints real symmetries, so they must be available somewhere...
 
+        attributes["etoscs"]= []
         attributes["etsyms"] = []
         for etmethod in et:
+            # Oscs.
+            # The EOM object doesn't accept a gauge arg (but does do length by default).
+            osc = etmethod.oscillator_strength(gauge = "length") if not isinstance(etmethod, pyscf.cc.eom_rccsd.EOM) else etmethod.oscillator_strength()
+            attributes["etoscs"].extend(osc)
+
+            # Symms
             if isinstance(etmethod, pyscf.tdscf.rks.TDA):
                 attributes["metadata"]["excited_states_method"] = "TDA"
 
@@ -607,6 +621,9 @@ def cclibfrommethods(
             elif isinstance(etmethod, pyscf.tdscf.rhf.TDHF):
                 attributes["metadata"]["excited_states_method"] = "RPA"
 
+            elif isinstance(etmethod, pyscf.cc.eom_rccsd.EOM):
+                attributes["metadata"]["excited_states_method"] = "EOM-CCSD"
+
             else:
                 attributes["metadata"]["excited_states_method"] = type(etmethod).__name__
 
@@ -614,13 +631,21 @@ def cclibfrommethods(
             # import pyscf.symm
             # orbsym = scf.get_orbsym()
             # x_sym = pyscf.symm.direct_prod(orbsym[mo_occ==2], orbsym[mo_occ==0], mol.groupname)
+            if isinstance(etmethod, pyscf.cc.eom_rccsd.EOMEESinglet):
+                # EOM multiplicity works a bit differently.
+                et_mult = "Singlet" if mol.multiplicity != 2 else "Doublet"
+
+            elif isinstance(etmethod, pyscf.cc.eom_rccsd.EOMEETriplet):
+                et_mult = "Triplet"
+
+            elif isinstance(etmethod, pyscf.cc.eom_rccsd.EOM):
+                # Fairly certain the default method calculates both singlets and triplets back to back,
+                # singlets first, but more testing needed.
+                et_mult = "?"
 
             # Need to be careful in interpreting the multiplicity of the excited state.
-            if etmethod.singlet and mol.multiplicity != 2:
-                et_mult = "Singlet"
-
             elif etmethod.singlet:
-                et_mult = "Doublet"
+                et_mult = "Singlet" if mol.multiplicity != 2 else "Doublet"
 
             else:
                 et_mult = "Triplet"
@@ -634,48 +659,67 @@ def cclibfrommethods(
         for index in range(len(attributes["etenergies"])):
             attributes["etsecs"].append([])
 
-            # Assuming x are excitations, y are de-excitations.
-            # y is ignored for now.
-            x, y = list(itertools.chain(*(etmethod.xy for etmethod in et)))[index]
+            if isinstance(etmethod, pyscf.cc.eom_rccsd.EOM):
+                # r1 is single excitations, r2 is double.
+                r1, r2 = etmethod.vector_to_amplitudes(etmethod.v[index], etmethod._cc.nmo, etmethod._cc.nocc)
 
-            def norm_xy(x, y):
-                norm_factor = 1.0 / np.sqrt(np.linalg.norm(x) ** 2 - np.linalg.norm(y) ** 2)
-                return (x * norm_factor, y * norm_factor)
+                # Renormalise.
+                # v = np.concatenate((r1.ravel(), r2.ravel()))
+                # v /= np.linalg.norm(v)
 
-            if not scf.istype("UHF"):
-                # The coefficients of x (and presumably also y) are normalised to 0.5,
-                # but we expect 1.0
-                # Renormalize.
-                x = norm_xy(x, y)[0]
-
+                # r1, r2 = v[:etmethod._cc.nocc], v[etmethod._cc.nocc:]
                 # Flatten the x matrix.
                 # The first index is the occupied orbital, the second is the virtual (both 0 indexed):
-                o_indices, v_indices = np.where(x)
+                o_indices, v_indices = np.where(r1)
                 for occupied, virtual in zip(o_indices, v_indices):
                     attributes["etsecs"][index].append(
-                        [(occupied, 0), (nocc[0] + virtual, 0), x[occupied, virtual]]
+                        [(occupied, 0), (nocc[0] + virtual, 0), r1[occupied, virtual]]
                     )
 
             else:
-                x = [x[0], x[1]]
-                x[0] = norm_xy(x[0], y[0])[0]
-                x[1] = norm_xy(x[1], y[1])[0]
+                # TD-DFT style
+                # Assuming x are excitations, y are de-excitations.
+                # y is ignored for now.
+                x, y = list(itertools.chain(*(etmethod.xy for etmethod in et)))[index]
 
-                # Flatten the x matrix.
-                # The first index is the occupied orbital, the second is the virtual (both 0 indexed):
-                # Alpha -> alpha
-                o_indices, v_indices = np.where(x[0])
-                for occupied, virtual in zip(o_indices, v_indices):
-                    attributes["etsecs"][index].append(
-                        [(occupied, 0), (nocc[0] + virtual, 0), x[0][occupied, virtual]]
-                    )
+                def norm_xy(x, y):
+                    norm_factor = 1.0 / np.sqrt(np.linalg.norm(x) ** 2 - np.linalg.norm(y) ** 2)
+                    return (x * norm_factor, y * norm_factor)
 
-                # Beta -> Beta
-                o_indices, v_indices = np.where(x[1])
-                for occupied, virtual in zip(o_indices, v_indices):
-                    attributes["etsecs"][index].append(
-                        [(occupied, 1), (nocc[1] + virtual, 1), x[1][occupied, virtual]]
-                    )
+                if not scf.istype("UHF"):
+                    # The coefficients of x (and presumably also y) are normalised to 0.5,
+                    # but we expect 1.0
+                    # Renormalize.
+                    x = norm_xy(x, y)[0]
+
+                    # Flatten the x matrix.
+                    # The first index is the occupied orbital, the second is the virtual (both 0 indexed):
+                    o_indices, v_indices = np.where(x)
+                    for occupied, virtual in zip(o_indices, v_indices):
+                        attributes["etsecs"][index].append(
+                            [(occupied, 0), (nocc[0] + virtual, 0), x[occupied, virtual]]
+                        )
+
+                else:
+                    x = [x[0], x[1]]
+                    x[0] = norm_xy(x[0], y[0])[0]
+                    x[1] = norm_xy(x[1], y[1])[0]
+
+                    # Flatten the x matrix.
+                    # The first index is the occupied orbital, the second is the virtual (both 0 indexed):
+                    # Alpha -> alpha
+                    o_indices, v_indices = np.where(x[0])
+                    for occupied, virtual in zip(o_indices, v_indices):
+                        attributes["etsecs"][index].append(
+                            [(occupied, 0), (nocc[0] + virtual, 0), x[0][occupied, virtual]]
+                        )
+
+                    # Beta -> Beta
+                    o_indices, v_indices = np.where(x[1])
+                    for occupied, virtual in zip(o_indices, v_indices):
+                        attributes["etsecs"][index].append(
+                            [(occupied, 1), (nocc[1] + virtual, 1), x[1][occupied, virtual]]
+                        )
 
     # Hessian/frequencies
     if hess:
