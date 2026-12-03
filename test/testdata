@@ -484,6 +484,7 @@ TD        ORCA        OrcaSTEOMCCSDTest     basicORCA6.0          dvb_steom_dlpn
 TD        PySCF       PySCFTDTest           basicPySCF2.6         water_td.py
 TD        PySCF       PySCFTDATest          basicPySCF2.6         dvb_td.py
 TD        PySCF       PySCFEOMTest          basicPySCF2.6         water_eom_ccsd.py
+TD        PySCF       PySCFEOMTest          basicPySCF2.6         water_un_eom_ccsd.py
 TD        Serenity    GenericTDTest         serenity1.6.1         dvb_td/dvb_td.out
 TD        QChem       QChemTDDFTTest        basicQChem5.1         dvb_td.out
 TD        QChem       QChemTDDFTTest        basicQChem5.4         dvb_td.out

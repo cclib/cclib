@@ -604,9 +604,11 @@ def cclibfrommethods(
         attributes["etsyms"] = []
         for etmethod in et:
             # Oscs.
-            # The EOM object doesn't accept a gauge arg (but does do length by default).
-            osc = etmethod.oscillator_strength(gauge = "length") if not isinstance(etmethod, pyscf.cc.eom_rccsd.EOM) else etmethod.oscillator_strength()
-            attributes["etoscs"].extend(osc)
+            # Some methods (eg, unrestricted EOM) don't have osc strength
+            if hasattr(etmethod, "oscillator_strength"):
+                # The EOM object doesn't accept a gauge arg (but does do length by default).
+                osc = etmethod.oscillator_strength(gauge = "length") if not isinstance(etmethod, pyscf.cc.eom_rccsd.EOM) else etmethod.oscillator_strength()
+                attributes["etoscs"].extend(osc)
 
             # Symms
             if isinstance(etmethod, pyscf.tdscf.rks.TDA):
@@ -631,11 +633,11 @@ def cclibfrommethods(
             # import pyscf.symm
             # orbsym = scf.get_orbsym()
             # x_sym = pyscf.symm.direct_prod(orbsym[mo_occ==2], orbsym[mo_occ==0], mol.groupname)
-            if isinstance(etmethod, pyscf.cc.eom_rccsd.EOMEESinglet):
+            if isinstance(etmethod, pyscf.cc.eom_rccsd.EOMEESinglet) or isinstance(etmethod, pyscf.cc.eom_uccsd.EOMEESpinKeep):
                 # EOM multiplicity works a bit differently.
                 et_mult = "Singlet" if mol.multiplicity != 2 else "Doublet"
 
-            elif isinstance(etmethod, pyscf.cc.eom_rccsd.EOMEETriplet):
+            elif isinstance(etmethod, pyscf.cc.eom_rccsd.EOMEETriplet) or isinstance(etmethod, pyscf.cc.eom_uccsd.EOMEESpinFlip):
                 et_mult = "Triplet"
 
             elif isinstance(etmethod, pyscf.cc.eom_rccsd.EOM):
@@ -663,18 +665,31 @@ def cclibfrommethods(
                 # r1 is single excitations, r2 is double.
                 r1, r2 = etmethod.vector_to_amplitudes(etmethod.v[index], etmethod._cc.nmo, etmethod._cc.nocc)
 
-                # Renormalise.
-                # v = np.concatenate((r1.ravel(), r2.ravel()))
-                # v /= np.linalg.norm(v)
+                # Don't think we need to renormalise r1?...
 
-                # r1, r2 = v[:etmethod._cc.nocc], v[etmethod._cc.nocc:]
-                # Flatten the x matrix.
-                # The first index is the occupied orbital, the second is the virtual (both 0 indexed):
-                o_indices, v_indices = np.where(r1)
-                for occupied, virtual in zip(o_indices, v_indices):
-                    attributes["etsecs"][index].append(
-                        [(occupied, 0), (nocc[0] + virtual, 0), r1[occupied, virtual]]
-                    )
+                if not scf.istype("UHF"):
+                    # Flatten the x matrix.
+                    # The first index is the occupied orbital, the second is the virtual (both 0 indexed):
+                    o_indices, v_indices = np.where(r1)
+                    for occupied, virtual in zip(o_indices, v_indices):
+                        attributes["etsecs"][index].append(
+                            [(occupied, 0), (nocc[0] + virtual, 0), r1[occupied, virtual]]
+                        )
+
+                else:
+                    x = [r1[0], r1[1]]
+                    o_indices, v_indices = np.where(x[0])
+                    for occupied, virtual in zip(o_indices, v_indices):
+                        attributes["etsecs"][index].append(
+                            [(occupied, 0), (nocc[0] + virtual, 0), x[0][occupied, virtual]]
+                        )
+
+                    # Beta -> Beta
+                    o_indices, v_indices = np.where(x[1])
+                    for occupied, virtual in zip(o_indices, v_indices):
+                        attributes["etsecs"][index].append(
+                            [(occupied, 1), (nocc[1] + virtual, 1), x[1][occupied, virtual]]
+                        )
 
             else:
                 # TD-DFT style
