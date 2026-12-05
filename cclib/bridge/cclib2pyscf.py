@@ -11,7 +11,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from cclib.parser.data import ccData
-from cclib.parser.utils import PeriodicTable, convertor, find_package
+from cclib.parser.utils import PeriodicTable, convertor, find_package, sort_et
 
 import numpy as np
 import periodictable
@@ -912,7 +912,12 @@ def cclibfrommethods(
 
         attributes["nmrcouplingtensors"] = nmrcouplingtensors
 
-    return ccData(attributes)
+    data = ccData(attributes)
+
+    # Reorder excited states.
+    sort_et(data)
+
+    return data
 
 
 del find_package
