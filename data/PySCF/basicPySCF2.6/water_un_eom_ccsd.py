@@ -37,12 +37,15 @@ def calculate() -> dict[str, list[Any]]:
     method.kernel()
 
     # Now excited states.
-    eom = method.EOMEESpinKeep()
-    eom.kernel(nroots=5)
+    eomk = method.EOMEESpinKeep()
+    eomk.kernel(nroots=5)
+    assert all(eomk.converged)
 
-    assert all(eom.converged)
+    eomf = method.EOMEESpinFlip()
+    eomf.kernel(nroots=5)
+    assert all(eomf.converged)
 
-    return {"methods": [eom], "scf_steps": [scf_steps]}
+    return {"methods": [eomk, eomf], "scf_steps": [scf_steps]}
 
 
 if __name__ == "__main__":
