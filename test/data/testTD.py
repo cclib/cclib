@@ -453,19 +453,33 @@ class PySCFEOMTest(GenericTDTest):
     number = 10
     symmetries = symmetries = [
             "Triplet",
-            "Triplet",
-            "Triplet",
             "Singlet",
             "Triplet",
             "Triplet",
             "Singlet",
             "Triplet",
+            "Singlet",
             "Triplet",
-            "Triplet",
+            "Singlet",
+            "Singlet",
         ]
     expected_l_max = 0.7924033
     expected_f_max = 0.98
     method = "EOM-CCSD"
+
+class PySCFUNEOMTest(PySCFEOMTest):
+    symmetries = symmetries = [
+            "Triplet",
+            "Singlet",
+            "Triplet",
+            "Singlet",
+            "Singlet",
+            "Triplet",
+            "Triplet",
+            "Singlet",
+            "Triplet",
+            "Singlet",
+        ]
 
 
 class CFOUREOMCCSDTest(GenericTDTest):
