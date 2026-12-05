@@ -256,6 +256,38 @@ def block_to_matrix(block: numpy.ndarray) -> numpy.ndarray:
     return symmetrize(mat)
 
 
+def sort_et(dataobj):
+    """Reorganise excited state properties into ascending order."""
+    if hasattr(dataobj, "etenergies"):
+        prop_names = ("etenergies", "etsyms", "etoscs", "etsecs", "etrotats")
+
+        # First, set energies properly, keeping track of each energy's old index.
+        energy_index = sorted(
+            [(energy, index) for index, energy in enumerate(dataobj.etenergies)],
+            key=lambda energy_index: energy_index[0],
+        )
+
+        props = {}
+        for prop_name in prop_names:
+            if hasattr(dataobj, prop_name):
+                # Check this property and etenergies are the same length (otherwise we can accidentally and silently truncate a list that's too long).
+                if len(getattr(dataobj, prop_name)) != len(dataobj.etenergies):
+                    raise Exception(
+                        f"Parsed different number of {prop_name} "
+                        f"({len(getattr(dataobj, prop_name))}) than "
+                        f"etenergies ({len(dataobj.etenergies)})"
+                    )
+
+                # Reorder based on our mapping.
+                props[prop_name] = [
+                    getattr(dataobj, prop_name)[old_index] for energy, old_index in energy_index
+                ]
+
+        # Assign back again
+        for prop_name in props:
+            setattr(dataobj, prop_name, props[prop_name])
+
+
 _BUILTIN_FLOAT = float
 
 
