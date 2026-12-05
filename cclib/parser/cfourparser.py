@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class CFOUR(logfileparser.Logfile):
-    """A CFOUR v2.1 log file."""
+    """A CFOUR log file."""
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(logname="CFOUR", *args, **kwargs)
@@ -347,6 +347,19 @@ class CFOUR(logfileparser.Logfile):
         # get the version of CFOUR
         if "Version" in line:
             self.metadata["package_version"] = tokens[1]
+
+        if "Input from ZMAT file" in line:
+            _ = self.skip_line(inputfile, "s")
+            line = next(inputfile)
+            input_file_lines = []
+            while set(line.strip()) != {"*"}:
+                input_file_lines.append(line)
+                line = next(inputfile)
+            self.metadata["input_file_contents"] = "".join(input_file_lines)
+            self.metadata["input_file_name"] = "ZMAT"
+
+            # Try parsing the %excite section of the input, if it exists.
+            _parse_excite_from_input(input_file_lines)
 
         # parse the control parameters
         if line.strip() == "CFOUR Control Parameters":
@@ -673,11 +686,29 @@ class CFOUR(logfileparser.Logfile):
         if "Beginning symmetry block" in line:
             self.curr_sym = tokens[3][:-1]
 
+        # If an %excite section was specified, ESTATE_SYM isn't present, so
+        # figure out the number of roots from the table of excitation initial
+        # guesses.
+        if "Starting vectors supplied for" in line:
+            nroots = int(tokens[-2])
+            _ = self.skip_line(inputfile, "d")
+            _header_tokens = next(inputfile).split()
+            _ = self.skip_line(inputfile, "d")
+            line = next(inputfile)
+            self.vectors_for_symmetries = dict()
+            vectors_for_symmetry = list()
+            while set(line.strip()) != {"-"}:
+                tokens = line.split()
+                if "Guess vectors transform as symmetry" not in line:
+                    vectors_for_symmetry.append(tokens)
+                else:
+                    isym = int(tokens[-1][:-1])
+                    self.vectors_for_symmetries[isym] = vectors_for_symmetry
+                    vectors_for_symmetry = list()
+                line = next(inputfile)
+
         # get excitation energies
-        if (
-            self.executable == "xvee"
-            and line.strip() == "Tamm-Dancoff (CIS) Excitation Energies and Transition Moments"
-        ):
+        if line.strip() == "Tamm-Dancoff (CIS) Excitation Energies and Transition Moments":
             _ = self.skip_lines(
                 inputfile,
                 [
@@ -713,7 +744,13 @@ class CFOUR(logfileparser.Logfile):
                 line, _etsec_tda = self._parse_converged_eigenvector(inputfile, line)
                 line = next(inputfile)
             _ = self.skip_lines(inputfile, ["STATESYM record is", "@DOEOM excitation energies"])
-            for _ in range(len(self.control_parameters["ESTATE_SYM"].value)):
+            if "ESTATE_SYM" in self.control_parameters:
+                num_symmetries = len(self.control_parameters["ESTATE_SYM"].value)
+            elif hasattr(self, "vectors_for_symmetries"):
+                num_symmetries = len(self.vectors_for_symmetries)
+            else:
+                raise RuntimeError("Can't determine number of symmetries for excitations")
+            for _ in range(num_symmetries):
                 self._parse_excitation_symmetry_block(inputfile, line)
 
         # get etoscs
@@ -1113,6 +1150,28 @@ class CFOUR(logfileparser.Logfile):
             _population = float(tokens[1])
             line = next(inputfile)
         return line
+
+
+_SPIN_CASES = ["AA", "BB", "AB"]
+
+
+def _parse_excite_from_input(input_file_lines: list[str]):
+    iline = 0
+    while iline < len(input_file_lines):
+        line = input_file_lines[iline].strip()
+        if line.startswith("%excite"):
+            iline += 1
+            num_roots = int(input_file_lines[iline].strip())
+            for _iroot in range(num_roots):
+                iline += 1
+                num_entries_for_guess = int(input_file_lines[iline].strip())
+                for _ientry in range(num_entries_for_guess):
+                    iline += 1
+                    entry_tokens = input_file_lines[iline].split()
+                    _spin_case = _SPIN_CASES[int(entry_tokens[0]) - 1]
+                    _initial_guess = float(entry_tokens[-1])
+                    _orbital_indices = [int(x) for x in entry_tokens[1:-1]]
+        iline += 1
 
 
 ControlParameterValue = str | int | float | list[int] | None
