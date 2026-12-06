@@ -885,6 +885,14 @@ class GenericD3BJDispersionTest(GenericDispersionTest):
     dispersionenergy = -0.0333996077
 
 
+class GaussianPFDDispersionTest(GenericDispersionTest):
+    """Customized single-geometry Petersson-Frisch (APFD) dispersion correction unittest"""
+
+    # Gaussian 09 D.01
+    dispersion = "pfd"
+    dispersionenergy = -0.0104481768
+
+
 class ORCAD4DispersionTest(GenericDispersionTest):
     """Customized single-geometry D4 dispersion correction unittest"""
 

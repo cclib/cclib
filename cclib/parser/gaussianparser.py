@@ -1072,7 +1072,13 @@ class Gaussian(logfileparser.Logfile):
         #  R6Disp:  Grimme-D3(BJ) Dispersion energy=       -0.0333996077 Hartrees.
         if "Dispersion energy=" in line:
             self.append_attribute("dispersionenergies", float(line.split()[-2]))
-            dispersion_models = {"Grimme-D2": "d2", "Grimme-D3": "d3zero", "Grimme-D3(BJ)": "d3bj"}
+            # Petersson-Frisch is the correction built into the APFD functional.
+            dispersion_models = {
+                "Grimme-D2": "d2",
+                "Grimme-D3": "d3zero",
+                "Grimme-D3(BJ)": "d3bj",
+                "Petersson-Frisch": "pfd",
+            }
             label = line.split()[1]
             if label in dispersion_models:
                 self.metadata["dispersion"] = dispersion_models[label]
