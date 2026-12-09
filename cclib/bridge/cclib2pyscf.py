@@ -10,9 +10,9 @@ import itertools
 import logging
 from typing import TYPE_CHECKING, Any
 
+from cclib.method.nuclear import Nuclear
 from cclib.parser.data import ccData
 from cclib.parser.utils import PeriodicTable, convertor, find_package
-from cclib.method.nuclear import Nuclear
 
 import numpy as np
 import periodictable
@@ -552,8 +552,11 @@ def cclibfrommethods(
 
     except Exception as e:
         logger = logging.getLogger("cclib")
-        logger.warning("Unable to use the center of mass as origin point for dipoles, resorting to (0,0,0)", exc_info = e)
-        dipole_origin = (0,0,0)
+        logger.warning(
+            "Unable to use the center of mass as origin point for dipoles, resorting to (0,0,0)",
+            exc_info=e,
+        )
+        dipole_origin = (0, 0, 0)
 
     scf_density_matrix = scf.make_rdm1(scf.mo_coeff, scf.mo_occ)
 
