@@ -181,6 +181,53 @@ class GenericTDTest:
         # All our examples have a default state-of-interest of 1 (index 0).
         assert data.metadata["opt_state"] == 0
 
+    @skipForParser("ADF", "etdips is not yet implemented")
+    @skipForParser("CFOUR", "etdips is not yet implemented")
+    @skipForParser("DALTON", "etdips is not yet implemented")
+    @skipForParser("GAMESS", "etdips is not yet implemented")
+    @skipForParser("GAMESSUK", "etdips is not yet implemented")
+    @skipForParser("Jaguar", "etdips is not yet implemented")
+    @skipForParser("NWChem", "etdips is not yet implemented")
+    @skipForParser("ORCA", "etdips is not yet implemented")
+    @skipForParser("QChem", "etdips is not yet implemented")
+    @skipForParser("Serenity", "etdips is not yet implemented")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    def testetdipsshape(self, data: "ccData") -> None:
+        """Is the shape of etdips correct?"""
+        assert numpy.shape(data.etdips) == (self.number, 3)
+
+    @skipForParser("ADF", "etveldips is not yet implemented")
+    @skipForParser("CFOUR", "etveldips is not yet implemented")
+    @skipForParser("DALTON", "etveldips is not yet implemented")
+    @skipForParser("GAMESS", "etveldips is not yet implemented")
+    @skipForParser("GAMESSUK", "etveldips is not yet implemented")
+    @skipForParser("Jaguar", "etveldips is not yet implemented")
+    @skipForParser("NWChem", "etveldips is not yet implemented")
+    @skipForParser("ORCA", "etveldips is not yet implemented")
+    @skipForParser("QChem", "etveldips is not yet implemented")
+    @skipForParser("Serenity", "etveldips is not yet implemented")
+    @skipForParser("Turbomole", "etveldips is not yet implemented")
+    def testetveldipsshape(self, data: "ccData") -> None:
+        """Is the shape of etveldips correct?"""
+        assert numpy.shape(data.etveldips) == (self.number, 3)
+
+    @skipForParser("ADF", "etmagdips is not yet implemented")
+    @skipForParser("CFOUR", "etmagdips is not yet implemented")
+    @skipForParser("DALTON", "etmagdips is not yet implemented")
+    @skipForParser("GAMESS", "etmagdips is not yet implemented")
+    @skipForParser("GAMESSUK", "etmagdips is not yet implemented")
+    @skipForParser("Jaguar", "etmagdips is not yet implemented")
+    @skipForParser("NWChem", "etmagdips is not yet implemented")
+    @skipForParser("ORCA", "etmagdips is not yet implemented")
+    @skipForParser("QChem", "etmagdips is not yet implemented")
+    @skipForParser("Serenity", "etmagdips is not yet implemented")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    def testetmagdipsshape(self, data: "ccData") -> None:
+        """Is the shape of etmagdips correct?"""
+        assert numpy.shape(data.etmagdips) == (self.number, 3)
+
 
 class ADFTDDFTTest(GenericTDTest):
     """Customized time-dependent DFT unittest"""
@@ -217,18 +264,6 @@ class GaussianTDDFTTest(GenericTDTest):
     def testrotatsnumber(self, data: "ccData") -> None:
         """Is the length of etrotats correct?"""
         assert len(data.etrotats) == self.number
-
-    def testetdipsshape(self, data: "ccData") -> None:
-        """Is the shape of etdips correct?"""
-        assert numpy.shape(data.etdips) == (self.number, 3)
-
-    def testetveldipsshape(self, data: "ccData") -> None:
-        """Is the shape of etveldips correct?"""
-        assert numpy.shape(data.etveldips) == (self.number, 3)
-
-    def testetmagdipsshape(self, data: "ccData") -> None:
-        """Is the shape of etmagdips correct?"""
-        assert numpy.shape(data.etmagdips) == (self.number, 3)
 
 
 class GAMESSUSTDDFTTest(GenericTDTest):
@@ -338,11 +373,6 @@ class TurbomoleTDTest(GenericTDTest):
     expected_l_max = 0.4165966608093103
     expected_f_max = 0.19
     symmetries = ["Singlet-A"] * 10
-
-    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
-    def testetmagdipsshape(self, data: "ccData") -> None:
-        """Is the shape of etmagdips correct?"""
-        assert numpy.shape(data.etmagdips) == (self.number, 3)
 
 
 class TurbomoleTDADC2Test(GenericTDTest):
