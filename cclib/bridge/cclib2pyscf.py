@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any
 
 from cclib.parser.data import ccData
 from cclib.parser.utils import PeriodicTable, convertor, find_package
+from cclib.method.nuclear import Nuclear
 
 import numpy as np
 import periodictable
@@ -542,12 +543,23 @@ def cclibfrommethods(
 
     # Dipole moments.
     #
+    # First, decide where our centre point should be.
+    # PySCF uses 0,0,0 by default, but does no re-orientation of the input structure by default,
+    # so there's no guarantee that the origin is anywhere near the molecule.
+    # We'll use the center of mass, which is a typical convention.
+    try:
+        dipole_origin = Nuclear(ccData(attributes)).center_of_mass()
+
+    except Exception as e:
+        logger = logging.getLogger("cclib")
+        logger.warning("Unable to use the center of mass as origin point for dipoles, resorting to (0,0,0)", exc_info = e)
+        dipole_origin = (0,0,0)
+
     scf_density_matrix = scf.make_rdm1(scf.mo_coeff, scf.mo_occ)
-    # PySCF uses 0,0,0 as the origin, but this might not correspond to the centre of mass?
-    origin = (0, 0, 0)
+
     attributes["moments"] = [
-        origin,
-        scf.dip_moment(scf.mol, scf_density_matrix, origin=origin, verbose=2),
+        dipole_origin,
+        scf.dip_moment(scf.mol, scf_density_matrix, origin=dipole_origin, verbose=2),
     ]
 
     # Quadrupole moments are new (introduced ~ August 2024) and not yet widely available.
@@ -555,7 +567,7 @@ def cclibfrommethods(
     # internally but is not exposed), I propose we hold off on this until both become available.
     # if hasattr(scf, "quad_moment"):
     #     quad_moment_matrix = scf.quad_moment(
-    #             scf.mol, scf_density_matrix, origin=origin, unit="DebyeAngstrom", verbose=2
+    #             scf.mol, scf_density_matrix, origin=dipole_origin, unit="DebyeAngstrom", verbose=2
     #         )
     #     attributes["moments"].append(
     #         [quad_moment_matrix[0,1], # XX
