@@ -605,6 +605,10 @@ def cclibfrommethods(
         # Orbital contributions.
         # In PySCF, occupied and virtual orbital indices are stored separately.
         attributes["etsecs"] = []
+        # Transition dipole moments.
+        attributes["etdips"] = []
+        attributes["etveldips"] = []
+        attributes["etmagdips"] = []
 
         for etmethod in et:
             # Oscs.
@@ -743,11 +747,36 @@ def cclibfrommethods(
 
                 attributes["etsecs"].append(flat_configurations)
 
-        if len(attributes["etoscs"]) == 0:
-            del attributes["etoscs"]
+            # Transition dipole moments.
+            # No way to specify an origin point with these.
+            # From the PySCF source, they use the center of (atomic) charge, which should be similar
+            # to the molecular center of mass...
+            # Unlike PDM, we leave TDMs in units of au (based on the implementation for Gaussian).
+            for attr, method in [
+                ("etdips", "transition_dipole"),
+                ("etveldips", "transition_velocity_dipole"),
+                ("etmagdips", "transition_magnetic_dipole"),
+            ]:
+                if hasattr(etmethod, method) and not isinstance(etmethod, pyscf.cc.eom_rccsd.EOM):
+                    # EOM does support the transition_dipole() method, but it has a different interface
+                    attributes[attr].extend(getattr(etmethod, method)())
 
-        if len(attributes["etsecs"]) == 0:
-            del attributes["etsecs"]
+                else:
+                    # Fill with blanks so we stay the same length.
+                    attributes[attr].extend([[0,0,0] for _ in range(len(etmethod.e))])
+
+        # Cleanup missing attributes
+        for attr in ["etoscs", "etsecs", "etdips", "etveldips", "etmagdips"]:
+            if len(attributes[attr]) == 0:
+                del attributes[attr]
+
+        for attr in ["etdips", "etveldips", "etmagdips"]:
+            try:
+                if all(list(vec) == [0,0,0] for vec in attributes[attr]):
+                    del attributes[attr]
+
+            except ValueError:
+                raise Exception(attributes[attr])
 
     # Hessian/frequencies
     if hess:
