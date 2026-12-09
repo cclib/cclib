@@ -11,6 +11,7 @@ from cclib.parser import utils
 
 import numpy
 from skip import skipForLogfile, skipForParser
+import pytest
 
 
 if TYPE_CHECKING:
@@ -28,6 +29,10 @@ class GenericTDTest:
     symmetries = ["Singlet-Bu", "Singlet-Bu", "Singlet-Ag", "Singlet-Bu", "Singlet-Ag"]
     sumofsec = 1.0
     method = "TD-DFT"
+    # TDM
+    expected_dip = 2.2689
+    expected_veldip = 0.2948
+    expected_magdip = 0.0
 
     @skipForParser("ADF", "excited_states_method not yet implemented")
     @skipForParser("DALTON", "excited_states_method not yet implemented")
@@ -189,13 +194,37 @@ class GenericTDTest:
     @skipForParser("Jaguar", "etdips is not yet implemented")
     @skipForParser("NWChem", "etdips is not yet implemented")
     @skipForParser("ORCA", "etdips is not yet implemented")
+    @skipForLogfile("eom_ccsd.py", "etdips is not yet implemented for PySCF EOM")
     @skipForParser("QChem", "etdips is not yet implemented")
+    @skipForLogfile("FChk/basicQChem5.4", "etdips is not yet implemented")
     @skipForParser("Serenity", "etdips is not yet implemented")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
     def testetdipsshape(self, data: "ccData") -> None:
         """Is the shape of etdips correct?"""
         assert numpy.shape(data.etdips) == (self.number, 3)
+
+    @skipForParser("ADF", "etdips is not yet implemented")
+    @skipForParser("CFOUR", "etdips is not yet implemented")
+    @skipForParser("DALTON", "etdips is not yet implemented")
+    @skipForParser("GAMESS", "etdips is not yet implemented")
+    @skipForParser("GAMESSUK", "etdips is not yet implemented")
+    @skipForLogfile("FChk/basicGaussian09", "etdips for G09 are incorrect")
+    @skipForLogfile("Gaussian/basicGaussian09", "etdips for G09 are incorrect")
+    @skipForParser("Jaguar", "etdips is not yet implemented")
+    @skipForParser("NWChem", "etdips is not yet implemented")
+    @skipForParser("ORCA", "etdips is not yet implemented")
+    @skipForLogfile("eom_ccsd.py", "etdips is not yet implemented for PySCF EOM")
+    @skipForParser("QChem", "etdips is not yet implemented")
+    @skipForLogfile("FChk/basicQChem5.4", "etdips is not yet implemented")
+    @skipForParser("Serenity", "etdips is not yet implemented")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    def testetdips(self, data: "ccData") -> None:
+        """Is the dipole moment of the brightest state correct?"""
+        state_i = numpy.argmax(data.etoscs)
+        # Check total dipole
+        assert (data.etdips[state_i][0] **2 + data.etdips[state_i][1] **2 + data.etdips[state_i][2] **2) **0.5 == pytest.approx(self.expected_dip, abs=1e-1)
 
     @skipForParser("ADF", "etveldips is not yet implemented")
     @skipForParser("CFOUR", "etveldips is not yet implemented")
@@ -205,12 +234,33 @@ class GenericTDTest:
     @skipForParser("Jaguar", "etveldips is not yet implemented")
     @skipForParser("NWChem", "etveldips is not yet implemented")
     @skipForParser("ORCA", "etveldips is not yet implemented")
+    @skipForLogfile("eom_ccsd.py", "etveldips is not yet implemented for PySCF EOM")
     @skipForParser("QChem", "etveldips is not yet implemented")
+    @skipForLogfile("FChk/basicQChem5.4", "etveldips is not yet implemented")
     @skipForParser("Serenity", "etveldips is not yet implemented")
     @skipForParser("Turbomole", "etveldips is not yet implemented")
     def testetveldipsshape(self, data: "ccData") -> None:
         """Is the shape of etveldips correct?"""
         assert numpy.shape(data.etveldips) == (self.number, 3)
+
+    @skipForParser("ADF", "etveldips is not yet implemented")
+    @skipForParser("CFOUR", "etveldips is not yet implemented")
+    @skipForParser("DALTON", "etveldips is not yet implemented")
+    @skipForParser("GAMESS", "etveldips is not yet implemented")
+    @skipForParser("GAMESSUK", "etveldips is not yet implemented")
+    @skipForParser("Jaguar", "etveldips is not yet implemented")
+    @skipForParser("NWChem", "etveldips is not yet implemented")
+    @skipForParser("ORCA", "etveldips is not yet implemented")
+    @skipForLogfile("eom_ccsd.py", "etveldips is not yet implemented for PySCF EOM")
+    @skipForParser("QChem", "etveldips is not yet implemented")
+    @skipForLogfile("FChk/basicQChem5.4", "etveldips is not yet implemented")
+    @skipForParser("Serenity", "etveldips is not yet implemented")
+    @skipForParser("Turbomole", "etveldips is not yet implemented")
+    def testetveldips(self, data: "ccData") -> None:
+        """Is the velocity dipole moment of the brightest state correct?"""
+        state_i = numpy.argmax(data.etoscs)
+        # Check total dipole
+        assert (data.etveldips[state_i][0] **2 + data.etveldips[state_i][1] **2 + data.etveldips[state_i][2] **2) **0.5 == pytest.approx(self.expected_veldip, abs=1e-1)
 
     @skipForParser("ADF", "etmagdips is not yet implemented")
     @skipForParser("CFOUR", "etmagdips is not yet implemented")
@@ -220,13 +270,37 @@ class GenericTDTest:
     @skipForParser("Jaguar", "etmagdips is not yet implemented")
     @skipForParser("NWChem", "etmagdips is not yet implemented")
     @skipForParser("ORCA", "etmagdips is not yet implemented")
+    @skipForLogfile("eom_ccsd.py", "etmagdips is not yet implemented for PySCF EOM")
     @skipForParser("QChem", "etmagdips is not yet implemented")
+    @skipForLogfile("FChk/basicQChem5.4", "etmagdips is not yet implemented")
     @skipForParser("Serenity", "etmagdips is not yet implemented")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
     def testetmagdipsshape(self, data: "ccData") -> None:
         """Is the shape of etmagdips correct?"""
         assert numpy.shape(data.etmagdips) == (self.number, 3)
+
+    @skipForParser("ADF", "etmagdips is not yet implemented")
+    @skipForParser("CFOUR", "etmagdips is not yet implemented")
+    @skipForParser("DALTON", "etmagdips is not yet implemented")
+    @skipForParser("GAMESS", "etmagdips is not yet implemented")
+    @skipForParser("GAMESSUK", "etmagdips is not yet implemented")
+    @skipForLogfile("FChk/basicGaussian09", "etmagdips for G09 are incorrect")
+    @skipForLogfile("Gaussian/basicGaussian09", "etmagdips for G09 are incorrect")
+    @skipForParser("Jaguar", "etmagdips is not yet implemented")
+    @skipForParser("NWChem", "etmagdips is not yet implemented")
+    @skipForParser("ORCA", "etmagdips is not yet implemented")
+    @skipForLogfile("eom_ccsd.py", "etmagdips is not yet implemented for PySCF EOM")
+    @skipForParser("QChem", "etmagdips is not yet implemented")
+    @skipForLogfile("FChk/basicQChem5.4", "etmagdips is not yet implemented")
+    @skipForParser("Serenity", "etmagdips is not yet implemented")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
+    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    def testetmagdips(self, data: "ccData") -> None:
+        """Is the magnetic dipole moment of the brightest state correct?"""
+        state_i = numpy.argmax(data.etoscs)
+        # Check total dipole
+        assert (data.etmagdips[state_i][0] **2 + data.etmagdips[state_i][1] **2 + data.etmagdips[state_i][2] **2) **0.5 == pytest.approx(self.expected_magdip, abs=1e-1)
 
 
 class ADFTDDFTTest(GenericTDTest):
@@ -372,6 +446,8 @@ class TurbomoleTDTest(GenericTDTest):
     number = 10
     expected_l_max = 0.4165966608093103
     expected_f_max = 0.19
+    expected_dip = 0.827995
+    expected_veldip = 0.827995
     symmetries = ["Singlet-A"] * 10
 
 
@@ -449,6 +525,7 @@ class GaussianEOMCCSDTest(GenericTDTest):
     number = 10
     expected_l_max = 0.2802797426880702
     expected_f_max = 0.9802
+    expected_dip = 2.1099
     symmetries = [
         "Triplet-Bu",
         "Triplet-Ag",
@@ -478,6 +555,9 @@ class PySCFTDTest(GenericTDTest):
     symmetries = ["Singlet", "Singlet", "Singlet", "Singlet", "Singlet"]
     expected_l_max = 0.75825470773
     expected_f_max = 0.98
+    expected_dip = 1.39245
+    expected_veldip = 0.90276
+    expected_magdip = 0.06008
 
 
 class PySCFEOMTest(GenericTDTest):
