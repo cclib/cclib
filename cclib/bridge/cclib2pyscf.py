@@ -778,7 +778,7 @@ def cclibfrommethods(
 
                 else:
                     # Fill with blanks so we stay the same length.
-                    attributes[attr].extend([[0,0,0] for _ in range(len(etmethod.e))])
+                    attributes[attr].extend([[0, 0, 0] for _ in range(len(etmethod.e))])
 
         # Cleanup missing attributes
         for attr in ["etoscs", "etsecs", "etdips", "etveldips", "etmagdips"]:
@@ -787,7 +787,7 @@ def cclibfrommethods(
 
         for attr in ["etdips", "etveldips", "etmagdips"]:
             try:
-                if all(list(vec) == [0,0,0] for vec in attributes[attr]):
+                if all(list(vec) == [0, 0, 0] for vec in attributes[attr]):
                     del attributes[attr]
 
             except ValueError:

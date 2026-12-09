@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 from cclib.parser import utils
 
 import numpy
-from skip import skipForLogfile, skipForParser
 import pytest
+from skip import skipForLogfile, skipForParser
 
 
 if TYPE_CHECKING:
@@ -199,7 +199,9 @@ class GenericTDTest:
     @skipForLogfile("FChk/basicQChem5.4", "etdips is not yet implemented")
     @skipForParser("Serenity", "etdips is not yet implemented")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
-    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    @skipForLogfile(
+        "Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)"
+    )
     def testetdipsshape(self, data: "ccData") -> None:
         """Is the shape of etdips correct?"""
         assert numpy.shape(data.etdips) == (self.number, 3)
@@ -219,12 +221,18 @@ class GenericTDTest:
     @skipForLogfile("FChk/basicQChem5.4", "etdips is not yet implemented")
     @skipForParser("Serenity", "etdips is not yet implemented")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
-    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    @skipForLogfile(
+        "Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)"
+    )
     def testetdips(self, data: "ccData") -> None:
         """Is the dipole moment of the brightest state correct?"""
         state_i = numpy.argmax(data.etoscs)
         # Check total dipole
-        assert (data.etdips[state_i][0] **2 + data.etdips[state_i][1] **2 + data.etdips[state_i][2] **2) **0.5 == pytest.approx(self.expected_dip, abs=1e-1)
+        assert (
+            data.etdips[state_i][0] ** 2
+            + data.etdips[state_i][1] ** 2
+            + data.etdips[state_i][2] ** 2
+        ) ** 0.5 == pytest.approx(self.expected_dip, abs=1e-1)
 
     @skipForParser("ADF", "etveldips is not yet implemented")
     @skipForParser("CFOUR", "etveldips is not yet implemented")
@@ -260,7 +268,11 @@ class GenericTDTest:
         """Is the velocity dipole moment of the brightest state correct?"""
         state_i = numpy.argmax(data.etoscs)
         # Check total dipole
-        assert (data.etveldips[state_i][0] **2 + data.etveldips[state_i][1] **2 + data.etveldips[state_i][2] **2) **0.5 == pytest.approx(self.expected_veldip, abs=1e-1)
+        assert (
+            data.etveldips[state_i][0] ** 2
+            + data.etveldips[state_i][1] ** 2
+            + data.etveldips[state_i][2] ** 2
+        ) ** 0.5 == pytest.approx(self.expected_veldip, abs=1e-1)
 
     @skipForParser("ADF", "etmagdips is not yet implemented")
     @skipForParser("CFOUR", "etmagdips is not yet implemented")
@@ -275,7 +287,9 @@ class GenericTDTest:
     @skipForLogfile("FChk/basicQChem5.4", "etmagdips is not yet implemented")
     @skipForParser("Serenity", "etmagdips is not yet implemented")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
-    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    @skipForLogfile(
+        "Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)"
+    )
     def testetmagdipsshape(self, data: "ccData") -> None:
         """Is the shape of etmagdips correct?"""
         assert numpy.shape(data.etmagdips) == (self.number, 3)
@@ -295,12 +309,18 @@ class GenericTDTest:
     @skipForLogfile("FChk/basicQChem5.4", "etmagdips is not yet implemented")
     @skipForParser("Serenity", "etmagdips is not yet implemented")
     @skipForLogfile("Turbomole/basicTurbomole7.4/CO_cc2_TD", "There are no dipole moments in ricc2")
-    @skipForLogfile("Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)")
+    @skipForLogfile(
+        "Turbomole/basicTurbomole7.4/CO_adc2_TD", "There are no dipole moments in adc(2)"
+    )
     def testetmagdips(self, data: "ccData") -> None:
         """Is the magnetic dipole moment of the brightest state correct?"""
         state_i = numpy.argmax(data.etoscs)
         # Check total dipole
-        assert (data.etmagdips[state_i][0] **2 + data.etmagdips[state_i][1] **2 + data.etmagdips[state_i][2] **2) **0.5 == pytest.approx(self.expected_magdip, abs=1e-1)
+        assert (
+            data.etmagdips[state_i][0] ** 2
+            + data.etmagdips[state_i][1] ** 2
+            + data.etmagdips[state_i][2] ** 2
+        ) ** 0.5 == pytest.approx(self.expected_magdip, abs=1e-1)
 
 
 class ADFTDDFTTest(GenericTDTest):
