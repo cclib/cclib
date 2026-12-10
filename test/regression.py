@@ -4267,8 +4267,7 @@ class Psi4HFIRTest_v1(Psi4HFIRTest):
 
 
 # PySCF
-class PySCFRegressionTest():
-
+class PySCFRegressionTest:
     def testmetadatasuccess(sel, data: "ccData") -> None:
         """Is success false"""
-        assert data.metadata['success'] is False
+        assert data.metadata["success"] is False
