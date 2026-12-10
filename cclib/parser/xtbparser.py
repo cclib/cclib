@@ -348,6 +348,7 @@ class XTB(logfileparser.Logfile):
             line = next(inputfile)
             line = next(inputfile)
             line = next(inputfile)
+            line = next(inputfile)
             # Note the different ordering.
             title, xx, xy, yy, xz, yz, zz = line.split()
             moments.append(convertor(np.array([
