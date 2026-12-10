@@ -49,6 +49,24 @@ class GenericSPTest:
     # taken from Gaussian16/dvb_sp.out, in GHz
     rotconsts = [4.6266363, 0.6849065, 0.5965900]
 
+    # Expected dipole (and higher) moments.
+    moments = [
+        # Reference.
+        [0,0,0],
+        # Dipole.
+        [0,0,0],
+        # Quadrupole (only including the elements we test.)
+        [-50, 0, -50, 0, -60, 0],
+        # Octupole (all zero).
+        [0] * 10,
+        # Hexadecapole (only including the elements we test.)
+        [-1900, 0, 0, 0, 0,
+         0, 0, 0, 0, -330,
+         0, 0, 0, -50, 0],
+        # 32-pole moments (all zero).
+        [0] * 21
+    ]
+
     def testnatom(self, data: "ccData") -> None:
         """Is the number of atoms equal to 20?"""
         assert data.natom == 20
@@ -446,49 +464,45 @@ class GenericSPTest:
 
         # The reference point is always a vector, but not necessarily the
         # origin or center of mass. In this case, however, the center of mass
-        # is at the origin, so we now what to expect.
+        # is at the origin, so we know what to expect.
         reference = data.moments[0]
         assert len(reference) == 3
-        for x in reference:
-            assert x == 0.0
+        assert list(reference) == self.moments[0]
 
         # Length and value of dipole moment should always be correct (zero for this test).
         dipole = data.moments[1]
         assert len(dipole) == 3
-        for d in dipole:
-            assert round(abs(d), 7) == 0
+        assert dipole == pytest.approx(self.moments[1], abs=1e-7)
 
         # If the quadrupole is there, we can expect roughly -50B for the XX moment,
         # -50B for the YY moment and and -60B for the ZZ moment.
         if len(data.moments) > 2:
             quadrupole = data.moments[2]
             assert len(quadrupole) == 6
-            assert abs(quadrupole[0] - -50) < 2.5
-            assert abs(quadrupole[3] - -50) < 2.5
-            assert abs(quadrupole[5] - -60) < 3
+            assert quadrupole[0] == pytest.approx(self.moments[2][0], abs = 2.5)
+            assert quadrupole[3] == pytest.approx(self.moments[2][3], abs = 2.5)
+            assert quadrupole[5] == pytest.approx(self.moments[2][5], abs = 3)
 
         # If the octupole is there, it should have 10 components and be zero.
         if len(data.moments) > 3:
             octupole = data.moments[3]
             assert len(octupole) == 10
-            for m in octupole:
-                assert abs(m) < 0.001
+            assert octupole == pytest.approx(self.moments[3], abs=1e-3)
 
         # The hexadecapole should have 15 elements, an XXXX component of around -1900 Debye*ang^2,
         # a YYYY component of -330B and a ZZZZ component of -50B.
         if len(data.moments) > 4:
             hexadecapole = data.moments[4]
             assert len(hexadecapole) == 15
-            assert abs(hexadecapole[0] - -1900) < 90
-            assert abs(hexadecapole[10] - -330) < 11
-            assert abs(hexadecapole[14] - -50) < 2.5
+            assert hexadecapole[0] == pytest.approx(self.moments[4][0], abs=90)
+            assert hexadecapole[10] == pytest.approx(self.moments[4][10], abs=11)
+            assert hexadecapole[14] == pytest.approx(self.moments[4][14], abs=2.5)
 
         # The are 21 unique 32-pole moments, and all are zero in this test case.
         if len(data.moments) > 5:
             moment32 = data.moments[5]
             assert len(moment32) == 21
-            for m in moment32:
-                assert m == 0.0
+            assert moment32 == pytest.approx(self.moments[5])
 
     @skipForParser("ADF", "reading basis set names is not implemented")
     @skipForParser("GAMESSDAT", "Basis set not implemented in this version.")
@@ -830,6 +844,15 @@ class XTBSPTest(GenericSPTest):
     scfenergy = -26.425939358406
     scfenergy_delta = 1.0e-6
     moenergy = -0.6407832846
+    # xTB undercalculates moments.
+    moments = [
+        # Reference.
+        [0,0,0],
+        # Dipole.
+        [0,0,0],
+        # Quadrupole.
+        [4.21266528, 0, 2.35920016, 0, 0, -6.57186544],
+    ]
 
     def testhomos(self, data: "ccData") -> None:
         """Is the index of the HOMO equal to 24?"""
