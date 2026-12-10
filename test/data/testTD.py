@@ -565,6 +565,10 @@ class PySCFTDATest(GenericTDTest):
     # No symmetry labels for PySCF yet.
     symmetries = ["Singlet", "Singlet", "Singlet", "Singlet", "Singlet"]
     method = "TDA"
+    # TDA gives slightly different dipoles.
+    expected_dip = 2.88830
+    expected_veldip = 0.16428
+    expected_magdip = 0.00000
 
     expected_f_max = 1.17
     expected_l_max = 0.21870229042
