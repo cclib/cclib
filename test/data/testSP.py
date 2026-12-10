@@ -52,19 +52,17 @@ class GenericSPTest:
     # Expected dipole (and higher) moments.
     moments = [
         # Reference.
-        [0,0,0],
+        [0, 0, 0],
         # Dipole.
-        [0,0,0],
+        [0, 0, 0],
         # Quadrupole (only including the elements we test.)
         [-50, 0, -50, 0, -60, 0],
         # Octupole (all zero).
         [0] * 10,
         # Hexadecapole (only including the elements we test.)
-        [-1900, 0, 0, 0, 0,
-         0, 0, 0, 0, -330,
-         0, 0, 0, -50, 0],
+        [-1900, 0, 0, 0, 0, 0, 0, 0, 0, -330, 0, 0, 0, -50, 0],
         # 32-pole moments (all zero).
-        [0] * 21
+        [0] * 21,
     ]
 
     def testnatom(self, data: "ccData") -> None:
@@ -479,9 +477,9 @@ class GenericSPTest:
         if len(data.moments) > 2:
             quadrupole = data.moments[2]
             assert len(quadrupole) == 6
-            assert quadrupole[0] == pytest.approx(self.moments[2][0], abs = 2.5)
-            assert quadrupole[3] == pytest.approx(self.moments[2][3], abs = 2.5)
-            assert quadrupole[5] == pytest.approx(self.moments[2][5], abs = 3)
+            assert quadrupole[0] == pytest.approx(self.moments[2][0], abs=2.5)
+            assert quadrupole[3] == pytest.approx(self.moments[2][3], abs=2.5)
+            assert quadrupole[5] == pytest.approx(self.moments[2][5], abs=3)
 
         # If the octupole is there, it should have 10 components and be zero.
         if len(data.moments) > 3:
@@ -847,9 +845,9 @@ class XTBSPTest(GenericSPTest):
     # xTB undercalculates moments.
     moments = [
         # Reference.
-        [0,0,0],
+        [0, 0, 0],
         # Dipole.
-        [0,0,0],
+        [0, 0, 0],
         # Quadrupole.
         [4.21266528, 0, 2.35920016, 0, 0, -6.57186544],
     ]
@@ -974,6 +972,7 @@ class ALPBMetadatataTest(SolventMetadataTest):
     # Toluene
     static_dielectric_constant = 7.0
     model = "ALPB"
+
 
 class GBSAMetadatataTest(SolventMetadataTest):
     """Check we can parse implicit solvent data."""
