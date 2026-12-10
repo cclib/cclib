@@ -487,7 +487,12 @@ class PySCFUNEOMTest(PySCFEOMTest):
     def testsyms(self, data: "ccData") -> None:
         """Are the values of etsyms correct?"""
         # State reordering can mix up the ordering here.
-        assert data.etsyms == self.symmetries or data.etsyms == [self.symmetries[0], self.symmetries[2], self.symmetries[1], *self.symmetries[3:]]
+        assert data.etsyms == self.symmetries or data.etsyms == [
+            self.symmetries[0],
+            self.symmetries[2],
+            self.symmetries[1],
+            *self.symmetries[3:],
+        ]
 
 
 class CFOUREOMCCSDTest(GenericTDTest):
