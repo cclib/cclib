@@ -60,7 +60,7 @@ class GenericSPTest:
         # Octupole (all zero).
         [0] * 10,
         # Hexadecapole (only including the elements we test.)
-        [-1900, 0, 0, 0, 0, 0, 0, 0, 0, -330, 0, 0, 0, -50, 0],
+        [-1900, 0, 0, 0, 0, 0, 0, 0, 0, 0, -330, 0, 0, 0, -50],
         # 32-pole moments (all zero).
         [0] * 21,
     ]
