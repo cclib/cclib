@@ -238,7 +238,9 @@ def load_logfile(files: list[Path], parse: bool = True):
 
         else:
             data = None
-        
+
+        # Don't leave the file open!
+        logfile.inputfile.close()
         filenames = logfile.filename
 
     if data:
