@@ -195,15 +195,67 @@ def filename(request, _regression_entries: Mapping[str, Regression]) -> Path:
     raise RuntimeError(f"file not found for {normalized_name}")
 
 
+def load_logfile(files: list[Path], parse: bool = True):
+    """
+    Load a logfile instance from a main test or regression test.
+
+    If parse is True (the default), the logfile object will additionally parse the comp chem files
+    and place the resulting ccdata object at the data attribute.
+    """
+    first = files[0]
+    # For 'normal' log files we use ccopen to parse.
+    # For pseudo parsers (like PySCF) we use a different mechanism.
+    if "PySCF" in str(first):
+        # TODO: a smarter check?
+        # PySCF.
+        filenames = [str(file) for file in files]
+
+        # Import the given file so we can run it
+        # Adapted from https://stackoverflow.com/questions/67631/how-can-i-import-a-module-dynamically-given-the-full-path
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(first.name, first)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        # Run the exposed calculate() method and 'parse'.
+        # We can't actually return a logfile object for PySCF, but we'll spoof this behavior by adding
+        # our data object to itself (under data once again).
+        res = module.calculate()
+        methods = res.pop("methods")
+        logfile = data = cclib2pyscf.makecclib(*methods, **res)
+        data.parsername = "PySCF"
+        logfile.data = data
+    
+    else:
+        # Normal logfiles.
+        # logfile is really the parser.
+        logfile = ccopen([str(f) for f in files], future=True)
+        if parse:
+            data = logfile.parse()
+            logfile.data = data
+            data.parsername = logfile.logname
+
+        else:
+            data = None
+        
+        filenames = logfile.filename
+
+    if data:
+        if not isinstance(filenames, list):
+            filenames = [filenames]
+        data.filenames = filenames
+        data.parserclassname = str(logfile.__class__).split(".")[-1][:-2]
+
+    return logfile
+
+
+# TODO: This should be probably be renamed to make it clear it only applies to regression tests...
 def parse(regression: Regression) -> Logfile:
     """Collect the contents of a Regression into a Logfile,
     optionally parsing the logfile.
     """
-    lfile = ccopen([str(x) for x in regression.all_files], future=True)
-    if regression.parse:
-        data = lfile.parse()
-        lfile.data = data
-    return lfile
+    return load_logfile(regression.all_files, regression.parse)
 
 
 def get_parsed_logfile(
@@ -295,40 +347,8 @@ def data(request) -> ccData:
     files = request.param
     first = files[0]
     if first not in _CACHE:
-        # For 'normal' log files we use ccopen to parse.
-        # For pseudo parsers (like PySCF) we use a different mechanism.
-        if "PySCF" in str(first):
-            # TODO: a smarter check?
-            # PySCF.
-            logfile = cclib2pyscf.makecclib
-            filenames = [str(file) for file in files]
-
-            # Import the given file so we can run it
-            # Adapted from https://stackoverflow.com/questions/67631/how-can-i-import-a-module-dynamically-given-the-full-path
-            import importlib.util
-
-            spec = importlib.util.spec_from_file_location(first.name, first)
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-
-            # Run the exposed calculate() method and 'parse'.
-            res = module.calculate()
-            methods = res.pop("methods")
-            data = logfile(*methods, **res)
-            data.parsername = "PySCF"
-        else:
-            # Normal logfiles.
-            # logfile is really the parser.
-            logfile = ccopen([str(f) for f in files], future=True)
-            data = logfile.parse()
-            filenames = logfile.filename
-            data.parsername = logfile.logname
-
-        if not isinstance(filenames, list):
-            filenames = [filenames]
-        data.filenames = filenames
-        data.parserclassname = str(logfile.__class__).split(".")[-1][:-2]
-        _CACHE[first] = data
+        logfile = load_logfile(files)
+        _CACHE[first] = logfile.data
     return _CACHE[first]
 
 
