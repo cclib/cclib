@@ -259,7 +259,7 @@ def block_to_matrix(block: numpy.ndarray) -> numpy.ndarray:
 def sort_et(dataobj):
     """Reorganise excited state properties into ascending order."""
     if hasattr(dataobj, "etenergies"):
-        prop_names = ("etenergies", "etsyms", "etoscs", "etsecs", "etrotats")
+        prop_names = ("etenergies", "etsyms", "etoscs", "etsecs", "etrotats", "etdips", "etveldips", "etmagdips")
 
         # First, set energies properly, keeping track of each energy's old index.
         energy_index = sorted(
