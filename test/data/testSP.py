@@ -56,7 +56,7 @@ class GenericSPTest:
         # Dipole.
         [0, 0, 0],
         # Quadrupole (only including the elements we test.)
-        [-50, 0, -50, 0, -60, 0],
+        [-50, 0, 0, -50, 0, -60],
         # Octupole (all zero).
         [0] * 10,
         # Hexadecapole (only including the elements we test.)
@@ -477,9 +477,9 @@ class GenericSPTest:
         if len(data.moments) > 2:
             quadrupole = data.moments[2]
             assert len(quadrupole) == 6
-            assert quadrupole[0] == pytest.approx(self.moments[2][0], abs=2.5)
-            assert quadrupole[3] == pytest.approx(self.moments[2][3], abs=2.5)
-            assert quadrupole[5] == pytest.approx(self.moments[2][5], abs=3)
+            assert quadrupole[0] == pytest.approx(self.moments[2][0], rel=0.05)
+            assert quadrupole[3] == pytest.approx(self.moments[2][3], rel=0.05)
+            assert quadrupole[5] == pytest.approx(self.moments[2][5], rel=0.05)
 
         # If the octupole is there, it should have 10 components and be zero.
         if len(data.moments) > 3:
@@ -492,9 +492,9 @@ class GenericSPTest:
         if len(data.moments) > 4:
             hexadecapole = data.moments[4]
             assert len(hexadecapole) == 15
-            assert hexadecapole[0] == pytest.approx(self.moments[4][0], abs=90)
-            assert hexadecapole[10] == pytest.approx(self.moments[4][10], abs=11)
-            assert hexadecapole[14] == pytest.approx(self.moments[4][14], abs=2.5)
+            assert hexadecapole[0] == pytest.approx(self.moments[4][0], rel=0.05)
+            assert hexadecapole[10] == pytest.approx(self.moments[4][10], rel=0.05)
+            assert hexadecapole[14] == pytest.approx(self.moments[4][14], rel=0.05)
 
         # The are 21 unique 32-pole moments, and all are zero in this test case.
         if len(data.moments) > 5:
@@ -849,7 +849,7 @@ class XTBSPTest(GenericSPTest):
         # Dipole.
         [0, 0, 0],
         # Quadrupole.
-        [4.21266528, 0, 2.35920016, 0, 0, -6.57186544],
+        [4.21266528, 0, 0, 2.35920016, 0, -6.57186544],
     ]
 
     def testhomos(self, data: "ccData") -> None:
