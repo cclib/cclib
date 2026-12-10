@@ -226,7 +226,7 @@ def load_logfile(files: list[Path], parse: bool = True):
         logfile = data = cclib2pyscf.makecclib(*methods, **res)
         data.parsername = "PySCF"
         logfile.data = data
-    
+
     else:
         # Normal logfiles.
         # logfile is really the parser.
