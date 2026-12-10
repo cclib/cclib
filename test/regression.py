@@ -4264,3 +4264,10 @@ class Psi4HFIRTest_v1(Psi4HFIRTest):
     @pytest.mark.skip("not implemented in versions older than 1.2")
     def testvibrmasses(self, data: "ccData") -> None:
         pass
+
+
+# PySCF
+class PySCFRegressionTest:
+    def testmetadatasuccess(sel, data: "ccData") -> None:
+        """Is success false"""
+        assert data.metadata["success"] is False
