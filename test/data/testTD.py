@@ -46,6 +46,10 @@ class GenericTDTest:
         "Turbomole/basicTurbomole7.4/CO_cc2_TD_trip",
         "Oscillator strengths are not available for Turbomole triplets using ricc2 but are required for testenergies()",
     )
+    @skipForLogfile(
+        "basicPySCF2.6/water_un_eom_ccsd.py",
+        "Oscillator strengths are not available for PySCF unrestricted EOM but are required for testenergies()",
+    )
     def testenergies(self, data: "ccData") -> None:
         """Is the l_max reasonable?"""
 
@@ -62,6 +66,10 @@ class GenericTDTest:
     @skipForLogfile(
         "Turbomole/basicTurbomole7.4/CO_cc2_TD_trip",
         "Oscillator strengths are not available for triplets with Turbomole's ricc2",
+    )
+    @skipForLogfile(
+        "basicPySCF2.6/water_un_eom_ccsd.py",
+        "Oscillator strengths are not available for PySCF unrestricted EOM",
     )
     def testoscs(self, data: "ccData") -> None:
         """Is the maximum of etoscs in the right range?"""
@@ -440,6 +448,51 @@ class PySCFTDTest(GenericTDTest):
     symmetries = ["Singlet", "Singlet", "Singlet", "Singlet", "Singlet"]
     expected_l_max = 0.75825470773
     expected_f_max = 0.98
+
+
+class PySCFEOMTest(GenericTDTest):
+    # Testing against water because DVB is too slow...
+    number = 10
+    symmetries = symmetries = [
+        "Triplet",
+        "Singlet",
+        "Triplet",
+        "Triplet",
+        "Singlet",
+        "Triplet",
+        "Singlet",
+        "Triplet",
+        "Singlet",
+        "Singlet",
+    ]
+    expected_l_max = 0.7924033
+    expected_f_max = 0.98
+    method = "EOM-CCSD"
+
+
+class PySCFUNEOMTest(PySCFEOMTest):
+    symmetries = symmetries = [
+        "Triplet",
+        "Singlet",
+        "Triplet",
+        "Singlet",
+        "Singlet",
+        "Triplet",
+        "Triplet",
+        "Singlet",
+        "Triplet",
+        "Singlet",
+    ]
+
+    def testsyms(self, data: "ccData") -> None:
+        """Are the values of etsyms correct?"""
+        # State reordering can mix up the ordering here.
+        assert data.etsyms == self.symmetries or data.etsyms == [
+            self.symmetries[0],
+            self.symmetries[2],
+            self.symmetries[1],
+            *self.symmetries[3:],
+        ]
 
 
 class CFOUREOMCCSDTest(GenericTDTest):
