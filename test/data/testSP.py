@@ -49,6 +49,22 @@ class GenericSPTest:
     # taken from Gaussian16/dvb_sp.out, in GHz
     rotconsts = [4.6266363, 0.6849065, 0.5965900]
 
+    # Expected dipole (and higher) moments.
+    moments = [
+        # Reference.
+        [0, 0, 0],
+        # Dipole.
+        [0, 0, 0],
+        # Quadrupole (only including the elements we test.)
+        [-50, 0, 0, -50, 0, -60],
+        # Octupole (all zero).
+        [0] * 10,
+        # Hexadecapole (only including the elements we test.)
+        [-1900, 0, 0, 0, 0, 0, 0, 0, 0, 0, -330, 0, 0, 0, -50],
+        # 32-pole moments (all zero).
+        [0] * 21,
+    ]
+
     def testnatom(self, data: "ccData") -> None:
         """Is the number of atoms equal to 20?"""
         assert data.natom == 20
@@ -172,7 +188,7 @@ class GenericSPTest:
         assert abs(sum(charges)) < 4.0e-3
 
     @skipForParser("NBO", "attribute not implemented in this version")
-    @skipForParser("xTB", "not implemented yet")
+    @skipForParser("xTB", "not available for xTB SP")
     def testatomcoords(self, data: "ccData") -> None:
         """Are the dimensions of atomcoords 1 x natom x 3?"""
         expected_shape = (1, data.natom, 3)
@@ -182,7 +198,7 @@ class GenericSPTest:
         "GAMESSDAT", "Vectors need some calculations to transform them. Current mm value is 2.54"
     )
     @skipForParser("NBO", "attribute not implemented in this version")
-    @skipForParser("xTB", "not implemented yet")
+    @skipForParser("xTB", "not available for xTB SP")
     def testatomcoords_units(self, data: "ccData") -> None:
         """Are atomcoords consistent with Angstroms?"""
         min_carbon_dist = get_minimum_carbon_separation(data)
@@ -192,14 +208,13 @@ class GenericSPTest:
     @skipForParser("GAMESSDAT", "Neither charge nor mult exists in the files.")
     @skipForParser("Molcas", "missing mult")
     @skipForParser("NBO", "attribute not implemented in this version")
-    @skipForParser("xTB", "not implemented yet")
     def testcharge_and_mult(self, data: "ccData") -> None:
         """Are the charge and multiplicity correct?"""
         assert data.charge == 0
         assert data.mult == 1
 
     @skipForParser("NBO", "attribute not implemented in this version")
-    @skipForParser("xTB", "not implemented yet")
+    @skipForParser("xTB", "not available for xTB")
     def testnbasis(self, data: "ccData") -> None:
         """Is the number of basis set functions correct?"""
         count = sum([self.nbasisdict[n] for n in data.atomnos])
@@ -214,7 +229,7 @@ class GenericSPTest:
     @skipForParser("NBO", "attribute not implemented in this version")
     @skipForParser("Serenity", "not implemented yet")
     @skipForParser("Turbomole", "The parser is still being developed so we skip this test")
-    @skipForParser("xTB", "not implemented yet")
+    @skipForParser("xTB", "not available for xTB")
     def testatombasis(self, data: "ccData") -> None:
         """Are the indices in atombasis the right amount and unique?"""
         all = []
@@ -240,7 +255,7 @@ class GenericSPTest:
     @skipForParser("QChem", "atommasses not implemented yet")
     @skipForParser("Serenity", "not implemented yet")
     @skipForParser("Turbomole", "The parser is still being developed so we skip this test")
-    @skipForParser("xTB", "not implemented yet")
+    @skipForParser("xTB", "not available for xTB SP")
     def testatommasses(self, data: "ccData") -> None:
         """Do the atom masses sum up to the molecular mass?"""
         mm = 1000 * sum(data.atommasses)
@@ -250,7 +265,7 @@ class GenericSPTest:
     @skipForParser("NBO", "attribute not implemented in this version")
     @skipForParser("Serenity", "not implemented yet")
     @skipForParser("Turbomole", "The parser is still being developed so we skip this test")
-    @skipForParser("xTB", "not implemented yet")
+    @skipForParser("xTB", "not available for xTB")
     def testcoreelectrons(self, data: "ccData") -> None:
         """Are the coreelectrons all 0?"""
         ans = numpy.zeros(data.natom, "i")
@@ -269,7 +284,6 @@ class GenericSPTest:
         assert sumwronglabels == 0
 
     @skipForParser("NBO", "attribute not implemented in this version")
-    @skipForParser("xTB", "xTB does not print them all")
     def testhomos(self, data: "ccData") -> None:
         """Is the index of the HOMO equal to 34?"""
         numpy.testing.assert_array_equal(
@@ -280,7 +294,6 @@ class GenericSPTest:
     @skipForParser("FChk", "Formatted Checkpoint files do not have a section for SCF energy")
     @skipForParser("GAMESSDAT", "Scfvalues probably do not exist in the file")
     @skipForParser("NBO", "attribute not implemented in this version")
-    @skipForParser("xTB", "not implemented yet")
     def testscfvaluetype(self, data: "ccData") -> None:
         """Are scfvalues and its elements the right type??"""
         assert isinstance(data.scfvalues, list)
@@ -314,7 +327,6 @@ class GenericSPTest:
         """Are correct number of SCF convergence criteria being parsed?"""
         assert len(data.scftargets[0]) == self.num_scf_criteria
 
-    @skipForParser("xTB", "not implemented yet")
     def testlengthmoenergies(self, data: "ccData") -> None:
         """Is the number of evalues equal to nmo?"""
         if hasattr(data, "moenergies"):
@@ -330,7 +342,6 @@ class GenericSPTest:
     @skipForLogfile("Gaussian/basicGaussian16/dvb_sp_no.out", "no energies for natural orbitals")
     @skipForParser("NBO", "attribute not implemented in this version")
     @skipForLogfile("Turbomole/basicTurbomole5.9/dvb_sp_symm", "delta of 7.4, everything else ok")
-    @skipForParser("xTB", "not implemented yet")
     @skipForParser("Serenity", "Serenity needs it's own reference here")  # TODO
     def testfirstmoenergy(self, data: "ccData") -> None:
         """Is the lowest energy molecular orbital within the target?"""
@@ -446,55 +457,50 @@ class GenericSPTest:
     @skipForParser("Jaguar", "No dipole moments in the logfile")
     @skipForParser("Molcas", "The parser is still being developed so we skip this test")
     @skipForParser("NBO", "NBO does not compute multipole moments")
-    @skipForParser("xTB", "not implemented yet")
     def testmoments(self, data: "ccData") -> None:
         """Does the dipole and possible higher molecular moments look reasonable?"""
 
         # The reference point is always a vector, but not necessarily the
         # origin or center of mass. In this case, however, the center of mass
-        # is at the origin, so we now what to expect.
+        # is at the origin, so we know what to expect.
         reference = data.moments[0]
         assert len(reference) == 3
-        for x in reference:
-            assert x == 0.0
+        assert list(reference) == self.moments[0]
 
         # Length and value of dipole moment should always be correct (zero for this test).
         dipole = data.moments[1]
         assert len(dipole) == 3
-        for d in dipole:
-            assert round(abs(d), 7) == 0
+        assert dipole == pytest.approx(self.moments[1], abs=1e-7)
 
         # If the quadrupole is there, we can expect roughly -50B for the XX moment,
         # -50B for the YY moment and and -60B for the ZZ moment.
         if len(data.moments) > 2:
             quadrupole = data.moments[2]
             assert len(quadrupole) == 6
-            assert abs(quadrupole[0] - -50) < 2.5
-            assert abs(quadrupole[3] - -50) < 2.5
-            assert abs(quadrupole[5] - -60) < 3
+            assert quadrupole[0] == pytest.approx(self.moments[2][0], rel=0.05)
+            assert quadrupole[3] == pytest.approx(self.moments[2][3], rel=0.05)
+            assert quadrupole[5] == pytest.approx(self.moments[2][5], rel=0.05)
 
         # If the octupole is there, it should have 10 components and be zero.
         if len(data.moments) > 3:
             octupole = data.moments[3]
             assert len(octupole) == 10
-            for m in octupole:
-                assert abs(m) < 0.001
+            assert octupole == pytest.approx(self.moments[3], abs=1e-3)
 
         # The hexadecapole should have 15 elements, an XXXX component of around -1900 Debye*ang^2,
         # a YYYY component of -330B and a ZZZZ component of -50B.
         if len(data.moments) > 4:
             hexadecapole = data.moments[4]
             assert len(hexadecapole) == 15
-            assert abs(hexadecapole[0] - -1900) < 90
-            assert abs(hexadecapole[10] - -330) < 11
-            assert abs(hexadecapole[14] - -50) < 2.5
+            assert hexadecapole[0] == pytest.approx(self.moments[4][0], rel=0.05)
+            assert hexadecapole[10] == pytest.approx(self.moments[4][10], rel=0.05)
+            assert hexadecapole[14] == pytest.approx(self.moments[4][14], rel=0.05)
 
         # The are 21 unique 32-pole moments, and all are zero in this test case.
         if len(data.moments) > 5:
             moment32 = data.moments[5]
             assert len(moment32) == 21
-            for m in moment32:
-                assert m == 0.0
+            assert moment32 == pytest.approx(self.moments[5])
 
     @skipForParser("ADF", "reading basis set names is not implemented")
     @skipForParser("GAMESSDAT", "Basis set not implemented in this version.")
@@ -502,7 +508,7 @@ class GenericSPTest:
     @skipForParser("Molcas", "reading basis set names is not implemented")
     @skipForParser("NBO", "attribute not implemented in this version")
     @skipForParser("Psi4", "reading basis set names is not implemented")
-    @skipForParser("xTB", "not implemented yet")
+    @skipForParser("xTB", "not available for xTB")
     def testmetadata_basis_set(self, data: "ccData") -> None:
         """Does metadata have expected keys and values?"""
         assert data.metadata["basis_set"].lower() == "sto-3g"
@@ -835,6 +841,23 @@ class XTBSPTest(GenericSPTest):
 
     scfenergy = -26.425939358406
     scfenergy_delta = 1.0e-6
+    moenergy = -0.6407832846
+    # xTB undercalculates moments.
+    moments = [
+        # Reference.
+        [0, 0, 0],
+        # Dipole.
+        [0, 0, 0],
+        # Quadrupole.
+        [4.21266528, 0, 0, 2.35920016, 0, -6.57186544],
+    ]
+
+    def testhomos(self, data: "ccData") -> None:
+        """Is the index of the HOMO equal to 24?"""
+        # xTB seems to only treat valence electrons.
+        numpy.testing.assert_array_equal(
+            data.homos, numpy.array([24], "i"), f"{numpy.array_repr(data.homos)} != array([24],'i')"
+        )
 
 
 class GenericDispersionTest:
@@ -941,6 +964,22 @@ class QChemSMDIEFPCMMetadataTest(QChemSolventMetadataTest, SMDIEFPCMMetadataTest
 
 class QChemSMDCPCMMetadataTest(QChemSolventMetadataTest, SMDCPCMMetadataTest):
     """Check we can parse implicit solvent data."""
+
+
+class ALPBMetadatataTest(SolventMetadataTest):
+    """Check we can parse implicit solvent data."""
+
+    # Toluene
+    static_dielectric_constant = 7.0
+    model = "ALPB"
+
+
+class GBSAMetadatataTest(SolventMetadataTest):
+    """Check we can parse implicit solvent data."""
+
+    # Toluene
+    static_dielectric_constant = 7.0
+    model = "GBSA"
 
 
 class GenericPerformanceMetadataTest:
