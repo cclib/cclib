@@ -12,6 +12,8 @@ from cclib.parser.data import ccData
 class XYZ(filewriter.Writer):
     """A writer for XYZ (Cartesian coordinate) files."""
 
+    required_attrs = ("natom", "atomcoords", "atomnos")
+
     def __init__(
         self,
         ccdata: ccData,
@@ -32,8 +34,6 @@ class XYZ(filewriter.Writer):
           allgeom - Boolean to write all available geometries from the logfile.
         """
         super().__init__(ccdata, *args, **kwargs)
-
-        self.required_attrs = ("natom", "atomcoords", "atomnos")
 
         self.do_firstgeom = firstgeom
         self.do_lastgeom = lastgeom
