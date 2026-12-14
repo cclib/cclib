@@ -1011,23 +1011,12 @@ class CFOUR(logfileparser.Logfile):
                 "row1",
                 "row2",
                 "lenc2ab",
-                "ground state fraction",
-                "singles fraction",
-                "doubles fraction",
-                "measure",
-                "d",
-                "Analyzing symmetry of density matrix",
-                "d",
-                "Block Largest Asymmetry Norm of antihermitian",
-                "contribution",
-                "d",
-                "OO",
-                "VV",
-                "VO",
-                "d",
-                "One-density contributions",
-                "Sum of reference state and one-density contributions",
             ],
+        )
+        self._parse_overlaps_and_dm_analysis(inputfile)
+        _ = self.skip_lines(
+            inputfile,
+            ["One-density contributions", "Sum of reference state and one-density contributions"],
         )
         # The value for "Sum of reference state and one-density contributions"
         # might appear on the next line.  The same thing goes for the third
@@ -1109,6 +1098,27 @@ class CFOUR(logfileparser.Logfile):
                 "row2",
                 "Spherical average",
                 "Total one-electron energy",
+            ],
+        )
+
+    def _parse_overlaps_and_dm_analysis(self, inputfile: "FileWrapper") -> None:
+        _ = self.skip_lines(
+            inputfile,
+            [
+                "ground state fraction",
+                "singles fraction",
+                "doubles fraction",
+                "measure",
+                "d",
+                "Analyzing symmetry of density matrix",
+                "d",
+                "Block Largest Asymmetry Norm of antihermitian",
+                "contribution",
+                "d",
+                "OO",
+                "VV",
+                "VO",
+                "d",
             ],
         )
 
