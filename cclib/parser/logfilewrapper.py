@@ -232,22 +232,18 @@ class FileWrapper(FileWrapperBase):
         """
         Get the next line from this log file.
         """
-        try:
+        while self.file_pointer < len(self.files):
             try:
-                # If this throws StopIteration, move to the next file.
-                # If this throws IndexError, we've exhausted all files and are really done.
                 line = next(self.files[self.file_pointer])
-                self.last_lines.append(line)
-                self.pos += len(line)
-                return line
-
             except StopIteration:
-                # Corresponds to the next file.
                 self.file_pointer += 1
-                return next(self)
+                continue
 
-        except IndexError:
-            raise StopIteration()
+            self.last_lines.append(line)
+            self.pos += len(line)
+            return line
+
+        raise StopIteration
 
     @property
     def last_line(self) -> str:

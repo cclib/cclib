@@ -38,6 +38,13 @@ class FileWrapperTest:
         with pytest.raises(NotImplementedError):
             wrapper.seek(0, 1)
 
+    def test_consecutive_empty_streams(self) -> None:
+        streams = [io.StringIO() for _ in range(sys.getrecursionlimit())]
+        streams.append(io.StringIO("last line\n"))
+        with cclib.parser.logfileparser.FileWrapper(streams) as wrapper:
+            assert list(wrapper) == ["last line\n"]
+            assert wrapper.pos == wrapper.size
+
     def test_file_seek(self) -> None:
         """Can we seek anywhere in a file object?"""
         fpath = os.path.join(__datadir__, "data/ADF/basicADF2007.01/dvb_gopt.adfout")
