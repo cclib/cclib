@@ -52,6 +52,10 @@ class ORCA(logfileparser.Logfile):
         # Flag for whether this calc is DFT.
         self.is_DFT = False
 
+        # The DFT integration grid, kept until the end of parsing because ORCA prints
+        # the grid block before the "Density Functional" line (and also for HF).
+        self.dft_grid = None
+
         # Used to estimate CPU time from wall time.
         self.metadata["num_cpu"] = 1
 
@@ -114,6 +118,10 @@ class ORCA(logfileparser.Logfile):
 
     def after_parsing(self) -> None:
         super().after_parsing()
+        # ORCA prints the DFT GRID GENERATION block for HF calculations too, so the
+        # grid is only metadata for a DFT calculation.
+        if self.is_DFT and self.dft_grid is not None:
+            self.metadata["dft_grid"] = self.dft_grid
         # ORCA doesn't add the dispersion energy to the "Total energy" (which
         # we parse), only to the "FINAL SINGLE POINT ENERGY" (which we don't
         # parse).
@@ -172,6 +180,14 @@ class ORCA(logfileparser.Logfile):
         # Your calculation utilizes the basis: cc-pVDZ
         if "Your calculation utilizes the basis:" == line[:36]:
             self.metadata["basis_set"] = line[37:].strip()
+
+        # Auxiliary basis sets, one line each (e.g. def2/J for RI-J, def2-SVP/C for RI-MP2).
+        # Your calculation utilizes the auxiliary basis: def2/J
+        if line[:46] == "Your calculation utilizes the auxiliary basis:":
+            aux_basis = line[46:].strip()
+            self.metadata.setdefault("aux_basis", [])
+            if aux_basis not in self.metadata["aux_basis"]:
+                self.metadata["aux_basis"].append(aux_basis)
 
         # ================================================================================
         #                                         WARNINGS
@@ -442,6 +458,48 @@ class ORCA(logfileparser.Logfile):
             self.is_DFT = True
             # In theory we could also parse the functional from this section,
             # but sadly ORCA doesn't print simple functional names.
+
+        # The resolution-of-the-identity approximations of the SCF, in the SCF settings:
+        #
+        #  RI-approximation to the Coulomb term is turned on
+        #    Number of AuxJ basis functions       .... 600
+        #    RIJ-COSX (HFX calculated with COS-X)).... on
+        #
+        # ORCA 7.0 appends "(legacy implementation)" to the COSX line. Without COSX (NoCOSX,
+        # RIJONX, or a pure functional) only the first line is printed, and none with NoRI.
+        if line.strip() == "RI-approximation to the Coulomb term is turned on":
+            self.metadata.setdefault("ri", {})["J"] = "RI"
+        if line.strip().startswith("RIJ-COSX (HFX calculated with COS-X))") and line.split("....")[
+            -1
+        ].strip().startswith("on"):
+            self.metadata.setdefault("ri", {})["K"] = "COSX"
+
+        # -------------------
+        # DFT GRID GENERATION
+        # -------------------
+        #
+        # General Integration Accuracy     IntAcc      ... 4.388
+        # Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+        # Angular Grid (max. ang.)         AngularGrid ... 4 (Lebedev-302)
+        # ...
+        #
+        # The COSX grids that follow have their own header (COSX GRID GENERATION) in the same
+        # format and are not read. The block is printed again in each geometry step; the first
+        # one is kept.
+        if line.strip() == "DFT GRID GENERATION" and self.dft_grid is None:
+            self.skip_lines(inputfile, ["d", "b"])
+            line = next(inputfile)
+            radial = angular = None
+            while line.strip():
+                if line.startswith("Radial Grid Type"):
+                    radial = line.split("...")[-1].strip()
+                if line.startswith("Angular Grid"):
+                    # 4 (Lebedev-302)
+                    angular = line.split("...")[-1].strip()
+                    if "(" in angular:
+                        angular = angular[angular.index("(") + 1 : angular.rindex(")")]
+                line = next(inputfile)
+            self.dft_grid = ", ".join(part for part in (angular, radial) if part)
 
         # --------------------
         # CPCM SOLVATION MODEL

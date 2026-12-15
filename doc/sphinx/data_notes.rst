@@ -344,11 +344,13 @@ metadata
 
 A dictionary containing metadata_ (data about data) for the calculation. Currently, it can contain the following possible attributes, not all of which are implemented for each parser.
 
+* ``aux_basis``: A list of strings with the auxiliary (fitting) basis sets used, as printed by the program (e.g. ``def2/J``, ``W06``). It is absent if none is used.
 * ``basis_set``: A string with the name of the basis set, if it is printed anywhere as a standard name.
 * ``comments``: A list of strings of the user-provided input file comment sections. There is one string per discovered job in the output.
 * ``coord_type``: For the ``coords`` field, a string for the representation of stored coordinates. Currently, it is one of ``xyz``, ``int``/``internal``, or ``gzmat``.
 * ``coords``: A list of lists with shape ``[natoms, 4]`` which contains the input coordinates (those found in the input file). The first column is the atomic symbol as a string, and the next three columns are floats. This is useful as many programs reorient coordinates for symmetry reasons.
 * ``cpu_time``: A list of datetime.timedeltas containing the CPU time of each calculation in the output.
+* ``dft_grid``: The integration grid of the DFT calculation, as the program reports it. Either a tuple ``(radial, angular)`` with the number of radial shells and angular points, a string with the grid name or keyword (Gaussian: ``sg1``, ``coarse``, ``fine``, ``ultrafine``, ``superfine``), or a string with the grids as printed (ORCA: e.g. ``Lebedev-302, OptM3 with GC (2021)``). It is absent if the grid is not printed (Gaussian 09 without an ``Int`` keyword) or the calculation is not DFT.
 * ``functional``: A string with the name of the density functional used.
 * ``info``: A list of strings, each of which is an information or log message produced during a calculation.
 * ``input_file_contents``: A string containing the entire input file, if it is echoed back during the calculation.
@@ -357,6 +359,7 @@ A dictionary containing metadata_ (data about data) for the calculation. Current
 * ``methods``: A list of strings containing each method used in order. Currently, the list may contain ``HF``, ``DFT``, ``LMP2``/``DF-MP2``/``MP2``, ``MP3``, ``MP4``, ``CCSD``, and/or ``CCSD(T)``/``CCSD-T``.
 * ``package``: A string with the name of the quantum chemistry program used.
 * ``package_version``: A string representation of the package version. It is formatted to allow comparison using relational operators.
+* ``ri``: A dictionary with the resolution-of-the-identity (density fitting) approximations used, by term: ``J`` (Coulomb), ``K`` (exchange) and ``C`` (correlation); for example ``{"J": "RI", "K": "COSX"}`` for ORCA's RIJCOSX, ``{"J": "RI"}`` for RIJONX or Gaussian density fitting. A term is absent when no approximation is reported for it, and the key is absent without any.
 * ``symmetry_detected``: A string representing the full or largest point group detected by the program.
 * ``symmetry_used``: A string representing the point group used by the program for the calculation. This may be different from ``symmetry_detected`` if the full point group is non-abelian and the program can only take advantage of abelian groups. For example, when performing a calculation on benzene with symmetry turned on, ``symmetry_detected`` may be ``d6h``, but ``symmetry_used`` is most likely ``d2h``, since D2h is the largest abelian subgroup of D6h.
 * ``success``: A boolean for whether or not the calculation completed properly.

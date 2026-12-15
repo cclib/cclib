@@ -359,6 +359,18 @@ SP        Turbomole   TurbomoleSPTest       basicTurbomole5.9           dvb_sp_s
 SP        Turbomole   TurbomoleHFSPTest     basicTurbomole7.5           dvb_sp/basis      dvb_sp/control      dvb_sp/mos      dvb_sp/dscf.out      dvb_sp/coord
 SP        XTB         XTBSPTest             basicXTB6.6.1/dvb_sp        dvb_sp.out
 SP        DALTON      GenericDispersionTest basicDALTON-2018            dvb_dispersion_bp86_d3zero.out
+SP        Gaussian    DFTGridRIMetadataTest      basicGaussian09       dvb_sp.out
+SP        Gaussian    DFTGridRIMetadataTest      basicGaussian09       C_bigbasis.out
+SP        Gaussian    GaussianUltraFineGridTest  basicGaussian16       dvb_sp.out
+SP        Gaussian    GaussianSG1GridTest        basicGaussian09       water_pbe0_grid_sg1.out
+SP        Gaussian    GaussianExplicitGridTest   basicGaussian09       water_pbe0_grid_99590.out
+SP        Gaussian    GaussianDensityFittingTest basicGaussian09       water_pbe_density_fitting.out
+SP        ORCA        ORCARIJCOSXTest            basicORCA5.0          dvb_sp.out
+SP        ORCA        ORCARIJCOSXTest            basicORCA6.0          dvb_sp_dft.out
+SP        ORCA        DFTGridRIMetadataTest      basicORCA6.0          dvb_sp_hf.out
+SP        ORCA        ORCADefGrid3Test           basicORCA6.1          water_pbe0_defgrid3.out
+SP        ORCA        ORCARIJONXTest             basicORCA6.1          water_pbe0_rijonx.out
+SP        ORCA        ORCANoRITest               basicORCA6.1          water_pbe0_nori.out
 SP        GAMESS      FireflyDispersionTest basicFirefly8.1             dvb_dispersion_bp86_d3zero.out
 SP        GAMESS      GenericDispersionTest basicGAMESS-US2018          dvb_dispersion_bp86_d3zero.out
 SP        Gaussian    GenericDispersionTest basicGaussian09             dvb_dispersion_bp86_d3zero.out
