@@ -901,6 +901,12 @@ class GaussianExplicitGridTest(DFTGridRIMetadataTest):
     dft_grid = (99, 590)
 
 
+class GaussianNegativeGridTest(DFTGridRIMetadataTest):
+    """Gaussian 09, Int=(Grid=-96032): spherical product grid, kept as printed."""
+
+    dft_grid = "-96032"
+
+
 class GaussianDensityFittingTest(DFTGridRIMetadataTest):
     """Gaussian 09, PBEPBE/def2SVP/W06: density fitting of the Coulomb term."""
 
@@ -926,6 +932,21 @@ class ORCARIJONXTest(ORCARIJCOSXTest):
     """ORCA, hybrid functional with RIJONX: RI for the Coulomb term only."""
 
     ri = {"J": "RI"}
+
+
+class ORCARIJKTest(DFTGridRIMetadataTest):
+    """ORCA, hybrid functional with RIJK: RI for both the Coulomb and exchange terms."""
+
+    dft_grid = "Lebedev-302, OptM3 with GC (2021)"
+    aux_basis = ["def2/JK"]
+    ri = {"J": "RI", "K": "RI"}
+
+
+class ORCARIMP2Test(DFTGridRIMetadataTest):
+    """ORCA, RI-MP2 on a Hartree-Fock reference without RI."""
+
+    aux_basis = ["def2-SVP/C"]
+    ri = {"C": "RI"}
 
 
 class ORCANoRITest(DFTGridRIMetadataTest):

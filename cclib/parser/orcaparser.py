@@ -473,6 +473,16 @@ class ORCA(logfileparser.Logfile):
             -1
         ].strip().startswith("on"):
             self.metadata.setdefault("ri", {})["K"] = "COSX"
+        # With RIJK, instead of the COSX line:
+        #    RI-JK (J+K treated both via RI)      .... on
+        if line.strip().startswith("RI-JK (J+K treated both via RI)") and line.split("....")[
+            -1
+        ].strip().startswith("on"):
+            self.metadata.setdefault("ri", {})["K"] = "RI"
+
+        # Header of the MP2 module with RI, also for double hybrids (without RI: "MP2 ENERGY").
+        if line.strip() == "RI-MP2 ENERGY":
+            self.metadata.setdefault("ri", {})["C"] = "RI"
 
         # -------------------
         # DFT GRID GENERATION

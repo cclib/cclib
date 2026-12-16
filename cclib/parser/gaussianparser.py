@@ -497,13 +497,13 @@ class Gaussian(logfileparser.Logfile):
         #  IXCGrd= 4 IRadAn=           5 IRanWt=          -1 IRanGd=           0 AccXCQ= 0.00D+00.
         # IRadAn is the grid of the Int keyword: 1 SG1Grid, 2 CoarseGrid, 4 FineGrid,
         # 5 UltraFine, 7 SuperFineGrid, or mmmnnn for Int=(Grid=mmmnnn) (radial shells, angular
-        # points). 0 means the default grid of the version, which is not printed; Gaussian 16
-        # prints 5 without any keyword. The IRadAn on the ExpMin line is the grid of the Harris
-        # guess, not of the SCF.
+        # points). A negative -mmmnnn (spherical product grid) is kept as printed. 0 means the
+        # default grid of the version, which is not printed; Gaussian 16 prints 5 without any
+        # keyword. The IRadAn on the ExpMin line is the grid of the Harris guess, not of the SCF.
         if line[1:8] == "IXCGrd=":
             code = int(line.split()[3])
             named = {1: "sg1", 2: "coarse", 4: "fine", 5: "ultrafine", 7: "superfine"}
-            if code > 0:
+            if code != 0:
                 if code in named:
                     self.metadata["dft_grid"] = named[code]
                 elif code >= 1000:
