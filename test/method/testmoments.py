@@ -98,6 +98,13 @@ class TestIdealizedInputs:
         assert_almost_equal(x[0], [0.5, 0, 0])
 
     @mock.patch("cclib.parser.ccData", spec=True)
+    def test_user_provided_masses_array(self, mock):
+        mock.configure_mock(**self.linear_dipole_attrs)
+
+        x = Moments(mock).calculate(masses=np.array([1, 3]), origin="mass")
+        assert_almost_equal(x[0], [0.5, 0, 0])
+
+    @mock.patch("cclib.parser.ccData", spec=True)
     def test_not_providing_masses(self, mock):
         mock.configure_mock(**self.linear_dipole_attrs)
         # Replace with the refex version when Python2 is dropped.
