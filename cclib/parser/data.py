@@ -83,6 +83,7 @@ class ccData:
         scfenergies -- molecular electronic energies after SCF (Hartree-Fock, DFT) (array[1], eV)
         scftargets -- targets for convergence of the SCF (array[2])
         scfvalues -- current values for convergence of the SCF (list of arrays[2])
+        spinexpect -- expectation value of S^2 after SCF, without spin projection (array[1])
         temperature -- temperature used for Thermochemistry (float, kelvin)
         time -- time in molecular dynamics and other trajectories (array[1], fs)
         transprop -- all absorption and emission spectra (dictionary {name:(etenergies, etoscs)})
@@ -171,6 +172,7 @@ class ccData:
         "scfenergies": Attribute(numpy.ndarray, "scf energies", "optimization:scf"),
         "scftargets": Attribute(numpy.ndarray, "targets", "optimization:scf"),
         "scfvalues": Attribute(list, "values", "optimization:scf"),
+        "spinexpect": Attribute(numpy.ndarray, "spin expectation values", "optimization:scf"),
         "temperature": Attribute(float, "temperature", "properties"),
         "time": Attribute(numpy.ndarray, "time", "N/A"),
         "transprop": Attribute(dict, "electronic transitions", "transitions"),
