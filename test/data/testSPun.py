@@ -199,6 +199,8 @@ class GamessUK80SPunTest(GenericSPunTest):
 class GaussianSPunTest(GenericSPunTest):
     """Customized unrestricted single point unittest"""
 
+    spinexpect = 0.7778
+
     def testatomspins(self, data: "ccData") -> None:
         """Are atomic spins from Mulliken population analysis consistent with
         natom and sum to one (doublet)?
@@ -206,6 +208,11 @@ class GaussianSPunTest(GenericSPunTest):
         spins = data.atomspins["mulliken"]
         assert len(spins) == data.natom
         assert abs(sum(spins) - 1.0) < 0.001
+
+    def testspinexpect(self, data: "ccData") -> None:
+        """Is <S^2> the value before annihilation?"""
+        assert data.spinexpect.shape == data.scfenergies.shape
+        numpy.testing.assert_allclose(data.spinexpect, [self.spinexpect], atol=1.0e-4)
 
 
 class JaguarSPunTest(GenericSPunTest):
@@ -223,3 +230,20 @@ class JaguarSPunTest(GenericSPunTest):
         shape1 = (len(data.mosyms), len(data.mosyms[1]))
         assert shape0 == (2, data.homos[0] + 11)
         assert shape1 == (2, data.homos[1] + 11)
+
+
+class ORCASPunTest(GenericSPunTest):
+    """Customized unrestricted single point unittest"""
+
+    spinexpect = 0.7781
+
+    def testspinexpect(self, data: "ccData") -> None:
+        """Is <S^2> read for the SCF?"""
+        assert data.spinexpect.shape == data.scfenergies.shape
+        numpy.testing.assert_allclose(data.spinexpect, [self.spinexpect], atol=1.0e-4)
+
+
+class ORCAHFSPunTest(ORCASPunTest):
+    """Customized unrestricted Hartree-Fock single point unittest"""
+
+    spinexpect = 1.3597

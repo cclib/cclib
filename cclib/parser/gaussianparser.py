@@ -1192,6 +1192,13 @@ class Gaussian(logfileparser.Logfile):
                 self.metadata["functional"] = t1[t1.index("(") + 2 : t1.rindex(")")]
 
             self.append_attribute("scfenergies", utils.float(line.split()[4]))
+
+        # <S^2> of the SCF determinant, printed once per SCF for open shells. The value before
+        # annihilation is the one that other programs print.
+        #  S**2 before annihilation     0.7778,   after     0.7504
+        if line[1:25] == "S**2 before annihilation":
+            self.append_attribute("spinexpect", utils.float(line.split()[3].rstrip(",")))
+
         # gmagoon 5/27/09: added scfenergies reading for PM3 case
         # Example line: " Energy=   -0.077520562724 NIter=  14."
         # See regression Gaussian03/QVGXLLKOCUKJST-UHFFFAOYAJmult3Fixed.out
