@@ -37,7 +37,7 @@ class OPA(Population):
             # Build list of groups of orbitals in each atom for atomresults.
             if hasattr(self.data, "aonames"):
                 names = self.data.aonames
-            elif hasattr(self.data, "foonames"):
+            elif hasattr(self.data, "fonames"):
                 names = self.data.fonames
 
             atoms = []
