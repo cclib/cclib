@@ -130,7 +130,7 @@ class Moments(Method):
         elif origin == "nuccharge":
             origin_pos = numpy.average(coords, weights=self.data.atomnos, axis=0)
         elif origin == "mass":
-            if masses:
+            if masses is not None:
                 atommasses = numpy.asarray(masses)
             else:
                 try:
