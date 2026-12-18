@@ -22,6 +22,7 @@ class FloatTest:
         """Does numeric formatting get converted correctly?"""
         assert utils.float("1.2345E+02") == 123.45
         assert utils.float("1.2345D+02") == 123.45
+        assert utils.float("-1.25d-02") == -0.0125
 
     def test_float_stars(self) -> None:
         """Does the function return nan for stars?"""

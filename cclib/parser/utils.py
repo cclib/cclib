@@ -273,4 +273,4 @@ def float(number: str) -> float:
     if list(set(number)) == ["*"]:
         return numpy.nan
 
-    return _BUILTIN_FLOAT(number.replace("D", "E"))
+    return _BUILTIN_FLOAT(number.replace("D", "E").replace("d", "e"))
