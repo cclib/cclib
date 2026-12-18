@@ -9,6 +9,7 @@ import sys
 
 from cclib.method import Orbitals
 from cclib.parser import Gaussian, Psi4
+from cclib.parser.data import ccData
 
 
 sys.path.insert(1, "..")
@@ -46,8 +47,18 @@ class RestrictedOpenShellCalculationTest:
         assert not Orbitals(self.data).closed_shell()
 
 
-# TODO: add a case (regression) with an unrestricted calculation for a closed shell system.
-# For example, in regressions: Gaussian/Gaussian03/Mo4OSibdt2
+def test_unrestricted_equal_energies() -> None:
+    """Equal spin orbital energies alone do not imply equal occupations."""
+    data = ccData(
+        {
+            "mocoeffs": [[[1.0, 0.0], [0.0, 1.0]]] * 2,
+            "moenergies": [[-1.0, 0.5]] * 2,
+            "homos": [1, 0],
+        }
+    )
+    assert not Orbitals(data).closed_shell()
+    data.homos[0] = 0
+    assert Orbitals(data).closed_shell()
 
 
 tests = [RestrictedCalculationTest, UnrestrictedCalculationTest]

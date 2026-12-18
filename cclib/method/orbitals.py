@@ -39,14 +39,12 @@ class Orbitals(Method):
     def closed_shell(self, precision: float = 10e-6) -> bool:
         """Return Boolean indicating if system is closed shell."""
 
-        # If there are beta orbitals, we can assume the system is closed
-        # shell if the orbital energies are identical within numerical accuracy.
-        if len(self.data.mocoeffs) == 2:
-            return numpy.allclose(*self.data.moenergies, atol=precision)
-
-        # Restricted open shell will have one set of MOs but two HOMO indices,
-        # and the indices should be different (otherwise it's still closed shell).
+        # Unequal alpha and beta occupations imply an open shell for both
+        # restricted and unrestricted calculations, even if energies coincide.
         if len(self.data.homos) == 2 and self.data.homos[0] != self.data.homos[1]:
             return False
+
+        if len(self.data.mocoeffs) == 2:
+            return numpy.allclose(*self.data.moenergies, atol=precision)
 
         return True
