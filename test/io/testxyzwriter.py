@@ -10,6 +10,8 @@ import os
 import cclib
 from cclib.parser import QChem
 
+import pytest
+
 from ..test_data import getdatafile
 
 
@@ -19,6 +21,14 @@ __datadir__ = os.path.join(__filepath__, "..", "..")
 
 
 class XYZWriterTest:
+    @pytest.mark.parametrize("missing", ["natom", "atomcoords", "atomnos"])
+    def test_missing_required_attribute(self, missing: str) -> None:
+        attrs = {"natom": 1, "atomcoords": [[[0.0, 0.0, 0.0]]], "atomnos": [1]}
+        del attrs[missing]
+        data = cclib.parser.data.ccData(attrs)
+        with pytest.raises(cclib.io.filewriter.MissingAttributeError, match=missing):
+            cclib.io.xyzwriter.XYZ(data)
+
     def test_init(self) -> None:
         """Does the class initialize correctly?"""
         fpath = os.path.join(__datadir__, "data/ADF/basicADF2007.01/dvb_gopt.adfout")
