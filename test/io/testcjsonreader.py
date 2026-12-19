@@ -46,6 +46,9 @@ class CJSONReaderTest:
         # total attributes stored by the logfileparser in the ccData object.
         ccdata_dict = data.getattributes()
 
+        # The CJSON writer serializes only the final geometry.
+        assert read_cjson_data["atomcoords"] == data.atomcoords[-1:].tolist()
+
         # Check if each 'key:value' pair read by the CJSON reader is equal to
         # the corresponding 'key:value' pair present in the ccData object.
         for key in read_cjson_data:
@@ -71,5 +74,5 @@ class CJSONReaderTest:
             # values for moments will be always different.  TODO: Create a
             # naming convention for post processed attributes within the CJSON
             # structure.
-            if key != "moments":
+            if key not in ("moments", "atomcoords"):
                 assert ccdata_value == cjson_value

@@ -47,6 +47,14 @@ class CJSON(filereader.Reader):
                 elif levels >= 2:
                     if attribute_path[1] in l1_data_object:
                         l2_data_object = l1_data_object[attribute_path[1]]
+                        if k == "atomcoords" and "3d" in l2_data_object:
+                            # CJSON stores a single geometry as a flat sequence of xyz triples.
+                            coords = iter(l2_data_object["3d"])
+                            geometry = [
+                                [x, y, z] for x, y, z in zip(coords, coords, coords, strict=True)
+                            ]
+                            self.representation[k] = [geometry]
+                            continue
                         if json_key in l2_data_object:
                             self.representation[k] = l2_data_object[json_key]
 
