@@ -10,6 +10,9 @@ import os
 from math import sqrt
 
 import cclib
+from cclib.parser.data import ccData
+
+import numpy as np
 
 
 __filedir__ = os.path.dirname(__file__)
@@ -71,3 +74,62 @@ class CJSONWriterTest:
 
         json_data = json.loads(cjson)
         assert "total dipole moment" not in json_data["properties"]
+
+    def test_missing_scfenergies(self) -> None:
+        """Does the CJSON writer handle missing scfenergies without raising?"""
+        data = ccData(
+            {
+                "natom": 2,
+                "atomnos": np.array([1, 1]),
+                "atomcoords": np.array([[[0.0, 0.0, 0.0], [0.0, 0.0, 0.74]]]),
+                "moenergies": [np.array([-15.0, 5.0])],
+                "homos": np.array([0]),
+            }
+        )
+
+        cjson_dict = cclib.io.cjsonwriter.CJSON(data).as_dict()
+        energy = cjson_dict["properties"]["energy"]
+        assert energy["alpha"]["homo"] == -15.0
+        assert energy["alpha"]["gap"] == 20.0
+        assert energy["beta"]["homo"] == -15.0
+        assert energy["beta"]["gap"] == 20.0
+        assert "total" not in energy
+
+    def test_no_virtual_orbitals(self) -> None:
+        """Does the CJSON writer handle missing virtual orbitals without raising?"""
+        data = ccData(
+            {
+                "natom": 1,
+                "atomnos": np.array([2]),
+                "atomcoords": np.array([[[0.0, 0.0, 0.0]]]),
+                "moenergies": [np.array([-24.0])],
+                "homos": np.array([0]),
+                "scfenergies": np.array([-77.0]),
+            }
+        )
+
+        cjson_dict = cclib.io.cjsonwriter.CJSON(data).as_dict()
+        energy = cjson_dict["properties"]["energy"]
+        assert energy["alpha"]["homo"] == -24.0
+        assert "gap" not in energy["alpha"]
+        assert energy["beta"]["homo"] == -24.0
+        assert "gap" not in energy["beta"]
+        assert energy["total"] == -77.0
+
+    def test_empty_scfenergies(self) -> None:
+        """Does the CJSON writer handle empty scfenergies without raising?"""
+        data = ccData(
+            {
+                "natom": 2,
+                "atomnos": np.array([1, 1]),
+                "atomcoords": np.array([[[0.0, 0.0, 0.0], [0.0, 0.0, 0.74]]]),
+                "moenergies": [np.array([-15.0, 5.0])],
+                "homos": np.array([0]),
+                "scfenergies": np.array([]),
+            }
+        )
+
+        cjson_dict = cclib.io.cjsonwriter.CJSON(data).as_dict()
+        energy = cjson_dict["properties"]["energy"]
+        assert energy["alpha"]["gap"] == 20.0
+        assert "total" not in energy
