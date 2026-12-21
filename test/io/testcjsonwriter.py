@@ -20,6 +20,36 @@ __datadir__ = os.path.join(__filepath__, "..", "..")
 class CJSONWriterTest:
     """Unit tests for the CJSON writer."""
 
+    def test_missing_scf_energy(self) -> None:
+        """Orbital energies alone are enough to calculate the gap."""
+        data = cclib.parser.ccData(
+            {
+                "atomnos": [1],
+                "atomcoords": [[[0.0, 0.0, 0.0]]],
+                "moenergies": [[-2.0, 1.0]],
+                "homos": [0],
+            }
+        )
+        energy = cclib.io.cjsonwriter.CJSON(data).as_dict()["properties"]["energy"]
+        assert energy["alpha"] == {"homo": -2.0, "gap": 3.0}
+        assert "total" not in energy
+
+    def test_missing_virtual_orbital(self) -> None:
+        """A missing alpha LUMO should not hide the beta gap."""
+        data = cclib.parser.ccData(
+            {
+                "atomnos": [1],
+                "atomcoords": [[[0.0, 0.0, 0.0]]],
+                "moenergies": [[-1.0], [-2.0, 2.0]],
+                "homos": [0, 0],
+                "scfenergies": [-5.0],
+            }
+        )
+        energy = cclib.io.cjsonwriter.CJSON(data).as_dict()["properties"]["energy"]
+        assert energy["alpha"] == {"homo": -1.0}
+        assert energy["beta"] == {"homo": -2.0, "gap": 4.0}
+        assert energy["total"] == -5.0
+
     def test_init(self) -> None:
         """Does the class initialize correctly?"""
         fpath = os.path.join(__datadir__, "data/ADF/basicADF2007.01/dvb_gopt.adfout")
