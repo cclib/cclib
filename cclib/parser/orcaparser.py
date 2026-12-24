@@ -583,6 +583,16 @@ class ORCA(logfileparser.Logfile):
 
             self._append_scfvalues_scftargets(inputfile, line)
 
+        # ----------------------
+        # UHF SPIN CONTAMINATION
+        # ----------------------
+        #
+        # Expectation value of <S**2>     :     1.359655
+        # Ideal value S*(S+1) for S=0.5   :     0.750000
+        # Deviation                       :     0.609655
+        if line.startswith("Expectation value of <S**2>"):
+            self.append_attribute("spinexpect", utils.float(line.split()[-1]))
+
         """
 -------------------------------------------------------------------------------
                           DFT DISPERSION CORRECTION
