@@ -1,0 +1,12 @@
+%Chk=GRIDNEG
+%NProcShared=4
+%mem=2GB
+#p PBE1PBE/6-31G(d) Int=(Grid=-96032)
+
+H2O GRIDNEG
+
+0 1
+O 0.000 0.000 0.000
+H 0.000 0.757 0.587
+H 0.000 -0.757 0.587
+

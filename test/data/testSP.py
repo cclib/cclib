@@ -859,6 +859,102 @@ class FireflyDispersionTest(GenericDispersionTest):
     dispersionenergy = -0.015801551434377520
 
 
+class DFTGridRIMetadataTest:
+    """Check the DFT integration grid, auxiliary basis sets and RI approximations in the metadata.
+
+    None means the key must be absent: the program does not print a grid (Gaussian 09 without
+    an Int keyword, HF), no auxiliary basis or no RI approximation.
+    """
+
+    dft_grid = None
+    aux_basis = None
+    ri = None
+
+    def test_dft_grid(self, data: "ccData") -> None:
+        """Is the DFT integration grid parsed correctly?"""
+        assert data.metadata.get("dft_grid") == self.dft_grid
+
+    def test_aux_basis(self, data: "ccData") -> None:
+        """Are the auxiliary basis sets parsed correctly?"""
+        assert data.metadata.get("aux_basis") == self.aux_basis
+
+    def test_ri(self, data: "ccData") -> None:
+        """Are the RI approximations parsed correctly?"""
+        assert data.metadata.get("ri") == self.ri
+
+
+class GaussianUltraFineGridTest(DFTGridRIMetadataTest):
+    """Gaussian 16 prints its default grid, UltraFine, without any Int keyword."""
+
+    dft_grid = "ultrafine"
+
+
+class GaussianSG1GridTest(DFTGridRIMetadataTest):
+    """Gaussian 09, Int=SG1Grid."""
+
+    dft_grid = "sg1"
+
+
+class GaussianExplicitGridTest(DFTGridRIMetadataTest):
+    """Gaussian 09, Int=(Grid=99590): 99 radial shells, 590 angular points."""
+
+    dft_grid = (99, 590)
+
+
+class GaussianNegativeGridTest(DFTGridRIMetadataTest):
+    """Gaussian 09, Int=(Grid=-96032): spherical product grid, kept as printed."""
+
+    dft_grid = "-96032"
+
+
+class GaussianDensityFittingTest(DFTGridRIMetadataTest):
+    """Gaussian 09, PBEPBE/def2SVP/W06: density fitting of the Coulomb term."""
+
+    aux_basis = ["W06"]
+    ri = {"J": "RI"}
+
+
+class ORCARIJCOSXTest(DFTGridRIMetadataTest):
+    """ORCA, hybrid functional with the default grid and RIJCOSX."""
+
+    dft_grid = "Lebedev-302, OptM3 with GC (2021)"
+    aux_basis = ["def2/J"]
+    ri = {"J": "RI", "K": "COSX"}
+
+
+class ORCADefGrid3Test(ORCARIJCOSXTest):
+    """ORCA, hybrid functional with DefGrid3."""
+
+    dft_grid = "Lebedev-590, OptM3 with GC (2021)"
+
+
+class ORCARIJONXTest(ORCARIJCOSXTest):
+    """ORCA, hybrid functional with RIJONX: RI for the Coulomb term only."""
+
+    ri = {"J": "RI"}
+
+
+class ORCARIJKTest(DFTGridRIMetadataTest):
+    """ORCA, hybrid functional with RIJK: RI for both the Coulomb and exchange terms."""
+
+    dft_grid = "Lebedev-302, OptM3 with GC (2021)"
+    aux_basis = ["def2/JK"]
+    ri = {"J": "RI", "K": "RI"}
+
+
+class ORCARIMP2Test(DFTGridRIMetadataTest):
+    """ORCA, RI-MP2 on a Hartree-Fock reference without RI."""
+
+    aux_basis = ["def2-SVP/C"]
+    ri = {"C": "RI"}
+
+
+class ORCANoRITest(DFTGridRIMetadataTest):
+    """ORCA, hybrid functional with NoRI."""
+
+    dft_grid = "Lebedev-302, OptM3 with GC (2021)"
+
+
 class SolventMetadataTest:
     """Check we can parse implicit solvent data."""
 

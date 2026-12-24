@@ -1,0 +1,12 @@
+%Chk=DENFIT
+%NProcShared=4
+%mem=2GB
+#p PBEPBE/def2SVP/W06
+
+H2O DENFIT
+
+0 1
+O 0.000 0.000 0.000
+H 0.000 0.757 0.587
+H 0.000 -0.757 0.587
+

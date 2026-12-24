@@ -481,6 +481,36 @@ class Gaussian(logfileparser.Logfile):
         if line[1:15] == "Standard basis":
             self.metadata["basis_set"] = line.split()[2]
 
+        # Density fitting basis set and density fitting of the Coulomb term, printed only
+        # when a fitting basis is given in the route (e.g. PBEPBE/def2SVP/W06):
+        #  Standard density basis: W06 (5D, 7F)
+        #  Density fitting will be used, IDenFit= 2 NucTyp=  0.
+        if line[1:23] == "Standard density basis":
+            aux_basis = line.split()[3]
+            self.metadata.setdefault("aux_basis", [])
+            if aux_basis not in self.metadata["aux_basis"]:
+                self.metadata["aux_basis"].append(aux_basis)
+        if line[1:29] == "Density fitting will be used":
+            self.metadata.setdefault("ri", {})["J"] = "RI"
+
+        # The DFT integration grid of the SCF, printed only for DFT:
+        #  IXCGrd= 4 IRadAn=           5 IRanWt=          -1 IRanGd=           0 AccXCQ= 0.00D+00.
+        # IRadAn is the grid of the Int keyword: 1 SG1Grid, 2 CoarseGrid, 4 FineGrid,
+        # 5 UltraFine, 7 SuperFineGrid, or mmmnnn for Int=(Grid=mmmnnn) (radial shells, angular
+        # points). A negative -mmmnnn (spherical product grid) is kept as printed. 0 means the
+        # default grid of the version, which is not printed; Gaussian 16 prints 5 without any
+        # keyword. The IRadAn on the ExpMin line is the grid of the Harris guess, not of the SCF.
+        if line[1:8] == "IXCGrd=":
+            code = int(line.split()[3])
+            named = {1: "sg1", 2: "coarse", 4: "fine", 5: "ultrafine", 7: "superfine"}
+            if code != 0:
+                if code in named:
+                    self.metadata["dft_grid"] = named[code]
+                elif code >= 1000:
+                    self.metadata["dft_grid"] = (code // 1000, code % 1000)
+                else:
+                    self.metadata["dft_grid"] = str(code)
+
         # NMR.
         # A few different ways this section can appear.
         # From the manual:
