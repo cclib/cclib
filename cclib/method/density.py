@@ -59,7 +59,15 @@ class Density(Method):
 
         step = 0
         for spin in range(len(self.data.mocoeffs)):
-            for i in range(self.data.homos[spin] + 1):
+            nocc = self.data.homos[spin] + 1
+            if not self.progress and 0 < nocc <= len(self.data.mocoeffs[spin]):
+                # Contract over occupied orbitals without a temporary square
+                # matrix for each orbital. Keep per-orbital progress below.
+                occupied = numpy.asarray(self.data.mocoeffs[spin][:nocc], dtype=float)
+                self.density[spin] = occupied.T @ occupied
+                continue
+
+            for i in range(nocc):
                 if self.progress and random.random() < fupdate:
                     self.progress.update(step, "Density Matrix")
 
