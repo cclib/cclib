@@ -61,9 +61,10 @@ class Method:
         self.logger = logging.getLogger(f"{self.logname} {self.data}")
         self.logger.setLevel(self.loglevel)
         self.logformat = "[%(name)s %(levelname)s] %(message)s"
-        handler = logging.StreamHandler(sys.stdout)
-        handler.setFormatter(logging.Formatter(self.logformat))
-        self.logger.addHandler(handler)
+        if not self.logger.handlers:
+            handler = logging.StreamHandler(sys.stdout)
+            handler.setFormatter(logging.Formatter(self.logformat))
+            self.logger.addHandler(handler)
 
     def _check_required_attributes(self) -> None:
         """Check if required attributes are present in data."""
