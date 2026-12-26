@@ -268,7 +268,13 @@ class NWChem(logfileparser.Logfile):
 
                 line = next(inputfile)
                 while line.strip():
-                    atomname, desc, shells, funcs, types = line.split()
+                    # The description can contain spaces, for example "user specified".
+                    fields = line.split()
+                    if len(fields) < 5:
+                        raise ValueError(f"unexpected basis summary row: {line!r}")
+                    atomname = fields[0]
+                    desc = " ".join(fields[1:-3])
+                    shells, funcs, types = fields[-3:]
                     atomelement = self.name2element(atomname)
                     self.metadata["basis_set"] = desc
 
