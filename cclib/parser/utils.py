@@ -129,6 +129,14 @@ def _get_rmat_from_vecs(a, b):
     v = numpy.cross(a_, b_)
     s = numpy.linalg.norm(v, 2)
     c = numpy.dot(a_, b_)
+    if s == 0:
+        if c > 0:
+            return numpy.identity(3)
+        # Rotate by pi around a perpendicular axis.
+        basis = numpy.eye(3)[numpy.argmin(numpy.abs(a_))]
+        axis = numpy.cross(a_, basis)
+        axis /= numpy.linalg.norm(axis)
+        return 2 * numpy.outer(axis, axis) - numpy.eye(3)
     # skew-symmetric cross product of v
     vx = numpy.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
     rmat = numpy.identity(3) + vx + numpy.matmul(vx, vx) * ((1 - c) / s**2)
