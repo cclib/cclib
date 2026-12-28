@@ -71,3 +71,32 @@ class CJSONWriterTest:
 
         json_data = json.loads(cjson)
         assert "total dipole moment" not in json_data["properties"]
+
+    def test_cjson_indices(self) -> None:
+        """Does the CJSON writer honor the indices argument?"""
+        import numpy
+        import pytest
+
+        data = cclib.parser.data.ccData(
+            {
+                "natom": 1,
+                "atomnos": numpy.array([1]),
+                "atomcoords": numpy.array(
+                    [
+                        [[0.0, 0.0, 0.0]],
+                        [[1.0, 0.0, 0.0]],
+                        [[2.0, 0.0, 0.0]],
+                    ]
+                ),
+            }
+        )
+        cjson_default = json.loads(cclib.io.cjsonwriter.CJSON(data).generate_repr())
+        assert cjson_default["atoms"]["coords"]["3d"] == [2.0, 0.0, 0.0]
+
+        cjson_selected = json.loads(
+            cclib.io.cjsonwriter.CJSON(data, indices=[1]).generate_repr()
+        )
+        assert cjson_selected["atoms"]["coords"]["3d"] == [1.0, 0.0, 0.0]
+
+        with pytest.raises(ValueError, match="single geometry index"):
+            cclib.io.cjsonwriter.CJSON(data, indices=[0, 1]).generate_repr()

@@ -43,13 +43,17 @@ class CML(filewriter.Writer):
             d["id"] = self.jobfilename
         _set_attrs(molecule, d)
 
+        if len(self.indices) > 1:
+            raise ValueError("CML writer only supports exporting a single geometry index.")
+        index = next(iter(self.indices)) if self.indices else -1
+
         # Form the listing of all the atoms present.
         atomArray = ET.SubElement(molecule, "atomArray")
         if hasattr(self.ccdata, "atomcoords") and hasattr(self.ccdata, "atomnos"):
             elements = [self.pt.element[Z] for Z in self.ccdata.atomnos]
             for atomid in range(self.ccdata.natom):
                 atom = ET.SubElement(atomArray, "atom")
-                x, y, z = self.ccdata.atomcoords[-1][atomid].tolist()
+                x, y, z = self.ccdata.atomcoords[index][atomid].tolist()
                 d = {
                     "id": f"a{atomid + 1}",
                     "elementType": elements[atomid],

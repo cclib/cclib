@@ -83,9 +83,12 @@ class CJSON(filewriter.Writer):
                             dipole_moment
                         )
                 else:
+                    if len(self.indices) > 1:
+                        raise ValueError("CJSON writer only supports exporting a single geometry index.")
+                    index = next(iter(self.indices)) if self.indices else -1
                     cjson_dict["atoms"]["coords"] = dict()
                     cjson_dict["atoms"]["coords"]["3d"] = (
-                        self.ccdata.atomcoords[-1].flatten().tolist()
+                        self.ccdata.atomcoords[index].flatten().tolist()
                     )
                 continue
 
