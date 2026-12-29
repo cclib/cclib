@@ -688,6 +688,13 @@ The attribute ``scfvalues`` is a list of arrays of dimension ``n x m`` (one elem
 
 **GAMESS-UK**: convergence information is printed only for the first optimisation step by default, but can be forced at all steps by adding ``IPRINT SCF`` to the input file.
 
+spinexpect
+----------
+
+The attribute ``spinexpect`` contains the expectation value of the S^2 operator for the SCF determinant, one for each SCF, in the order of `scfenergies`_. It is the value without spin projection; a pure spin state gives S(S+1).
+
+**Gaussian**: the value before annihilation.
+
 vibdisps
 --------
 

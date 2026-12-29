@@ -429,9 +429,9 @@ SPun      Molpro      GenericSPunTest       basicMolpro2012       dvb_sphf_un.ou
 SPun      NWChem      GenericSPunTest       basicNWChem6.0        dvb_un_sp_ks.out
 SPun      NWChem      GenericSPunTest       basicNWChem6.5        dvb_un_sp_ks.out
 SPun      NWChem      GenericSPunTest       basicNWChem7.0        dvb_un_sp_ks.out
-SPun      ORCA        GenericSPunTest       basicORCA5.0          dvb_sp_un.out
-SPun      ORCA        GenericSPunTest       basicORCA6.0          dvb_sp_un_dft.out
-SPun      ORCA        GenericSPunTest       basicORCA6.0          dvb_sp_un_hf.out
+SPun      ORCA        ORCASPunTest          basicORCA5.0          dvb_sp_un.out
+SPun      ORCA        ORCASPunTest          basicORCA6.0          dvb_sp_un_dft.out
+SPun      ORCA        ORCAHFSPunTest        basicORCA6.0          dvb_sp_un_hf.out
 SPun      Psi4        GenericROSPTest       basicPsi4-1.2.1       dvb_sp_rohf.out
 SPun      Psi4        GenericSPunTest       basicPsi4-1.2.1       dvb_sp_uhf.out
 SPun      Psi4        GenericSPunTest       basicPsi4-1.2.1       dvb_sp_uks.out
