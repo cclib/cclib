@@ -54,3 +54,17 @@ class PyscfTest:
         assert np.allclose(mo_coeff[0][0][0], self.udata.mocoeffs[0][0][0])
         # check a random middle MO coefficient
         assert np.allclose(mo_coeff[0][0][10], self.udata.mocoeffs[0][10][0])
+
+
+class PyscfBasisMetadataTest:
+    """Unit tests for PySCF basis-set metadata extraction (no PySCF install needed)."""
+
+    def test_extract_basis_set(self) -> None:
+        custom_h = [[0, [3.425250914, 0.1543289673], [0.6239137298, 0.5353281423]]]
+        custom_c = [[0, [71.61683735, 0.1543289673]]]
+
+        assert cclib2pyscf._extract_basis_set("sto-3g") == "sto-3g"
+        assert cclib2pyscf._extract_basis_set({"H": "sto-3g", "C": "6-31g"}) == "6-31g, sto-3g"
+        assert cclib2pyscf._extract_basis_set({"H": "sto-3g", "C": custom_c}) == "sto-3g"
+        assert cclib2pyscf._extract_basis_set({"H": custom_h, "C": custom_c}) is None
+        assert cclib2pyscf._extract_basis_set(custom_h) is None

@@ -248,6 +248,21 @@ def makecclib(
     )
 
 
+def _extract_basis_set(basis: Any) -> str | None:
+    """Extract named basis set(s) from a PySCF ``mol.basis`` specification.
+
+    Custom basis sets parsed via ``pyscf.gto.parse`` are represented as nested
+    lists and are skipped rather than raising ``TypeError``.
+    """
+    if isinstance(basis, str):
+        return basis
+    if isinstance(basis, dict):
+        named_bases = sorted({v for v in basis.values() if isinstance(v, str)})
+        if named_bases:
+            return ", ".join(named_bases)
+    return None
+
+
 def cclibfrommethods(
     # TODO: Types
     scf,
@@ -291,9 +306,6 @@ def cclibfrommethods(
 
     # Metadata.
     attributes["metadata"] = {
-        "basis_set": mol.basis
-        if isinstance(mol.basis, str)
-        else ", ".join(set(mol.basis.values())),
         "input_file_contents": mol.tostring(),
         "legacy_package_version": pyscf.__version__,
         "memory_available": mol.max_memory * 1000 * 1000,
@@ -304,6 +316,8 @@ def cclibfrommethods(
         "symmetry_detected": mol.topgroup.lower(),
         "symmetry_used": mol.groupname.lower(),
     }
+    if (basis_set := _extract_basis_set(mol.basis)) is not None:
+        attributes["metadata"]["basis_set"] = basis_set
 
     # Solvent.
     if hasattr(scf, "with_solvent"):
