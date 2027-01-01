@@ -158,3 +158,28 @@ class NormalisesymTest:
         labels = ["a", "a1", "ag"]
         ref = ["A", "A1", "Ag"]
         assert list(map(sym, labels)) == ref
+
+
+class ORCAParserTest:
+    """Unit tests for ORCA-specific parser edge cases."""
+
+    def test_coupled_cluster_singles_norm_case(self) -> None:
+        from cclib.parser.orcaparser import ORCA
+        from cclib.parser.utils import convertor
+
+        import pytest
+
+        snippet = (
+            "COUPLED CLUSTER ENERGY\n"
+            "----------------------\n"
+            "\n"
+            "E(0)                                       ...   -115.589921805\n"
+            "E(CORR)                                    ...     -0.446815659\n"
+            "E(TOT)                                     ...   -116.036737464\n"
+            "Singles norm <S|S>**1/2                    ...      0.074499160 ( 0.028751503, 0.045747658)\n"
+            "T1 diagnostic                              ...      0.019235601\n"
+        )
+        data = ORCA(io.StringIO(snippet)).parse()
+        assert data.metadata["methods"] == ["CCSD"]
+        assert data.metadata["t1_diagnostic"] == pytest.approx(0.019235601)
+        assert data.ccenergies[-1] == pytest.approx(convertor(-116.036737464, "hartree", "eV"))
