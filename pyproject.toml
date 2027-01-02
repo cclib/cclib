@@ -198,6 +198,8 @@ gcc = "*"
 gxx = "*"
 # needed for trexio
 hdf5 = "*"
+# Open Babel (CML support)
+libxml2-devel = "*"
 # Open Babel
 perl = "*"
 # needed for trexio
