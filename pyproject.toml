@@ -194,7 +194,13 @@ python = "3.14.*"
 [tool.pixi.feature.py315.dependencies]
 # needed for trexio
 gcc = "*"
+# Open Babel
+gxx = "*"
+# needed for trexio
 hdf5 = "*"
+# Open Babel
+perl = "*"
+# needed for trexio
 pkg-config = "*"
 python = "3.15.*"
 
